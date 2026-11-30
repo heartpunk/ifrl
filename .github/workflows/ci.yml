@@ -54,6 +54,7 @@ jobs:
           angr_python="$(nix build .#angr-python --no-link --print-out-paths --no-write-lock-file)"
           "$angr_python/bin/python" tests/angr_cmpxchg.py
           "$angr_python/bin/python" tests/angr_rotate_through_carry.py
+          "$angr_python/bin/python" tests/angr_fchs.py
 
       - name: Run REAPI launcher unit tests
         run: nix develop .#default --no-write-lock-file --command python3 bazel/ixyk/tools/reapi_test.py

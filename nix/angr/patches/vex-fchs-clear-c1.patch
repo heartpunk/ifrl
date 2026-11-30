@@ -1,0 +1,13 @@
+diff --git a/vex/priv/guest_amd64_toIR.c b/vex/priv/guest_amd64_toIR.c
+--- a/vex/priv/guest_amd64_toIR.c
++++ b/vex/priv/guest_amd64_toIR.c
+@@ -6160,6 +6160,9 @@
+             case 0xE0: /* FCHS */
+                DIP("fchs\n");
+                put_ST_UNCHECKED(0, unop(Iop_NegF64, get_ST(0)));
++               /* FCHS defines C1 as zero; leave the other status bits alone. */
++               put_C3210(binop(Iop_And64, get_C3210(),
++                                  mkU64(~AMD64G_FC_MASK_C1)));
+                break;
+
+             case 0xE1: /* FABS */
