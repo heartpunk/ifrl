@@ -6,6 +6,7 @@ _final: prev: {
           # Temporary backport until the pinned PyVEX includes this fix:
           # https://github.com/angr/vex/pull/107
           ./patches/vex-cmpxchg-preserve-rax.patch
+          ./patches/vex-rotate-through-carry-preserve-zero-count-flags.patch
         ];
       });
     })

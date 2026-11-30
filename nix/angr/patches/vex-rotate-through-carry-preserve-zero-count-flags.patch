@@ -1,0 +1,18 @@
+diff --git a/vex/priv/guest_amd64_toIR.c b/vex/priv/guest_amd64_toIR.c
+--- a/vex/priv/guest_amd64_toIR.c
++++ b/vex/priv/guest_amd64_toIR.c
+@@ -3973,4 +3973,13 @@
+       assign( dst1, narrowTo(ty, mkexpr(new_value)) );
++
++      /* A rotate through carry with a masked count of zero preserves flags. */
++      IRTemp count_is_zero = newTemp(Ity_I1);
++      assign( count_is_zero,
++              binop(Iop_CmpEQ8,
++                    binop(Iop_And8, shift_expr, mkU8(sz == 8 ? 0x3F : 0x1F)),
++                    mkU8(0)) );
+       stmt( IRStmt_Put( OFFB_CC_OP,   mkU64(AMD64G_CC_OP_COPY) ));
+-      stmt( IRStmt_Put( OFFB_CC_DEP1, mkexpr(new_rflags) ));
++      stmt( IRStmt_Put( OFFB_CC_DEP1,
++                        IRExpr_ITE(mkexpr(count_is_zero), mkexpr(old_rflags),
++                                   mkexpr(new_rflags)) ));
+       stmt( IRStmt_Put( OFFB_CC_DEP2, mkU64(0) ));
