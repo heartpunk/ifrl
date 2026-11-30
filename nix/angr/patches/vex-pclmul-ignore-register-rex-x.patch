@@ -1,0 +1,21 @@
+diff --git a/vex/priv/guest_amd64_toIR.c b/vex/priv/guest_amd64_toIR.c
+--- a/vex/priv/guest_amd64_toIR.c
++++ b/vex/priv/guest_amd64_toIR.c
+@@ -20021,5 +20021,7 @@
+          if ( epartIsReg( modrm ) ) {
+-            UInt rE = eregOfRexRM(pfx, modrm);
++            /* REX.X extends a SIB index, not a ModRM register operand.
++               eregOfRexRM also serves EVEX and would select XMM16..31. */
++            UInt rE = eregOfRexRM(pfx & ~PFX_REXX, modrm);
+             imm8 = (Int)getUChar(delta+1);
+             assign( svec, getXMMReg(rE) );
+             delta += 1+1;
+@@ -32626,5 +32628,7 @@
+          if ( epartIsReg( modrm ) ) {
+-            UInt rE = eregOfRexRM(pfx, modrm);
++            /* VEX.X likewise extends only a SIB index, not the register
++               source of this VEX.128 instruction. */
++            UInt rE = eregOfRexRM(pfx & ~PFX_REXX, modrm);
+             imm8 = (Int)getUChar(delta+1);
+             assign( sV, getXMMReg(rE) );
+             delta += 1+1;
