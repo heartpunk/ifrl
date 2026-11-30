@@ -52,6 +52,7 @@ jobs:
       - name: Check the shared Angr runtime
         run: |
           angr_python="$(nix build .#angr-python --no-link --print-out-paths --no-write-lock-file)"
+          "$angr_python/bin/python" tests/angr_pclmul.py
           "$angr_python/bin/python" tests/angr_cmpxchg.py
           "$angr_python/bin/python" tests/angr_rotate_through_carry.py
 
