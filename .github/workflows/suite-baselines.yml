@@ -13,6 +13,22 @@ on:
       lean-nix-shell:
         default: ''
         type: string
+      lean-check-imports:
+        description: Check imports in a module-system project
+        default: false
+        type: boolean
+      lean-import-modules:
+        description: Whitespace-separated modules to check. Empty uses the default Lake targets.
+        default: ''
+        type: string
+      lean-check-lint:
+        description: Run Lake's built-in environment and text linters on the default targets
+        default: false
+        type: boolean
+      lean-check-comparator:
+        description: Check candidate proofs against the event base's committed Comparator config and challenge export
+        default: false
+        type: boolean
 permissions:
   contents: read
 jobs:
@@ -39,3 +55,7 @@ jobs:
     with:
       baseline-ref: ${{ inputs.baseline-ref }}
       nix-shell: ${{ inputs.lean-nix-shell }}
+      check-imports: ${{ inputs.lean-check-imports }}
+      import-modules: ${{ inputs.lean-import-modules }}
+      check-lint: ${{ inputs.lean-check-lint }}
+      check-comparator: ${{ inputs.lean-check-comparator }}
