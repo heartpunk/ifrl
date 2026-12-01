@@ -14,9 +14,13 @@ on:
         default: ''
         type: string
       lean-check-imports:
-        description: Check imports of the default Lake targets in a module-system project
+        description: Check imports in a module-system project
         default: false
         type: boolean
+      lean-import-modules:
+        description: Whitespace-separated modules to check. Empty uses the default Lake targets.
+        default: ''
+        type: string
       lean-check-lint:
         description: Run Lake's built-in environment and text linters on the default targets
         default: false
@@ -52,5 +56,6 @@ jobs:
       baseline-ref: ${{ inputs.baseline-ref }}
       nix-shell: ${{ inputs.lean-nix-shell }}
       check-imports: ${{ inputs.lean-check-imports }}
+      import-modules: ${{ inputs.lean-import-modules }}
       check-lint: ${{ inputs.lean-check-lint }}
       check-comparator: ${{ inputs.lean-check-comparator }}

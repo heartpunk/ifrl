@@ -9,9 +9,13 @@ on:
         default: '.'
         type: string
       check-imports:
-        description: Check imports of the default Lake targets in a module-system project
+        description: Check imports in a module-system project
         default: false
         type: boolean
+      import-modules:
+        description: Whitespace-separated modules to check. Empty uses the default Lake targets.
+        default: ''
+        type: string
       check-lint:
         description: Run Lake's built-in environment and text linters on the default targets
         default: false
@@ -84,9 +88,17 @@ jobs:
         if: inputs.check-imports
         env:
           NIX_SHELL: ${{ inputs.nix-shell }}
+          IMPORT_MODULES: ${{ inputs.import-modules }}
         run: |
+          IFS=' ' read -r -a modules <<< "${IMPORT_MODULES//[[:space:]]/ }"
+          for module in "${modules[@]}"; do
+            if [[ $module == -* ]]; then
+              printf 'Invalid Lean import module %q. Module names must not start with a dash.\n' "$module" >&2
+              exit 2
+            fi
+          done
           nix develop "$NIX_SHELL" --no-write-lock-file \
-            --command lake shake --keep-public --gh-style 2>&1 | tee ci-reports/lean/imports.log
+            --command lake shake --keep-public --gh-style "${modules[@]}" 2>&1 | tee ci-reports/lean/imports.log
       - name: Run built-in Lean linters
         if: inputs.check-lint
         env:
