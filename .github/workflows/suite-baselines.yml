@@ -13,6 +13,10 @@ on:
       lean-nix-shell:
         default: ''
         type: string
+      lean-check-imports:
+        description: Check imports of the default Lake targets in a module-system project
+        default: false
+        type: boolean
 permissions:
   contents: read
 jobs:
@@ -39,3 +43,4 @@ jobs:
     with:
       baseline-ref: ${{ inputs.baseline-ref }}
       nix-shell: ${{ inputs.lean-nix-shell }}
+      check-imports: ${{ inputs.lean-check-imports }}
