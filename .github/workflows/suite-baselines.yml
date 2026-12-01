@@ -17,6 +17,14 @@ on:
         description: Check imports of the default Lake targets in a module-system project
         default: false
         type: boolean
+      lean-check-lint:
+        description: Run Lake's built-in environment and text linters on the default targets
+        default: false
+        type: boolean
+      lean-check-comparator:
+        description: Check candidate proofs against the event base's committed Comparator config and challenge export
+        default: false
+        type: boolean
 permissions:
   contents: read
 jobs:
@@ -44,3 +52,5 @@ jobs:
       baseline-ref: ${{ inputs.baseline-ref }}
       nix-shell: ${{ inputs.lean-nix-shell }}
       check-imports: ${{ inputs.lean-check-imports }}
+      check-lint: ${{ inputs.lean-check-lint }}
+      check-comparator: ${{ inputs.lean-check-comparator }}

@@ -12,6 +12,14 @@ on:
         description: Check imports of the default Lake targets in a module-system project
         default: false
         type: boolean
+      check-lint:
+        description: Run Lake's built-in environment and text linters on the default targets
+        default: false
+        type: boolean
+      check-comparator:
+        description: Check candidate proofs against the event base's committed Comparator config and challenge export
+        default: false
+        type: boolean
 permissions:
   contents: read
 defaults:
@@ -42,6 +50,20 @@ jobs:
         with:
           name: ifrl
           skipPush: true
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: inputs.check-comparator && (github.event.pull_request.base.sha || github.event.before)
+        with:
+          ref: ${{ github.event.pull_request.base.sha || github.event.before }}
+          path: .ifrl-comparator-reference
+          persist-credentials: false
+      - name: Check proofs with Lean Comparator
+        if: inputs.check-comparator
+        env:
+          NIX_SHELL: ${{ inputs.nix-shell }}
+          TRUSTED_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          mkdir -p ci-reports/lean
+          bash .ifrl-ci/ci/lean-comparator.sh 2>&1 | tee ci-reports/lean/comparator.log
       - name: Build, test, and audit the pinned Lean project
         env:
           NIX_SHELL: ${{ inputs.nix-shell }}
@@ -65,6 +87,13 @@ jobs:
         run: |
           nix develop "$NIX_SHELL" --no-write-lock-file \
             --command lake shake --keep-public --gh-style 2>&1 | tee ci-reports/lean/imports.log
+      - name: Run built-in Lean linters
+        if: inputs.check-lint
+        env:
+          NIX_SHELL: ${{ inputs.nix-shell }}
+        run: |
+          nix develop "$NIX_SHELL" --no-write-lock-file \
+            --command lake lint --builtin-only 2>&1 | tee ci-reports/lean/lint.log
       - name: Preserve Lean build and proof-audit reports
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
