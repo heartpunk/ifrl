@@ -6,7 +6,7 @@
     exit-codes-src = { url = "github:sixty-north/exit-codes/master"; flake = false; };
     nixpkgs.url = "github:NixOS/nixpkgs/master";
     lean4-nix = {
-      url = "github:heartpunk/lean4-nix/83a94c54068dfbe697cce7bd056fcc27602b284b";
+      url = "github:heartpunk/lean4-nix/e53f1b92e2b4fe930261c16ffceb023d1a40153f";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     rust-overlay = {
