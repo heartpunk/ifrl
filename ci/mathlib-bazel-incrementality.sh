@@ -44,38 +44,74 @@ build_flags=(
 )
 
 bazel_build() {
+    local execution_log="$1"
+    shift
     bazel "${startup_flags[@]}" build "${build_flags[@]}" \
-        --repo_env=IFRL_LEAN_ARTIFACTS_CACHE_ONLY=1 "$target"
+        --repo_env=IFRL_LEAN_ARTIFACTS_CACHE_ONLY=1 \
+        --execution_log_json_file="$execution_log" "$@" "$target"
 }
 
 run_probe() {
     local name="$1"
+    shift
     local log="$probe_dir/$name.log"
+    local execution_log="$probe_dir/$name.exec.json"
     echo "=== Mathlib BuildBuddy probe: $name ==="
-    if ! bazel_build 2>&1 | tee "$log"; then
+    if ! bazel_build "$execution_log" "$@" 2>&1 | tee "$log"; then
         echo "Mathlib BuildBuddy probe failed: $name" >&2
         return 1
     fi
 }
 
 assert_modules() {
-    local log="$1"
+    local execution_log="$1"
     shift
     local -a expected=() actual=()
     if (( $# > 0 )); then
-        mapfile -t expected < <(printf '%s\n' "$@" | sort -u)
+        mapfile -t expected < <(printf '%s\\n' "$@" | sort -u)
     fi
-    mapfile -t actual < <(
-        grep -oE 'Compiling Mathlib\.[[:alnum:]_.]+' "$log" \
-            | sed 's/^Compiling //' \
-            | sort -u || true
-    )
+    if [[ -s "$execution_log" ]]; then
+        mapfile -t actual < <(
+            jq -r 'select(.mnemonic == "LeanModule") | .progressMessage' "$execution_log" \\
+                | sed 's/^Compiling //' \\
+                | sort -u
+        )
+    fi
     if [[ "${actual[*]}" != "${expected[*]}" ]]; then
-        printf 'Unexpected Mathlib compiler actions in %s\n' "$log" >&2
-        printf 'expected: %s\n' "${expected[*]}" >&2
-        printf 'actual:   %s\n' "${actual[*]}" >&2
+        printf 'Unexpected Mathlib compiler actions in %s\\n' "$execution_log" >&2
+        printf 'expected: %s\\n' "${expected[*]}" >&2
+        printf 'actual:   %s\\n' "${actual[*]}" >&2
         return 1
     fi
+}
+
+assert_stock_outputs() {
+    local manifest="$probe_dir/bazel-stock-manifest"
+    local count digest
+    find "$execution_root/bazel-out" -type f \\
+        \\( -path '*/Mathlib/*.olean' -o -path '*/Mathlib/*.olean.server' \\
+        -o -path '*/Mathlib/*.olean.private' -o -path '*/Mathlib/*.ir.sig' \\
+        -o -path '*/Mathlib/*.ir' \\) -print0 \\
+        | sort -z \\
+        | while IFS= read -r -d '' file; do
+            relative="Mathlib/${file#*/Mathlib/}"
+            file_hash="$(sha256sum "$file" | cut -d ' ' -f1)"
+            printf '%s  %s\\n' "$file_hash" "$relative"
+        done \\
+        | LC_ALL=C sort -k2 > "$manifest"
+    count="$(wc -l < "$manifest")"
+    if [[ "$count" != 8925 ]]; then
+        echo "Expected 8,925 Bazel Mathlib compiler outputs, found $count" >&2
+        return 1
+    fi
+    digest="$(sha256sum "$manifest" | cut -d ' ' -f1)"
+    if [[ "$digest" != 3eca93ea8f8f0c4e33f4cc9672188ac01e70bf40c3bb205e443ad8a3ef213f8b ]]; then
+        echo "Bazel Mathlib compiler outputs differ from the stock reference" >&2
+        echo "expected stock fingerprint: 3eca93ea8f8f0c4e33f4cc9672188ac01e70bf40c3bb205e443ad8a3ef213f8b" >&2
+        echo "actual Bazel fingerprint:   $digest" >&2
+        return 1
+    fi
+    echo "All 8,925 Bazel Mathlib compiler outputs match the stock reference."
 }
 
 begin_edit() {
@@ -110,22 +146,26 @@ if [[ ! -f "$declaration_source" ]]; then
 fi
 
 run_probe no-op
-assert_modules "$probe_dir/no-op.log"
+assert_modules "$probe_dir/no-op.exec.json"
 
 begin_edit "$comment_source"
 printf '\n/- IFRL Mathlib incremental comment probe %s.%s -/\n' \
     "${GITHUB_RUN_ID:-manual}" "${GITHUB_RUN_ATTEMPT:-1}" >> "$comment_source"
 run_probe comment-only
-assert_modules "$probe_dir/comment-only.log" "Mathlib.Data.List.GetD"
+assert_modules "$probe_dir/comment-only.exec.json" "Mathlib.Data.List.GetD"
 restore_edit
 
 begin_edit "$declaration_source"
 printf '\n\ntheorem IFRLMathlibBazelIncrementalProbe : (0 : Nat) = 0 := rfl\n' \
     >> "$declaration_source"
 run_probe public-declaration
-assert_modules "$probe_dir/public-declaration.log" \
+assert_modules "$probe_dir/public-declaration.exec.json" \
     "Mathlib.Analysis.SpecialFunctions.Pow.Complex" \
     "Mathlib.Analysis.SpecialFunctions.Pow.Real"
 restore_edit
 
 echo "Mathlib incremental compiler action sets matched the captured import graph."
+
+run_probe stock-output --remote_download_regex='.*Mathlib/.*\\.(olean|olean\\.server|olean\\.private|ir\\.sig|ir)
+
+assert_stock_outputs
