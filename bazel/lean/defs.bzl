@@ -49,17 +49,22 @@ def _module(ctx):
     args.add("--setup", setup)
     args.add("-o", olean)
     args.add(source)
-    portable = ctx.file.portable_lean
+    worker = ctx.file.worker_lean
+    env = {"LEAN_PATH": ":".join(sorted(roots))}
+    if worker:
+        sysroot = worker.dirname[:-len("/bin")]
+        env["LEAN_SYSROOT"] = sysroot
+        env["LD_LIBRARY_PATH"] = sysroot + "/lib/lean"
     ctx.actions.run(
-        executable = portable if portable else LEAN,
-        tools = depset(ctx.files.portable_runtime),
+        executable = worker if worker else LEAN,
+        tools = depset(ctx.files.worker_runtime),
         arguments = [args],
         inputs = depset([source, setup] + partitions + external),
         outputs = outputs,
-        env = {"LEAN_PATH": ":".join(sorted(roots))},
+        env = env,
         mnemonic = "LeanModule",
         progress_message = "Compiling " + name,
-        execution_requirements = {} if portable else {"no-remote": "1"},
+        execution_requirements = {} if worker else {"no-remote": "1"},
     )
     return [
         DefaultInfo(files = depset(outputs)),
@@ -76,19 +81,19 @@ _module_rule = rule(
         "deps": attr.label_list(providers = [LeanModuleInfo]),
         "flags": attr.string_list(),
         "artifacts": attr.label(),
-        "portable_lean": attr.label(allow_single_file = True, cfg = "exec"),
-        "portable_runtime": attr.label(cfg = "exec"),
+        "worker_lean": attr.label(allow_single_file = True, cfg = "exec"),
+        "worker_runtime": attr.label(cfg = "exec"),
     },
 )
 
-def lean_module(name, options = {}, external = False, portable = False, **kwargs):
+def lean_module(name, options = {}, external = False, worker = False, **kwargs):
     """Build one module with the imports and compiler options resolved by Lake."""
     _module_rule(
         name = name,
         options = json.encode(options),
         artifacts = Label("@ifrl_lean_artifacts//:artifacts") if external else None,
-        portable_lean = Label("@ifrl_lean_linux//:bin/lean") if portable else None,
-        portable_runtime = Label("@ifrl_lean_linux//:runtime") if portable else None,
+        worker_lean = Label("@ifrl_lean_worker//:bin/lean") if worker else None,
+        worker_runtime = Label("@ifrl_lean_worker//:runtime") if worker else None,
         **kwargs
     )
 

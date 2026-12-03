@@ -15,7 +15,7 @@ index 0000000..62742ad
 +    module_name = "Aesop.BaseM",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +    deps = [
 +        "//Aesop/Forward:LevelIndex",
 +        "//Aesop/Forward:PremiseIndex",
@@ -39,7 +39,7 @@ index 0000000..62742ad
 +    module_name = "Aesop.BuiltinRules",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +    deps = [
 +        "//Aesop/Builder:Apply",
 +        "//Aesop/Builder:Basic",
@@ -159,7 +159,7 @@ index 0000000..62742ad
 +    module_name = "Aesop.Check",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +)
 +
 +lean_module(
@@ -168,7 +168,7 @@ index 0000000..62742ad
 +    module_name = "Aesop.Constants",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +    deps = [
 +        ":Percent",
 +    ],
@@ -180,7 +180,7 @@ index 0000000..62742ad
 +    module_name = "Aesop.EMap",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +    deps = [
 +        "//Aesop/Index:DiscrTreeConfig",
 +        "//Aesop/Util:Basic",
@@ -196,7 +196,7 @@ index 0000000..62742ad
 +    module_name = "Aesop.ElabM",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +)
 +
 +lean_module(
@@ -205,7 +205,7 @@ index 0000000..62742ad
 +    module_name = "Aesop.Exception",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +)
 +
 +lean_module(
@@ -214,7 +214,7 @@ index 0000000..62742ad
 +    module_name = "Aesop.Frontend",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +    deps = [
 +        "//Aesop/Builder:Apply",
 +        "//Aesop/Builder:Basic",
@@ -347,7 +347,7 @@ index 0000000..62742ad
 +    module_name = "Aesop.Index",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +    deps = [
 +        "//Aesop/Forward/Match:Types",
 +        "//Aesop/Forward:LevelIndex",
@@ -400,7 +400,7 @@ index 0000000..62742ad
 +    module_name = "Aesop.Main",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +    deps = [
 +        "//Aesop/Builder:Apply",
 +        "//Aesop/Builder:Basic",
@@ -560,7 +560,7 @@ index 0000000..62742ad
 +    module_name = "Aesop.Nanos",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +)
 +
 +lean_module(
@@ -569,7 +569,7 @@ index 0000000..62742ad
 +    module_name = "Aesop.Percent",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +)
 +
 +lean_module(
@@ -578,7 +578,7 @@ index 0000000..62742ad
 +    module_name = "Aesop.Rule",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +    deps = [
 +        "//Aesop/Forward/Match:Types",
 +        "//Aesop/Forward:LevelIndex",
@@ -622,7 +622,7 @@ index 0000000..62742ad
 +    module_name = "Aesop.RulePattern",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +    deps = [
 +        "//Aesop/Forward:LevelIndex",
 +        "//Aesop/Forward:PremiseIndex",
@@ -647,7 +647,7 @@ index 0000000..62742ad
 +    module_name = "Aesop.RuleSet",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +    deps = [
 +        "//Aesop/Forward/Match:Types",
 +        "//Aesop/Forward:LevelIndex",
@@ -705,7 +705,7 @@ index 0000000..62742ad
 +    module_name = "Aesop.RuleTac",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +    deps = [
 +        "//Aesop/Forward/Match:Types",
 +        "//Aesop/Forward:LevelIndex",
@@ -762,7 +762,7 @@ index 0000000..62742ad
 +    module_name = "Aesop.Saturate",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +    deps = [
 +        "//Aesop/Forward/Match:Types",
 +        "//Aesop/Forward/State:Initial",
@@ -853,7 +853,7 @@ index 0000000..62742ad
 +    module_name = "Aesop.Tracing",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +    deps = [
 +        "//Aesop/Index:DiscrTreeConfig",
 +        "//Aesop/Util:Basic",
@@ -879,7 +879,7 @@ index 0000000..f59bf79
 +    module_name = "Aesop.Builder.Apply",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +    deps = [
 +        "//Aesop/Forward/Match:Types",
 +        "//Aesop/Forward:LevelIndex",
@@ -929,7 +929,7 @@ index 0000000..f59bf79
 +    module_name = "Aesop.Builder.Basic",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +    deps = [
 +        "//Aesop/Forward/Match:Types",
 +        "//Aesop/Forward:LevelIndex",
@@ -977,7 +977,7 @@ index 0000000..f59bf79
 +    module_name = "Aesop.Builder.Cases",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +    deps = [
 +        "//Aesop/Forward/Match:Types",
 +        "//Aesop/Forward:LevelIndex",
@@ -1031,7 +1031,7 @@ index 0000000..f59bf79
 +    module_name = "Aesop.Builder.Constructors",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +    deps = [
 +        "//Aesop/Forward/Match:Types",
 +        "//Aesop/Forward:LevelIndex",
@@ -1080,7 +1080,7 @@ index 0000000..f59bf79
 +    module_name = "Aesop.Builder.Default",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +    deps = [
 +        "//Aesop/Forward/Match:Types",
 +        "//Aesop/Forward:LevelIndex",
@@ -1133,7 +1133,7 @@ index 0000000..f59bf79
 +    module_name = "Aesop.Builder.Forward",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +    deps = [
 +        "//Aesop/Forward/Match:Types",
 +        "//Aesop/Forward:LevelIndex",
@@ -1182,7 +1182,7 @@ index 0000000..f59bf79
 +    module_name = "Aesop.Builder.NormSimp",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +    deps = [
 +        "//Aesop/Forward/Match:Types",
 +        "//Aesop/Forward:LevelIndex",
@@ -1231,7 +1231,7 @@ index 0000000..f59bf79
 +    module_name = "Aesop.Builder.Tactic",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +    deps = [
 +        "//Aesop/Forward/Match:Types",
 +        "//Aesop/Forward:LevelIndex",
@@ -1280,7 +1280,7 @@ index 0000000..f59bf79
 +    module_name = "Aesop.Builder.Unfold",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +    deps = [
 +        "//Aesop/Forward/Match:Types",
 +        "//Aesop/Forward:LevelIndex",
@@ -1340,7 +1340,7 @@ index 0000000..f5f0cb7
 +    module_name = "Aesop.BuiltinRules.ApplyHyps",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +    deps = [
 +        "//Aesop/Builder:Apply",
 +        "//Aesop/Builder:Basic",
@@ -1452,7 +1452,7 @@ index 0000000..f5f0cb7
 +    module_name = "Aesop.BuiltinRules.Assumption",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +    deps = [
 +        "//Aesop/Builder:Apply",
 +        "//Aesop/Builder:Basic",
@@ -1564,7 +1564,7 @@ index 0000000..f5f0cb7
 +    module_name = "Aesop.BuiltinRules.DestructProducts",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +    deps = [
 +        "//Aesop/Builder:Apply",
 +        "//Aesop/Builder:Basic",
@@ -1676,7 +1676,7 @@ index 0000000..f5f0cb7
 +    module_name = "Aesop.BuiltinRules.Ext",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +    deps = [
 +        "//Aesop/Builder:Apply",
 +        "//Aesop/Builder:Basic",
@@ -1788,7 +1788,7 @@ index 0000000..f5f0cb7
 +    module_name = "Aesop.BuiltinRules.Intros",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +    deps = [
 +        "//Aesop/Builder:Apply",
 +        "//Aesop/Builder:Basic",
@@ -1900,7 +1900,7 @@ index 0000000..f5f0cb7
 +    module_name = "Aesop.BuiltinRules.Rfl",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +    deps = [
 +        "//Aesop/Builder:Apply",
 +        "//Aesop/Builder:Basic",
@@ -2012,7 +2012,7 @@ index 0000000..f5f0cb7
 +    module_name = "Aesop.BuiltinRules.Split",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +    deps = [
 +        "//Aesop/Builder:Apply",
 +        "//Aesop/Builder:Basic",
@@ -2124,7 +2124,7 @@ index 0000000..f5f0cb7
 +    module_name = "Aesop.BuiltinRules.Subst",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +    deps = [
 +        "//Aesop/Builder:Apply",
 +        "//Aesop/Builder:Basic",
@@ -2246,7 +2246,7 @@ index 0000000..d0b217a
 +    module_name = "Aesop.Forward.LevelIndex",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +)
 +
 +lean_module(
@@ -2255,7 +2255,7 @@ index 0000000..d0b217a
 +    module_name = "Aesop.Forward.Match",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +    deps = [
 +        "//Aesop/Forward/Match:Types",
 +        "//Aesop/Index:Basic",
@@ -2307,7 +2307,7 @@ index 0000000..d0b217a
 +    module_name = "Aesop.Forward.PremiseIndex",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +)
 +
 +lean_module(
@@ -2316,7 +2316,7 @@ index 0000000..d0b217a
 +    module_name = "Aesop.Forward.RuleInfo",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +    deps = [
 +        "//Aesop/Index:DiscrTreeConfig",
 +        "//Aesop/Options:Public",
@@ -2345,7 +2345,7 @@ index 0000000..d0b217a
 +    module_name = "Aesop.Forward.SlotIndex",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +)
 +
 +lean_module(
@@ -2354,7 +2354,7 @@ index 0000000..d0b217a
 +    module_name = "Aesop.Forward.State",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +    deps = [
 +        "//Aesop/Forward/Match:Types",
 +        "//Aesop/Index:Basic",
@@ -2406,7 +2406,7 @@ index 0000000..d0b217a
 +    module_name = "Aesop.Forward.Substitution",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +    deps = [
 +        "//Aesop/Index:DiscrTreeConfig",
 +        "//Aesop/Util:Basic",
@@ -2434,7 +2434,7 @@ index 0000000..d051f9f
 +    module_name = "Aesop.Forward.Match.Types",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +    deps = [
 +        "//Aesop/Forward:LevelIndex",
 +        "//Aesop/Forward:PremiseIndex",
@@ -2475,7 +2475,7 @@ index 0000000..57cbf30
 +    module_name = "Aesop.Forward.State.ApplyGoalDiff",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +    deps = [
 +        "//Aesop/Forward/Match:Types",
 +        "//Aesop/Forward:LevelIndex",
@@ -2540,7 +2540,7 @@ index 0000000..57cbf30
 +    module_name = "Aesop.Forward.State.Initial",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +    deps = [
 +        "//Aesop/Forward/Match:Types",
 +        "//Aesop/Forward:LevelIndex",
@@ -2605,7 +2605,7 @@ index 0000000..57cbf30
 +    module_name = "Aesop.Forward.State.UpdateGoal",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +    deps = [
 +        "//Aesop/Forward/Match:Types",
 +        "//Aesop/Forward:LevelIndex",
@@ -2684,7 +2684,7 @@ index 0000000..b137171
 +    module_name = "Aesop.Frontend.Attribute",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +    deps = [
 +        "//Aesop/Builder:Apply",
 +        "//Aesop/Builder:Basic",
@@ -2795,7 +2795,7 @@ index 0000000..b137171
 +    module_name = "Aesop.Frontend.Basic",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +)
 +
 +lean_module(
@@ -2804,7 +2804,7 @@ index 0000000..b137171
 +    module_name = "Aesop.Frontend.Command",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +    deps = [
 +        "//Aesop/Builder:Apply",
 +        "//Aesop/Builder:Basic",
@@ -2918,7 +2918,7 @@ index 0000000..b137171
 +    module_name = "Aesop.Frontend.Extension",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +    deps = [
 +        "//Aesop/Forward/Match:Types",
 +        "//Aesop/Forward:LevelIndex",
@@ -2976,7 +2976,7 @@ index 0000000..b137171
 +    module_name = "Aesop.Frontend.RuleExpr",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +    deps = [
 +        "//Aesop/Builder:Apply",
 +        "//Aesop/Builder:Basic",
@@ -3040,7 +3040,7 @@ index 0000000..b137171
 +    module_name = "Aesop.Frontend.Saturate",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +    deps = [
 +        "//Aesop/Builder:Basic",
 +        "//Aesop/Builder:Forward",
@@ -3157,7 +3157,7 @@ index 0000000..b137171
 +    module_name = "Aesop.Frontend.Tactic",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +    deps = [
 +        "//Aesop/Builder:Apply",
 +        "//Aesop/Builder:Basic",
@@ -3245,7 +3245,7 @@ index 0000000..d8f3c96
 +    module_name = "Aesop.Frontend.Extension.Init",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +    deps = [
 +        "//Aesop/Forward/Match:Types",
 +        "//Aesop/Forward:LevelIndex",
@@ -3312,7 +3312,7 @@ index 0000000..ffebb1f
 +    module_name = "Aesop.Index.Basic",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +    deps = [
 +        "//Aesop/Forward:LevelIndex",
 +        "//Aesop/Forward:PremiseIndex",
@@ -3331,7 +3331,7 @@ index 0000000..ffebb1f
 +    module_name = "Aesop.Index.DiscrTreeConfig",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +)
 +
 +lean_module(
@@ -3340,7 +3340,7 @@ index 0000000..ffebb1f
 +    module_name = "Aesop.Index.Forward",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +    deps = [
 +        "//Aesop/Forward/Match:Types",
 +        "//Aesop/Forward:LevelIndex",
@@ -3375,7 +3375,7 @@ index 0000000..ffebb1f
 +    module_name = "Aesop.Index.RulePattern",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +    deps = [
 +        "//Aesop/Forward:LevelIndex",
 +        "//Aesop/Forward:PremiseIndex",
@@ -3415,7 +3415,7 @@ index 0000000..0af47de
 +    module_name = "Aesop.Options.Internal",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +    deps = [
 +        "//Aesop:Check",
 +        ":Public",
@@ -3428,7 +3428,7 @@ index 0000000..0af47de
 +    module_name = "Aesop.Options.Public",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +)
 diff --git a/Aesop/Rule/BUILD.bazel b/Aesop/Rule/BUILD.bazel
 new file mode 100644
@@ -3447,7 +3447,7 @@ index 0000000..a21ae76
 +    module_name = "Aesop.Rule.Basic",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +    deps = [
 +        "//Aesop/Forward/Match:Types",
 +        "//Aesop/Forward:LevelIndex",
@@ -3490,7 +3490,7 @@ index 0000000..a21ae76
 +    module_name = "Aesop.Rule.Forward",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +    deps = [
 +        "//Aesop/Forward:LevelIndex",
 +        "//Aesop/Forward:PremiseIndex",
@@ -3520,7 +3520,7 @@ index 0000000..a21ae76
 +    module_name = "Aesop.Rule.Name",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +)
 diff --git a/Aesop/RulePattern/BUILD.bazel b/Aesop/RulePattern/BUILD.bazel
 new file mode 100644
@@ -3539,7 +3539,7 @@ index 0000000..33e9c5b
 +    module_name = "Aesop.RulePattern.Cache",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +    deps = [
 +        "//Aesop/Forward:LevelIndex",
 +        "//Aesop/Forward:PremiseIndex",
@@ -3569,7 +3569,7 @@ index 0000000..92d529c
 +    module_name = "Aesop.RuleSet.Filter",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +    deps = [
 +        "//Aesop/Rule:Name",
 +        ":Name",
@@ -3582,7 +3582,7 @@ index 0000000..92d529c
 +    module_name = "Aesop.RuleSet.Member",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +    deps = [
 +        "//Aesop/Forward/Match:Types",
 +        "//Aesop/Forward:LevelIndex",
@@ -3627,7 +3627,7 @@ index 0000000..92d529c
 +    module_name = "Aesop.RuleSet.Name",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +)
 diff --git a/Aesop/RuleTac/BUILD.bazel b/Aesop/RuleTac/BUILD.bazel
 new file mode 100644
@@ -3646,7 +3646,7 @@ index 0000000..b581119
 +    module_name = "Aesop.RuleTac.Apply",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +    deps = [
 +        "//Aesop/Forward:LevelIndex",
 +        "//Aesop/Forward:PremiseIndex",
@@ -3688,7 +3688,7 @@ index 0000000..b581119
 +    module_name = "Aesop.RuleTac.Basic",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +    deps = [
 +        "//Aesop/Forward:LevelIndex",
 +        "//Aesop/Forward:PremiseIndex",
@@ -3722,7 +3722,7 @@ index 0000000..b581119
 +    module_name = "Aesop.RuleTac.Cases",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +    deps = [
 +        "//Aesop/Forward:LevelIndex",
 +        "//Aesop/Forward:PremiseIndex",
@@ -3761,7 +3761,7 @@ index 0000000..b581119
 +    module_name = "Aesop.RuleTac.Descr",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +    deps = [
 +        "//Aesop/Forward/Match:Types",
 +        "//Aesop/Forward:LevelIndex",
@@ -3803,7 +3803,7 @@ index 0000000..b581119
 +    module_name = "Aesop.RuleTac.ElabRuleTerm",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +    deps = [
 +        "//Aesop:ElabM",
 +    ],
@@ -3815,7 +3815,7 @@ index 0000000..b581119
 +    module_name = "Aesop.RuleTac.Forward",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +    deps = [
 +        "//Aesop/Forward/Match:Types",
 +        "//Aesop/Forward:LevelIndex",
@@ -3868,7 +3868,7 @@ index 0000000..b581119
 +    module_name = "Aesop.RuleTac.GoalDiff",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +    deps = [
 +        "//Aesop/Forward:LevelIndex",
 +        "//Aesop/Forward:PremiseIndex",
@@ -3893,7 +3893,7 @@ index 0000000..b581119
 +    module_name = "Aesop.RuleTac.Preprocess",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +    deps = [
 +        "//Aesop/Forward:LevelIndex",
 +        "//Aesop/Forward:PremiseIndex",
@@ -3932,7 +3932,7 @@ index 0000000..b581119
 +    module_name = "Aesop.RuleTac.RuleTerm",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +    deps = [
 +        "//Aesop/Rule:Name",
 +    ],
@@ -3944,7 +3944,7 @@ index 0000000..b581119
 +    module_name = "Aesop.RuleTac.Tactic",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +    deps = [
 +        "//Aesop/Forward:LevelIndex",
 +        "//Aesop/Forward:PremiseIndex",
@@ -3989,7 +3989,7 @@ index 0000000..a9e0c4b
 +    module_name = "Aesop.RuleTac.Forward.Basic",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +    deps = [
 +        "//Aesop/Index:DiscrTreeConfig",
 +        "//Aesop/Util:Basic",
@@ -4015,7 +4015,7 @@ index 0000000..b68ec98
 +    module_name = "Aesop.Script.Check",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +    deps = [
 +        "//Aesop/Index:DiscrTreeConfig",
 +        "//Aesop/Util:Basic",
@@ -4038,7 +4038,7 @@ index 0000000..b68ec98
 +    module_name = "Aesop.Script.CtorNames",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +    deps = [
 +        "//Aesop/Index:DiscrTreeConfig",
 +        "//Aesop/Util:Basic",
@@ -4054,7 +4054,7 @@ index 0000000..b68ec98
 +    module_name = "Aesop.Script.GoalWithMVars",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +)
 +
 +lean_module(
@@ -4063,7 +4063,7 @@ index 0000000..b68ec98
 +    module_name = "Aesop.Script.Main",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +    deps = [
 +        "//Aesop/Index:DiscrTreeConfig",
 +        "//Aesop/Options:Internal",
@@ -4099,7 +4099,7 @@ index 0000000..b68ec98
 +    module_name = "Aesop.Script.OptimizeSyntax",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +)
 +
 +lean_module(
@@ -4108,7 +4108,7 @@ index 0000000..b68ec98
 +    module_name = "Aesop.Script.SScript",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +    deps = [
 +        "//Aesop/Index:DiscrTreeConfig",
 +        "//Aesop/Util:Basic",
@@ -4130,7 +4130,7 @@ index 0000000..b68ec98
 +    module_name = "Aesop.Script.ScriptM",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +    deps = [
 +        "//Aesop/Forward:LevelIndex",
 +        "//Aesop/Forward:PremiseIndex",
@@ -4159,7 +4159,7 @@ index 0000000..b68ec98
 +    module_name = "Aesop.Script.SpecificTactics",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +    deps = [
 +        "//Aesop/Forward:LevelIndex",
 +        "//Aesop/Forward:PremiseIndex",
@@ -4197,7 +4197,7 @@ index 0000000..b68ec98
 +    module_name = "Aesop.Script.Step",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +    deps = [
 +        "//Aesop/Index:DiscrTreeConfig",
 +        "//Aesop/Util:Basic",
@@ -4224,7 +4224,7 @@ index 0000000..b68ec98
 +    module_name = "Aesop.Script.StructureDynamic",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +    deps = [
 +        "//Aesop/Index:DiscrTreeConfig",
 +        "//Aesop/Util:Basic",
@@ -4253,7 +4253,7 @@ index 0000000..b68ec98
 +    module_name = "Aesop.Script.StructureStatic",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +    deps = [
 +        "//Aesop/Index:DiscrTreeConfig",
 +        "//Aesop/Util:Basic",
@@ -4278,7 +4278,7 @@ index 0000000..b68ec98
 +    module_name = "Aesop.Script.Tactic",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +)
 +
 +lean_module(
@@ -4287,7 +4287,7 @@ index 0000000..b68ec98
 +    module_name = "Aesop.Script.TacticState",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +    deps = [
 +        ":GoalWithMVars",
 +        "@ifrl//bazel/lean/aesop/batteries:Batteries.Control.AlternativeMonad",
@@ -4301,7 +4301,7 @@ index 0000000..b68ec98
 +    module_name = "Aesop.Script.UScript",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +    deps = [
 +        "//Aesop/Index:DiscrTreeConfig",
 +        "//Aesop/Util:Basic",
@@ -4326,7 +4326,7 @@ index 0000000..b68ec98
 +    module_name = "Aesop.Script.UScriptToSScript",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +    deps = [
 +        "//Aesop/Index:DiscrTreeConfig",
 +        "//Aesop/Util:Basic",
@@ -4349,7 +4349,7 @@ index 0000000..b68ec98
 +    module_name = "Aesop.Script.Util",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +    deps = [
 +        "//Aesop/Index:DiscrTreeConfig",
 +        "//Aesop/Util:Basic",
@@ -4380,7 +4380,7 @@ index 0000000..7190d5a
 +    module_name = "Aesop.Search.ExpandSafePrefix",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +    deps = [
 +        "//Aesop/Forward/Match:Types",
 +        "//Aesop/Forward/State:UpdateGoal",
@@ -4469,7 +4469,7 @@ index 0000000..7190d5a
 +    module_name = "Aesop.Search.Expansion",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +    deps = [
 +        "//Aesop/Forward/Match:Types",
 +        "//Aesop/Forward/State:UpdateGoal",
@@ -4557,7 +4557,7 @@ index 0000000..7190d5a
 +    module_name = "Aesop.Search.Main",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +    deps = [
 +        "//Aesop/Forward/Match:Types",
 +        "//Aesop/Forward/State:UpdateGoal",
@@ -4673,7 +4673,7 @@ index 0000000..7190d5a
 +    module_name = "Aesop.Search.Queue",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +    deps = [
 +        "//Aesop/Forward/Match:Types",
 +        "//Aesop/Forward:LevelIndex",
@@ -4745,7 +4745,7 @@ index 0000000..7190d5a
 +    module_name = "Aesop.Search.RuleSelection",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +    deps = [
 +        "//Aesop/Forward/Match:Types",
 +        "//Aesop/Forward:LevelIndex",
@@ -4816,7 +4816,7 @@ index 0000000..7190d5a
 +    module_name = "Aesop.Search.SearchM",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +    deps = [
 +        "//Aesop/Forward/Match:Types",
 +        "//Aesop/Forward:LevelIndex",
@@ -4895,7 +4895,7 @@ index 0000000..6b1c2e2
 +    module_name = "Aesop.Search.Expansion.Basic",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +    deps = [
 +        "//Aesop/Forward:LevelIndex",
 +        "//Aesop/Forward:PremiseIndex",
@@ -4930,7 +4930,7 @@ index 0000000..6b1c2e2
 +    module_name = "Aesop.Search.Expansion.Norm",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +    deps = [
 +        "//Aesop/Forward/Match:Types",
 +        "//Aesop/Forward/State:ApplyGoalDiff",
@@ -5017,7 +5017,7 @@ index 0000000..6b1c2e2
 +    module_name = "Aesop.Search.Expansion.Simp",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +)
 diff --git a/Aesop/Search/Queue/BUILD.bazel b/Aesop/Search/Queue/BUILD.bazel
 new file mode 100644
@@ -5036,7 +5036,7 @@ index 0000000..dbfdfb9
 +    module_name = "Aesop.Search.Queue.Class",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +    deps = [
 +        "//Aesop/Forward/Match:Types",
 +        "//Aesop/Forward:LevelIndex",
@@ -5102,7 +5102,7 @@ index 0000000..6e09562
 +    module_name = "Aesop.Stats.Basic",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +    deps = [
 +        "//Aesop/Index:DiscrTreeConfig",
 +        "//Aesop/Options:Public",
@@ -5121,7 +5121,7 @@ index 0000000..6e09562
 +    module_name = "Aesop.Stats.Extension",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +    deps = [
 +        "//Aesop/Index:DiscrTreeConfig",
 +        "//Aesop/Options:Public",
@@ -5141,7 +5141,7 @@ index 0000000..6e09562
 +    module_name = "Aesop.Stats.File",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +    deps = [
 +        "//Aesop/Index:DiscrTreeConfig",
 +        "//Aesop/Options:Public",
@@ -5161,7 +5161,7 @@ index 0000000..6e09562
 +    module_name = "Aesop.Stats.Report",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +    deps = [
 +        "//Aesop/Index:DiscrTreeConfig",
 +        "//Aesop/Options:Public",
@@ -5193,7 +5193,7 @@ index 0000000..5a00ab5
 +    module_name = "Aesop.Tree.AddRapp",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +    deps = [
 +        "//Aesop/Forward/Match:Types",
 +        "//Aesop/Forward/State:ApplyGoalDiff",
@@ -5266,7 +5266,7 @@ index 0000000..5a00ab5
 +    module_name = "Aesop.Tree.Check",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +    deps = [
 +        "//Aesop/Forward/Match:Types",
 +        "//Aesop/Forward:LevelIndex",
@@ -5341,7 +5341,7 @@ index 0000000..5a00ab5
 +    module_name = "Aesop.Tree.Data",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +    deps = [
 +        "//Aesop/Forward/Match:Types",
 +        "//Aesop/Forward:LevelIndex",
@@ -5398,7 +5398,7 @@ index 0000000..5a00ab5
 +    module_name = "Aesop.Tree.ExtractProof",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +    deps = [
 +        "//Aesop/Forward/Match:Types",
 +        "//Aesop/Forward:LevelIndex",
@@ -5468,7 +5468,7 @@ index 0000000..5a00ab5
 +    module_name = "Aesop.Tree.ExtractScript",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +    deps = [
 +        "//Aesop/Forward/Match:Types",
 +        "//Aesop/Forward:LevelIndex",
@@ -5537,7 +5537,7 @@ index 0000000..5a00ab5
 +    module_name = "Aesop.Tree.Free",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +    deps = [
 +        "//Aesop/Forward/Match:Types",
 +        "//Aesop/Forward:LevelIndex",
@@ -5605,7 +5605,7 @@ index 0000000..5a00ab5
 +    module_name = "Aesop.Tree.RunMetaM",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +    deps = [
 +        "//Aesop/Forward/Match:Types",
 +        "//Aesop/Forward:LevelIndex",
@@ -5661,7 +5661,7 @@ index 0000000..5a00ab5
 +    module_name = "Aesop.Tree.State",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +    deps = [
 +        "//Aesop/Forward/Match:Types",
 +        "//Aesop/Forward:LevelIndex",
@@ -5718,7 +5718,7 @@ index 0000000..5a00ab5
 +    module_name = "Aesop.Tree.Stats",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +    deps = [
 +        "//Aesop/Forward/Match:Types",
 +        "//Aesop/Forward:LevelIndex",
@@ -5787,7 +5787,7 @@ index 0000000..5a00ab5
 +    module_name = "Aesop.Tree.Tracing",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +    deps = [
 +        "//Aesop/Forward/Match:Types",
 +        "//Aesop/Forward:LevelIndex",
@@ -5849,7 +5849,7 @@ index 0000000..5a00ab5
 +    module_name = "Aesop.Tree.Traversal",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +    deps = [
 +        "//Aesop/Forward/Match:Types",
 +        "//Aesop/Forward:LevelIndex",
@@ -5905,7 +5905,7 @@ index 0000000..5a00ab5
 +    module_name = "Aesop.Tree.TreeM",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +    deps = [
 +        "//Aesop/Forward/Match:Types",
 +        "//Aesop/Forward/State:Initial",
@@ -5973,7 +5973,7 @@ index 0000000..5a00ab5
 +    module_name = "Aesop.Tree.UnsafeQueue",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +    deps = [
 +        "//Aesop/Forward/Match:Types",
 +        "//Aesop/Forward:LevelIndex",
@@ -6029,7 +6029,7 @@ index 0000000..c7a89ab
 +    module_name = "Aesop.Tree.Data.ForwardRuleMatches",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +    deps = [
 +        "//Aesop/Forward/Match:Types",
 +        "//Aesop/Forward:LevelIndex",
@@ -6090,7 +6090,7 @@ index 0000000..47e3e9b
 +    module_name = "Aesop.Util.Basic",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +    deps = [
 +        "//Aesop/Index:DiscrTreeConfig",
 +        "//Aesop:Nanos",
@@ -6105,7 +6105,7 @@ index 0000000..47e3e9b
 +    module_name = "Aesop.Util.EqualUpToIds",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +    deps = [
 +        "@ifrl//bazel/lean/aesop/batteries:Batteries.Control.AlternativeMonad",
 +    ],
@@ -6117,7 +6117,7 @@ index 0000000..47e3e9b
 +    module_name = "Aesop.Util.OrderedHashSet",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +)
 +
 +lean_module(
@@ -6126,7 +6126,7 @@ index 0000000..47e3e9b
 +    module_name = "Aesop.Util.Tactic",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +)
 +
 +lean_module(
@@ -6135,7 +6135,7 @@ index 0000000..47e3e9b
 +    module_name = "Aesop.Util.Unfold",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +)
 +
 +lean_module(
@@ -6144,7 +6144,7 @@ index 0000000..47e3e9b
 +    module_name = "Aesop.Util.UnionFind",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +)
 +
 +lean_module(
@@ -6153,7 +6153,7 @@ index 0000000..47e3e9b
 +    module_name = "Aesop.Util.UnorderedArraySet",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +    deps = [
 +        "@ifrl//bazel/lean/aesop/batteries:Batteries.Data.Array.Merge",
 +    ],
@@ -6175,7 +6175,7 @@ index 0000000..dc7c6d1
 +    module_name = "Aesop.Util.Tactic.Ext",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +    deps = [
 +        "//Aesop/Index:DiscrTreeConfig",
 +        "//Aesop/Util:Basic",
@@ -6192,7 +6192,7 @@ index 0000000..dc7c6d1
 +    module_name = "Aesop.Util.Tactic.Unfold",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +    deps = [
 +        "//Aesop/Util:Unfold",
 +    ],
@@ -6214,7 +6214,7 @@ index 0000000..f46449e
 +    module_name = "Aesop",
 +    package_name = "aesop",
 +    flags = ["--json"],
-+    portable = True,
++    worker = True,
 +    deps = [
 +        "//Aesop/Builder:Apply",
 +        "//Aesop/Builder:Basic",

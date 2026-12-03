@@ -8,4 +8,4 @@ bazel_dep(name = "rules_cc", version = "0.2.28")
 bazel_dep(name = "rules_python", version = "2.5.1")
 
 lean = use_extension("//bazel/lean:repositories.bzl", "lean_repositories")
-use_repo(lean, "ifrl_aesop", "ifrl_lean_artifacts", "ifrl_lean_linux", "ifrl_lean_tools")
+use_repo(lean, "ifrl_aesop", "ifrl_lean_artifacts", "ifrl_lean_worker", "ifrl_lean_tools")
