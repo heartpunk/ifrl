@@ -52,6 +52,7 @@ angr_crates.annotation(
         "Z3_NO_PKG_CONFIG": "1",
         "Z3_SYS_Z3_VERSION": "5.4.1",
     },
+    label_injections = {"@ifrl_angr_rust//:z3": "@ifrl_angr_rust"},
     link_deps = ["@ifrl_angr_rust//:z3"],
 )
 angr_crates.from_cargo(
