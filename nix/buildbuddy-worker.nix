@@ -18,6 +18,7 @@ rec {
       chmod 1777 tmp
       ln -s ${pkgs.coreutils}/bin/env usr/bin/env
       ln -sfn bash bin/sh
+      ln -s ${pkgs.lean}/bin/lean bin/lean
     '';
     config = {
       Env = [ "PATH=/bin:/usr/bin" ];
