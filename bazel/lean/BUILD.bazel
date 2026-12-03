@@ -1,0 +1,6 @@
+exports_files([
+    "compile.py",
+    "lake-manifest.json",
+    "lakefile.toml",
+    "prepare.json",
+])
