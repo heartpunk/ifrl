@@ -20,6 +20,7 @@ runs:
   using: composite
   steps:
     - name: Verify cache access prerequisites
+      id: endpoint
       shell: bash
       env:
         CLIENT_ID: ${{ inputs.client-id }}
@@ -31,24 +32,24 @@ runs:
           echo '::error::Configure the verified Attic signing key for CI.'
           exit 1
         fi
+        if [[ -z "$READ_URL" && "$GITHUB_REPOSITORY" == heartpunk/ifrl ]]; then
+          READ_URL=https://github.com/heartpunk/ifrl/releases/download/attic-ci-ffplvyv4
+        fi
         if [[ -n "$CLIENT_ID" || -n "$AUDIENCE" ]]; then
           if [[ "$GITHUB_REPOSITORY" != heartpunk/ifrl || -z "$CLIENT_ID" || -z "$AUDIENCE" ]]; then
             echo '::error::Configure both fields for the IFRL Tailscale federated identity.'
             exit 1
           fi
-          if [[ "$GITHUB_EVENT_NAME" == pull_request ]]; then
-            if ! jq -e '.pull_request.head.repo.full_name == "heartpunk/ifrl" and .pull_request.user.login == "heartpunk"' "$GITHUB_EVENT_PATH" >/dev/null; then
-              echo '::error::The PR Tailscale identity requires an owner-authored same-repository pull request.'
-              exit 1
-            fi
-          elif [[ "$GITHUB_EVENT_NAME" != push || "$GITHUB_REF" != refs/heads/main ]]; then
+          if [[ "$GITHUB_EVENT_NAME" != push || "$GITHUB_REF" != refs/heads/main ]]; then
             echo '::error::The main Tailscale identity requires a push to main.'
             exit 1
           fi
+          READ_URL=http://abraxas.quetzal-celsius.ts.net:8080/fleet
         elif [[ ! "$READ_URL" =~ ^https://[A-Za-z0-9.-]+(:[0-9]+)?(/[A-Za-z0-9._/-]+)?$ ]]; then
           echo '::error::Configure ATTIC_READ_URL with a credential-free HTTPS cache endpoint.'
           exit 1
         fi
+        printf 'url=%s\n' "${READ_URL%/}" >> "$GITHUB_OUTPUT"
     - name: Connect to the tailnet
       if: inputs.client-id != ''
       uses: tailscale/github-action@064b10558093f38325e838ddea35486bdc6b1d5c # v4
@@ -59,23 +60,18 @@ runs:
     - name: Configure the signed Attic substituter
       shell: bash
       env:
-        CLIENT_ID: ${{ inputs.client-id }}
-        READ_URL: ${{ inputs.read-url }}
+        CACHE_URL: ${{ steps.endpoint.outputs.url }}
         PUBLIC_KEY: ${{ inputs.public-key }}
         REQUIRED_INSTALLABLE: ${{ inputs.required-installable }}
       run: |
-        cache_url=${READ_URL%/}
-        if [[ -n "$CLIENT_ID" ]]; then
-          cache_url=http://abraxas.quetzal-celsius.ts.net:8080/fleet
-        fi
-        if ! curl --fail --silent --show-error --max-time 15 "$cache_url/nix-cache-info" > /dev/null; then
-          echo "::error::Attic cache unavailable at $cache_url."
+        if ! curl --fail --location --silent --show-error --max-time 30 "$CACHE_URL/nix-cache-info" > /dev/null; then
+          echo "::error::Attic cache unavailable at $CACHE_URL."
           exit 1
         fi
-        export NIX_CONFIG="${NIX_CONFIG:-}"$'\n'"extra-substituters = $cache_url?priority=10"$'\n'"extra-trusted-public-keys = $PUBLIC_KEY"
+        export NIX_CONFIG="${NIX_CONFIG:-}"$'\n'"extra-substituters = $CACHE_URL?priority=10"$'\n'"extra-trusted-public-keys = $PUBLIC_KEY"
         if [[ -n "$REQUIRED_INSTALLABLE" ]]; then
           path=$(nix eval --no-write-lock-file --raw "$REQUIRED_INSTALLABLE.outPath")
-          if ! nix path-info --store "$cache_url" "$path" >/dev/null ||
+          if ! nix path-info --store "$CACHE_URL" "$path" >/dev/null ||
              ! nix-store --realise "$path" --option require-sigs true \
                  --option max-jobs 0 --option builders "" >/dev/null; then
             echo "::error::Required Attic output unavailable for $REQUIRED_INSTALLABLE: $path. Populate the signed closure before retrying CI."
