@@ -30,16 +30,18 @@ jobs:
         with:
           name: ifrl
           skipPush: true
-      - uses: ./.github/actions/fleet-cache-read
-        if: github.repository == 'heartpunk/ifrl' && github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.ATTIC_CI_ENABLED == 'true'
-        with:
-          client-id: ${{ vars.ATTIC_TS_CLIENT_ID }}
-          audience: ${{ vars.ATTIC_TS_AUDIENCE }}
-          public-key: ${{ vars.ATTIC_PUBLIC_KEY }}
       - name: Use HTTPS for public GitHub flake inputs
         run: |
           git config --global --add url.https://github.com/.insteadOf ssh://git@github.com/
           git config --global --add url.https://github.com/.insteadOf git@github.com:
+      - uses: ./.github/actions/fleet-cache-read
+        if: github.repository == 'heartpunk/ifrl' && vars.ATTIC_CI_ENABLED == 'true'
+        with:
+          client-id: ${{ (github.event_name == 'push' && github.ref == 'refs/heads/main') && vars.ATTIC_TS_CLIENT_ID || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.user.login == 'heartpunk') && vars.ATTIC_PR_TS_CLIENT_ID || '' }}
+          audience: ${{ (github.event_name == 'push' && github.ref == 'refs/heads/main') && vars.ATTIC_TS_AUDIENCE || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.user.login == 'heartpunk') && vars.ATTIC_PR_TS_AUDIENCE || '' }}
+          read-url: ${{ vars.ATTIC_READ_URL }}
+          public-key: ${{ vars.ATTIC_PUBLIC_KEY }}
+          required-installable: ${{ github.repository == 'heartpunk/ifrl' && '.#angr-python' || '' }}
       - name: Build the pinned development shell
         run: |
           mkdir -p "$RUNNER_TEMP/fleet-roots"

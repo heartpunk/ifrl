@@ -61,6 +61,11 @@ jobs:
           ref: ${{ github.event.pull_request.base.sha || github.event.before }}
           path: .ifrl-comparator-reference
           persist-credentials: false
+      - uses: ./.ifrl-ci/.github/actions/fleet-cache-read
+        if: vars.ATTIC_CI_ENABLED == 'true'
+        with:
+          read-url: ${{ vars.ATTIC_READ_URL }}
+          public-key: ${{ vars.ATTIC_PUBLIC_KEY }}
       - name: Prepare Ubuntu Bubblewrap for Lean Comparator
         if: inputs.check-comparator
         run: |

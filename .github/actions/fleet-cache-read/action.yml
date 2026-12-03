@@ -1,15 +1,21 @@
 name: Read from the fleet Nix cache
-description: Connect a trusted runner and configure the signed Attic substituter.
+description: Configure the signed Attic substituter and optionally restore required paths.
 inputs:
   client-id:
-    description: Repository-specific Tailscale federated identity client ID
-    required: true
+    description: Tailscale federated identity client ID for this event
+    default: ''
   audience:
     description: Audience of that federated identity
-    required: true
+    default: ''
+  read-url:
+    description: Credential-free HTTPS endpoint for the scoped Attic cache
+    default: ''
   public-key:
-    description: Independently verified public signing key for the fleet cache
+    description: Independently verified Attic cache signing key
     required: true
+  required-installable:
+    description: Flake installable whose exact output must be copied from Attic before building
+    default: ''
 runs:
   using: composite
   steps:
@@ -18,18 +24,33 @@ runs:
       env:
         CLIENT_ID: ${{ inputs.client-id }}
         AUDIENCE: ${{ inputs.audience }}
+        READ_URL: ${{ inputs.read-url }}
         PUBLIC_KEY: ${{ inputs.public-key }}
       run: |
-        if [[ "$GITHUB_EVENT_NAME" != push || "$GITHUB_REF" != refs/heads/main ]]; then
-          echo '::error::Fleet cache access requires a push to main.'
+        if [[ ! "$PUBLIC_KEY" =~ ^[A-Za-z0-9._-]+:[A-Za-z0-9+/]{43}=$ ]]; then
+          echo '::error::Configure the verified Attic signing key for CI.'
           exit 1
         fi
-        if [[ -z "$CLIENT_ID" || -z "$AUDIENCE" ||
-              ! "$PUBLIC_KEY" =~ ^[A-Za-z0-9._-]+:[A-Za-z0-9+/]{43}=$ ]]; then
-          echo '::error::Configure the Tailscale federated identity and verified fleet signing key.'
+        if [[ -n "$CLIENT_ID" || -n "$AUDIENCE" ]]; then
+          if [[ "$GITHUB_REPOSITORY" != heartpunk/ifrl || -z "$CLIENT_ID" || -z "$AUDIENCE" ]]; then
+            echo '::error::Configure both fields for the IFRL Tailscale federated identity.'
+            exit 1
+          fi
+          if [[ "$GITHUB_EVENT_NAME" == pull_request ]]; then
+            if ! jq -e '.pull_request.head.repo.full_name == "heartpunk/ifrl" and .pull_request.user.login == "heartpunk"' "$GITHUB_EVENT_PATH" >/dev/null; then
+              echo '::error::The PR Tailscale identity requires an owner-authored same-repository pull request.'
+              exit 1
+            fi
+          elif [[ "$GITHUB_EVENT_NAME" != push || "$GITHUB_REF" != refs/heads/main ]]; then
+            echo '::error::The main Tailscale identity requires a push to main.'
+            exit 1
+          fi
+        elif [[ ! "$READ_URL" =~ ^https://[A-Za-z0-9.-]+(:[0-9]+)?(/[A-Za-z0-9._/-]+)?$ ]]; then
+          echo '::error::Configure ATTIC_READ_URL with a credential-free HTTPS cache endpoint.'
           exit 1
         fi
     - name: Connect to the tailnet
+      if: inputs.client-id != ''
       uses: tailscale/github-action@064b10558093f38325e838ddea35486bdc6b1d5c # v4
       with:
         oauth-client-id: ${{ inputs.client-id }}
@@ -38,14 +59,31 @@ runs:
     - name: Configure the signed Attic substituter
       shell: bash
       env:
+        CLIENT_ID: ${{ inputs.client-id }}
+        READ_URL: ${{ inputs.read-url }}
         PUBLIC_KEY: ${{ inputs.public-key }}
+        REQUIRED_INSTALLABLE: ${{ inputs.required-installable }}
       run: |
-        cache_url=http://abraxas.quetzal-celsius.ts.net:8080/fleet
-        curl --fail --silent --show-error --max-time 15 "$cache_url/nix-cache-info" > /dev/null
+        cache_url=${READ_URL%/}
+        if [[ -n "$CLIENT_ID" ]]; then
+          cache_url=http://abraxas.quetzal-celsius.ts.net:8080/fleet
+        fi
+        if ! curl --fail --silent --show-error --max-time 15 "$cache_url/nix-cache-info" > /dev/null; then
+          echo "::error::Attic cache unavailable at $cache_url."
+          exit 1
+        fi
+        export NIX_CONFIG="${NIX_CONFIG:-}"$'\n'"extra-substituters = $cache_url?priority=10"$'\n'"extra-trusted-public-keys = $PUBLIC_KEY"
+        if [[ -n "$REQUIRED_INSTALLABLE" ]]; then
+          path=$(nix eval --no-write-lock-file --raw "$REQUIRED_INSTALLABLE.outPath")
+          if ! nix path-info --store "$cache_url" "$path" >/dev/null ||
+             ! nix-store --realise "$path" --option require-sigs true \
+                 --option max-jobs 0 --option builders "" >/dev/null; then
+            echo "::error::Required Attic output unavailable for $REQUIRED_INSTALLABLE: $path. Populate the signed closure before retrying CI."
+            exit 1
+          fi
+        fi
         {
           printf '%s\n' 'NIX_CONFIG<<FLEET_NIX_CONFIG'
-          printf '%s\n' "${NIX_CONFIG:-}"
-          printf 'extra-substituters = %s?priority=10\n' "$cache_url"
-          printf 'extra-trusted-public-keys = %s\n' "$PUBLIC_KEY"
+          printf '%s\n' "$NIX_CONFIG"
           printf '%s\n' FLEET_NIX_CONFIG
         } >> "$GITHUB_ENV"

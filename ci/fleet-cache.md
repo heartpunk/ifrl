@@ -1,51 +1,34 @@
 # Fleet Nix cache in CI
 
-Trusted pushes to `main` can use the signed Attic cache at
-`http://abraxas.quetzal-celsius.ts.net:8080/fleet`. Pull request jobs and
-reusable baselines use the existing public Cachix caches. The fleet setup
-provides Nix with an independently obtained public signing key and a
-substituter priority of 10. Nix continues to require signatures.
+IFRL configures the signed Attic substituter before the Nix consumers in
+required CI, the Python and Lean baselines, the Actions audit, and the
+BuildBuddy image workflow. Reusable workflows read the caller's repository
+variables. Set `ATTIC_CI_ENABLED=true` and `ATTIC_PUBLIC_KEY` to enable the
+cache with its independently verified signing key. Attic has priority 10.
 
-Enable each repository after the following prerequisites are in place:
+Set `ATTIC_READ_URL` to the credential-free HTTPS endpoint for an Attic cache
+containing only closures approved for distribution to PR runners. Limit the
+endpoint to binary-cache GET and HEAD operations. This path is used by
+reusable workflows, image jobs, and PR contexts without a Tailscale identity.
+It needs no OIDC permission or repository secret.
 
-1. Confirm the existing Abraxas service supports unauthenticated binary-cache
-   reads over the tailnet and serves the expected signing key. Verify the key
-   through the operator's trusted deployment configuration.
-2. Configure a distinct Tailscale workload identity per repository, issued by
-   `https://token.actions.githubusercontent.com`. Match the exact audience
-   and the repository's exact subject for `refs/heads/main`. For repositories
-   using GitHub's immutable subjects, the format is
-   `repo:heartpunk@114833/<repo>@<repository-id>:ref:refs/heads/main`. Older
-   repositories may still use `repo:heartpunk/<repo>:ref:refs/heads/main`.
-   Match the repository's configured format and, where supported, require
-   the `event_name` claim to equal `push`. Give
-   `tag:github-attic-ci` access only to TCP port 8080 on the Abraxas cache
-   host. Check that no existing grant opens additional destinations or SSH to
-   that tag. The CI job requests an ephemeral node via OIDC.
-3. Set repository variables `ATTIC_TS_CLIENT_ID`, `ATTIC_TS_AUDIENCE`, and
-   `ATTIC_PUBLIC_KEY`. Set the repository secret `ATTIC_PUSH_TOKEN` using
-   its own expiring token limited to publishing to `fleet`. The Attic client
-   reads the cache configuration before uploading. The existing public-read
-   permission on the tailnet-only cache supplies that read permission.
-   Follow GitHub's
-   default fork policy of withholding secrets and write permissions from
-   fork pull requests. Keep Tailscale's exact repository/branch restriction
-   independent of GitHub's pull request approval setting.
-4. Enable `ATTIC_CI_ENABLED=true` and run CI from a trusted push to
-   `main`. Existing `CACHIX_AUTH_TOKEN` is optional. Until the opt-in,
-   the migrated workflows build and use public substituters. They begin
-   publishing when Attic is enabled.
+The required CI workflow uses the private fleet endpoint
+`http://abraxas.quetzal-celsius.ts.net:8080/fleet` on main pushes through
+`ATTIC_TS_CLIENT_ID` and `ATTIC_TS_AUDIENCE`. Owner-authored same-repository
+PRs can use a distinct `ATTIC_PR_TS_CLIENT_ID` and `ATTIC_PR_TS_AUDIENCE`.
+Set the PR identity only after its issuer-side restrictions enforce the
+repository, PR event, and trusted caller, including exclusion of fork PRs.
+The workflow's event check is separate from that trust policy. Use the HTTPS
+read path when the federation cannot enforce those restrictions.
 
-Publish only the explicit profile roots collected during the checks. The
-publisher resolves each profile symlink to its exact Nix store path. Attic
-receives those roots first and computes the closure. If Attic fails, the
-job fails. Cachix receives the same roots after primary success, and an
-absent token or a failed mirror produces a warning.
+Restrict `tag:github-attic-ci` to TCP port 8080 on Abraxas and check that no
+other grant opens additional destinations or SSH to that tag. Leave the
+existing trusted-main identity pinned to its main-branch subject. Keep
+cache writes on IFRL pushes to main with the expiring, fleet-scoped
+`ATTIC_PUSH_TOKEN`. The optional Cachix mirror runs after Attic publication.
 
-For the first live rollout, record an exact path published on the main
-runner. On a fresh **authorized** runner, configure the same signed
-substituters and restore the path with builds disabled. Confirm the logs show
-an Attic substitution. Compare it with a fleet machine evaluating the same
-locked inputs, target and platform. To test fallback, repeat with Attic
-omitted and a known public Cachix path. Disable the repository variable if
-the fleet cache needs to be taken out of rotation.
+Jobs that consume IFRL's shared Angr environment check the exact output in
+Attic and restore its signed closure before building, with source and remote
+builders disabled for that restore. Ordinary closure dependencies can come
+from other configured substituters. Populate a new locked Angr closure in
+Attic before running CI against a changed pin.
