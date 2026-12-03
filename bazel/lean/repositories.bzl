@@ -103,7 +103,8 @@ def _artifacts(ctx):
             "MATHLIB_NO_CACHE_ON_UPDATE": "1",
         }
         _run(ctx, [lake, "exe", "cache", "get"] + _CACHE_MODULES, environment = env, timeout = 1800)
-        _run(ctx, [lake, "build"] + _BUILD_TARGETS, environment = env, timeout = 1800)
+        if ctx.getenv("IFRL_LEAN_ARTIFACTS_CACHE_ONLY") != "1":
+            _run(ctx, [lake, "build"] + _BUILD_TARGETS, environment = env, timeout = 1800)
         for package in sorted(packages):
             directory = ctx.path(".lake/packages/" + package + "/.lake/build/lib/lean")
             if directory.exists:
