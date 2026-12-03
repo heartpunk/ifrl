@@ -49,22 +49,15 @@ def _module(ctx):
     args.add("--setup", setup)
     args.add("-o", olean)
     args.add(source)
-    worker = ctx.file.worker_lean
-    env = {"LEAN_PATH": ":".join(sorted(roots))}
-    if worker:
-        sysroot = worker.dirname[:-len("/bin")]
-        env["LEAN_SYSROOT"] = sysroot
-        env["LD_LIBRARY_PATH"] = sysroot + "/lib/lean"
     ctx.actions.run(
-        executable = worker if worker else LEAN,
-        tools = depset(ctx.files.worker_runtime),
+        executable = LEAN,
         arguments = [args],
         inputs = depset([source, setup] + partitions + external),
         outputs = outputs,
-        env = env,
+        env = {"LEAN_PATH": ":".join(sorted(roots))},
         mnemonic = "LeanModule",
         progress_message = "Compiling " + name,
-        execution_requirements = {} if worker else {"no-remote": "1"},
+        execution_requirements = {} if ctx.attr.worker else {"no-remote": "1"},
     )
     return [
         DefaultInfo(files = depset(outputs)),
@@ -81,8 +74,7 @@ _module_rule = rule(
         "deps": attr.label_list(providers = [LeanModuleInfo]),
         "flags": attr.string_list(),
         "artifacts": attr.label(),
-        "worker_lean": attr.label(allow_single_file = True, cfg = "exec"),
-        "worker_runtime": attr.label(cfg = "exec"),
+        "worker": attr.bool(),
     },
 )
 
@@ -92,8 +84,7 @@ def lean_module(name, options = {}, external = False, worker = False, **kwargs):
         name = name,
         options = json.encode(options),
         artifacts = Label("@ifrl_lean_artifacts//:artifacts") if external else None,
-        worker_lean = Label("@ifrl_lean_worker//:bin/lean") if worker else None,
-        worker_runtime = Label("@ifrl_lean_worker//:runtime") if worker else None,
+        worker = worker,
         **kwargs
     )
 

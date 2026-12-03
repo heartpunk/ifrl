@@ -69,25 +69,6 @@ def _tools(ctx):
 
 _tools_repository = repository_rule(implementation = _tools, configure = True, local = True)
 
-def _worker_tools(ctx):
-    lean = _nix_tool(ctx, "lean")
-    _check_lean(ctx, lean)
-    # The BuildBuddy Nix image supplies the ELF interpreter and system libraries.
-    # Declare the flake's own Lean executable and matching sysroot as inputs.
-    bin = ctx.path(lean).dirname
-    compiler = bin.get_child(".lean-wrapped")
-    if not compiler.exists:
-        fail("The BuildBuddy Lean action requires the pinned Nix Lean distribution")
-    ctx.symlink(compiler, "bin/lean")
-    ctx.symlink(bin.dirname.get_child("lib").get_child("lean"), "lib/lean")
-    ctx.file("BUILD.bazel", """\
-package(default_visibility = ["//visibility:public"])
-exports_files(["bin/lean"])
-filegroup(name = "runtime", srcs = glob(["lib/lean/**"], allow_empty = False))
-""")
-
-_worker_tools_repository = repository_rule(implementation = _worker_tools, configure = True, local = True)
-
 def _artifacts(ctx):
     manifest = ctx.read(ctx.attr._manifest)
     packages = {item["name"]: item["rev"] for item in json.decode(manifest)["packages"]}
@@ -154,7 +135,6 @@ def _lean_repositories(ctx):
         patches = [Label("//bazel/lean/aesop:aesop.patch")],
         patch_strip = 1,
     )
-    _worker_tools_repository(name = "ifrl_lean_worker")
     _tools_repository(name = "ifrl_lean_tools")
     _artifact_repository(name = "ifrl_lean_artifacts")
 
