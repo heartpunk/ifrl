@@ -11,12 +11,11 @@ def _nix_tools(ctx):
         "cffi_python": "IFRL_ANGR_BAZEL_CFFI_PYTHON",
         "cpp": "IFRL_ANGR_BAZEL_CPP",
         "protobuf_python": "IFRL_ANGR_BAZEL_PROTOBUF_PYTHON",
-        "runtime_python": "IFRL_ANGR_BAZEL_RUNTIME_PYTHON",
     }
     for name, variable in tools.items():
         path = ctx.getenv(variable)
         if not path or not path.startswith("/nix/store/"):
-            fail("Run Bazel in the IFRL Nix development shell to supply " + variable)
+            fail("Run Bazel in the IFRL angr Nix development shell to supply " + variable)
         ctx.symlink(path, name)
     for name, variable in {
         "nanobind": "IFRL_ANGR_BAZEL_NANOBIND",
@@ -24,7 +23,7 @@ def _nix_tools(ctx):
     }.items():
         path = ctx.getenv(variable)
         if not path or not path.startswith("/nix/store/") or not ctx.path(path).exists:
-            fail("Run Bazel in the IFRL Nix development shell to supply " + variable)
+            fail("Run Bazel in the IFRL angr Nix development shell to supply " + variable)
         ctx.symlink(path, name)
     ctx.file("BUILD.bazel", ctx.read(Label("//bazel/angr:nix-tools.BUILD.bazel")))
 

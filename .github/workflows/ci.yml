@@ -73,11 +73,11 @@ jobs:
         env: &buildbuddy_env
           BUILDBUDDY_API_KEY: ${{ secrets.BUILDBUDDY_API_KEY }}
           IFRL_BUILDBUDDY_IMAGE: ghcr.io/heartpunk/ifrl-buildbuddy-worker@sha256:5e8c35447874a7736ac3d60631fd9ec8a207df471e734f90d7035112f7c76176
-        run: bash ci/build-bazel.sh --repo_env=IFRL_LEAN_ARTIFACTS_CACHE_ONLY=1 //bazel/lean/...
+        run: bash ci/build-bazel.sh .#default --repo_env=IFRL_LEAN_ARTIFACTS_CACHE_ONLY=1 //bazel/lean/...
 
       - name: Build angr Bazel targets
         env: *buildbuddy_env
-        run: bash ci/build-bazel.sh --config=angr //bazel/angr:angr
+        run: bash ci/build-bazel.sh .#angr --config=angr //bazel/angr:angr
 
       - name: Check the mutation Python environment
         run: nix develop .#default --no-write-lock-file --command bash ci/mutation-python-smoke.sh

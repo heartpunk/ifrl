@@ -3,13 +3,14 @@
 Use the IFRL Nix shell and select the pinned angr toolchain.
 
 ```sh
-nix develop .#default --no-write-lock-file --command \
+nix develop .#angr --no-write-lock-file --command \
   bazel build --config=angr //bazel/angr:angr
 ```
 
 The aggregate builds the native products and the Python library graph on x86-64
-Linux. Use `//bazel/angr:python` as the Python dependency. The Nix Python build
-and runtime environments supply the external dependencies.
+Linux. Use `//bazel/angr:python` as the Python dependency. The Nix package
+`angr-bazel-runtime-python` provides the interpreter and the external runtime
+dependencies.
 
 The graph follows the stock angr 10.0.7 derivation at nixpkgs
 `64ddccbf374aab3ea6affce4244416f3bc0028da`. The angr phases and Rust

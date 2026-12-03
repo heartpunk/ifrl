@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+shell=$1
+shift
 startup_flags=()
 build_flags=()
 if [[ -n "${BUILDBUDDY_API_KEY:-}" ]]; then
@@ -15,5 +17,5 @@ if [[ -n "${BUILDBUDDY_API_KEY:-}" ]]; then
 fi
 unset BUILDBUDDY_API_KEY
 
-nix develop .#default --no-write-lock-file --command \
+nix develop "$shell" --no-write-lock-file --command \
   bazel "${startup_flags[@]}" build "${build_flags[@]}" "$@"
