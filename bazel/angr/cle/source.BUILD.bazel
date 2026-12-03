@@ -1,0 +1,14 @@
+load("@rules_python//python:defs.bzl", "py_library")
+
+py_library(
+    name = "cle",
+    srcs = glob(["cle/**/*.py"]),
+    data = ["cle/py.typed"],
+    imports = ["."],
+    precompile = "disabled",
+    visibility = ["//visibility:public"],
+    deps = [
+        "@ifrl_archinfo_source//:archinfo",
+        "@ifrl_pyvex_source//:pyvex",
+    ],
+)

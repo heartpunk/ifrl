@@ -1,0 +1,18 @@
+load("@ifrl_angr_crates//:defs.bzl", "aliases", "all_crate_deps")
+load("@rules_rust//rust:defs.bzl", "rust_shared_library")
+
+rust_shared_library(
+    name = "rustylib",
+    srcs = glob(["src/**/*.rs"]),
+    aliases = aliases(),
+    crate_root = "src/lib.rs",
+    edition = "2024",
+    proc_macro_deps = all_crate_deps(proc_macro = True),
+    visibility = ["//visibility:public"],
+    deps = all_crate_deps(normal = True) + [
+        "//native/clarirs-core",
+        "//native/clarirs-num",
+        "//native/clarirs-vsa",
+        "//native/clarirs-z3",
+    ],
+)

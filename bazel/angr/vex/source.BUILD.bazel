@@ -28,6 +28,12 @@ genrule(
     visibility = ["//visibility:public"],
 )
 
+filegroup(
+    name = "package_headers",
+    srcs = glob(["pub/*.h"]) + [":guest_offsets"],
+    visibility = ["//visibility:public"],
+)
+
 # Translation units from PyVEX's pinned CMake VEX_SRC, in upstream order.
 cc_library(
     name = "vex",

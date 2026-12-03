@@ -1,0 +1,7 @@
+exports_files(["source.BUILD.bazel"])
+
+alias(
+    name = "pypcode",
+    actual = "@ifrl_pypcode_source//:pypcode",
+    visibility = ["//visibility:public"],
+)

@@ -1,0 +1,4 @@
+exports_files([
+    "cargo-bazel-lock.json",
+    "toolchain.BUILD.bazel",
+])
