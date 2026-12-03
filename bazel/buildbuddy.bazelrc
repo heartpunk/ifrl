@@ -1,0 +1,13 @@
+# Select this profile with --config=buildbuddy and pass the worker image digest.
+# Credentials belong in the user's local Bazel RC.
+build:buildbuddy --bes_results_url=https://app.buildbuddy.io/invocation/
+build:buildbuddy --bes_backend=grpcs://remote.buildbuddy.io
+build:buildbuddy --remote_cache=grpcs://remote.buildbuddy.io
+build:buildbuddy --remote_executor=grpcs://remote.buildbuddy.io
+build:buildbuddy --remote_local_fallback=false
+build:buildbuddy --spawn_strategy=remote
+build:buildbuddy --build_python_zip=false
+build:buildbuddy --remote_download_outputs=toplevel
+build:buildbuddy --remote_timeout=20m
+build:buildbuddy --jobs=80
+build:buildbuddy --noannounce_rc

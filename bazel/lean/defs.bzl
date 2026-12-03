@@ -57,7 +57,7 @@ def _module(ctx):
         env = {"LEAN_PATH": ":".join(sorted(roots))},
         mnemonic = "LeanModule",
         progress_message = "Compiling " + name,
-        execution_requirements = {"no-remote": "1"},
+        execution_requirements = {} if ctx.attr.worker else {"no-remote": "1"},
     )
     return [
         DefaultInfo(files = depset(outputs)),
@@ -74,14 +74,51 @@ _module_rule = rule(
         "deps": attr.label_list(providers = [LeanModuleInfo]),
         "flags": attr.string_list(),
         "artifacts": attr.label(),
+        "worker": attr.bool(),
     },
 )
 
-def lean_module(name, options = {}, external = False, **kwargs):
+def lean_module(name, options = {}, external = False, worker = False, **kwargs):
     """Build one module with the imports and compiler options resolved by Lake."""
     _module_rule(
         name = name,
         options = json.encode(options),
         artifacts = Label("@ifrl_lean_artifacts//:artifacts") if external else None,
+        worker = worker,
         **kwargs
     )
+
+def _prebuilt_module(ctx):
+    return [
+        LeanModuleInfo(
+            name = ctx.attr.module_name,
+            olean = ctx.file.olean,
+            server = ctx.file.server,
+            ir_sig = ctx.file.ir_sig,
+            ir = ctx.file.ir,
+        ),
+    ]
+
+_prebuilt = rule(
+    implementation = _prebuilt_module,
+    attrs = {
+        "module_name": attr.string(mandatory = True),
+        "olean": attr.label(mandatory = True, allow_single_file = True),
+        "server": attr.label(mandatory = True, allow_single_file = True),
+        "ir_sig": attr.label(mandatory = True, allow_single_file = True),
+        "ir": attr.label(mandatory = True, allow_single_file = True),
+    },
+)
+
+def lean_prebuilt_modules(package_name, modules):
+    """Expose the recorded partitions of already-built upstream modules."""
+    for module in modules:
+        stem = "@ifrl_lean_artifacts//:lib/" + package_name + "/" + module.replace(".", "/")
+        _prebuilt(
+            name = module,
+            module_name = module,
+            olean = Label(stem + ".olean"),
+            server = Label(stem + ".olean.server"),
+            ir_sig = Label(stem + ".ir.sig"),
+            ir = Label(stem + ".ir"),
+        )

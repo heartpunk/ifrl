@@ -1,0 +1,7 @@
+exports_files(["aesop.patch"])
+
+alias(
+    name = "aesop",
+    actual = "@ifrl_aesop//:recorded",
+    visibility = ["//visibility:public"],
+)

@@ -1,5 +1,7 @@
 """Local Nix tools and pinned third-party Lake artifacts for Lean actions."""
 
+load("@bazel_tools//tools/build_defs/repo:http.bzl", "http_archive")
+
 _LEAN_COMMIT = "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9"
 
 _CACHE_MODULES = [
@@ -108,10 +110,9 @@ def _artifacts(ctx):
 
     ctx.file("BUILD.bazel", """\
 package(default_visibility = ["//visibility:public"])
-filegroup(
-    name = "artifacts",
-    srcs = glob(["lib/**/*.olean", "lib/**/*.olean.*", "lib/**/*.ir", "lib/**/*.ir.sig"], allow_empty = False),
-)
+_artifacts = glob(["lib/**/*.olean", "lib/**/*.olean.*", "lib/**/*.ir", "lib/**/*.ir.sig"], allow_empty = False)
+exports_files(_artifacts)
+filegroup(name = "artifacts", srcs = _artifacts)
 """)
 
 _artifact_repository = repository_rule(
@@ -122,7 +123,18 @@ _artifact_repository = repository_rule(
     },
 )
 
-def _lean_repositories(_ctx):
+def _lean_repositories(ctx):
+    packages = json.decode(ctx.read(Label("//bazel/lean:lake-manifest.json")))["packages"]
+    aesop = {pkg["name"]: pkg["rev"] for pkg in packages}["aesop"]
+    http_archive(
+        name = "ifrl_aesop",
+        url = "https://codeload.github.com/leanprover-community/aesop/tar.gz/" + aesop,
+        sha256 = "124d88dd049f354e09ccee1e99cf7488f42e986f1c00a40ca39e46647d26c3dd",
+        strip_prefix = "aesop-" + aesop,
+        type = "tar.gz",
+        patches = [Label("//bazel/lean/aesop:aesop.patch")],
+        patch_strip = 1,
+    )
     _tools_repository(name = "ifrl_lean_tools")
     _artifact_repository(name = "ifrl_lean_artifacts")
 
