@@ -16,6 +16,9 @@ inputs:
   required-installable:
     description: Flake installable whose exact output must be copied from Attic before building
     default: ''
+  required-installables:
+    description: Additional flake installables to restore, one per line
+    default: ''
 runs:
   using: composite
   steps:
@@ -63,21 +66,23 @@ runs:
         CACHE_URL: ${{ steps.endpoint.outputs.url }}
         PUBLIC_KEY: ${{ inputs.public-key }}
         REQUIRED_INSTALLABLE: ${{ inputs.required-installable }}
+        REQUIRED_INSTALLABLES: ${{ inputs.required-installables }}
       run: |
         if ! curl --fail --location --silent --show-error --max-time 30 "$CACHE_URL/nix-cache-info" > /dev/null; then
           echo "::error::Attic cache unavailable at $CACHE_URL."
           exit 1
         fi
         export NIX_CONFIG="${NIX_CONFIG:-}"$'\n'"extra-substituters = $CACHE_URL?priority=10"$'\n'"extra-trusted-public-keys = $PUBLIC_KEY"
-        if [[ -n "$REQUIRED_INSTALLABLE" ]]; then
-          path=$(nix eval --no-write-lock-file --raw "$REQUIRED_INSTALLABLE.outPath")
+        while IFS= read -r installable; do
+          [[ -n "$installable" ]] || continue
+          path=$(nix eval --no-write-lock-file --raw "$installable.outPath")
           if ! nix path-info --store "$CACHE_URL" "$path" >/dev/null ||
              ! nix-store --realise "$path" --option require-sigs true \
                  --option max-jobs 0 --option builders "" >/dev/null; then
-            echo "::error::Required Attic output unavailable for $REQUIRED_INSTALLABLE: $path. Populate the signed closure before retrying CI."
+            echo "::error::Required Attic output unavailable for $installable: $path. Populate the signed closure before retrying CI."
             exit 1
           fi
-        fi
+        done <<< "$REQUIRED_INSTALLABLE"$'\n'"$REQUIRED_INSTALLABLES"
         {
           printf '%s\n' 'NIX_CONFIG<<FLEET_NIX_CONFIG'
           printf '%s\n' "$NIX_CONFIG"

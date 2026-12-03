@@ -43,7 +43,11 @@ jobs:
           audience: ${{ (github.event_name == 'push' && github.ref == 'refs/heads/main') && vars.ATTIC_TS_AUDIENCE || '' }}
           read-url: ${{ vars.ATTIC_READ_URL }}
           public-key: ${{ vars.ATTIC_PUBLIC_KEY }}
-          required-installable: ${{ github.repository == 'heartpunk/ifrl' && '.#angr-python' || '' }}
+          required-installable: .#angr-python
+          required-installables: |
+            .#angr-bazel-cffi-python
+            .#angr-bazel-protobuf-python
+            .#angr-bazel-nanobind
       - name: Build the pinned development shell
         run: |
           mkdir -p "$RUNNER_TEMP/fleet-roots"
@@ -89,6 +93,14 @@ jobs:
 
       - name: Check the mutation Python environment
         run: nix develop .#default --no-write-lock-file --command bash ci/mutation-python-smoke.sh
+
+      - name: Record the Angr Bazel cache roots
+        if: github.repository == 'heartpunk/ifrl' && github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.ATTIC_CI_ENABLED == 'true'
+        run: |
+          for package in angr-bazel-cffi-python angr-bazel-protobuf-python angr-bazel-nanobind; do
+            path=$(nix eval --no-write-lock-file --raw ".#$package.outPath")
+            ln -s "$path" "$RUNNER_TEMP/fleet-roots/$package"
+          done
 
       - uses: ./.github/actions/fleet-cache-publish
         if: github.repository == 'heartpunk/ifrl' && github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.ATTIC_CI_ENABLED == 'true'

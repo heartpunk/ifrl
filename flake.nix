@@ -57,9 +57,14 @@
       };
 
       packages = forAllSystems (system:
-        let pkgs = pkgsFor system;
+        let
+          pkgs = pkgsFor system;
+          angrBazel = import ./nix/angr/bazel.nix { inherit pkgs; };
         in {
           actionlint = pkgs.actionlint;
+          angr-bazel-cffi-python = angrBazel.cffiPython;
+          angr-bazel-nanobind = angrBazel.nanobind;
+          angr-bazel-protobuf-python = angrBazel.protobufPython;
           angr-python = pythonFor system;
           cosmic-ray = pkgs.python312Packages.cosmic-ray;
           exit-codes = pkgs.python312Packages.exit-codes;

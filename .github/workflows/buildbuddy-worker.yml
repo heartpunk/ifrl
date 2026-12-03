@@ -50,7 +50,10 @@ jobs:
         with:
           read-url: ${{ vars.ATTIC_READ_URL }}
           public-key: ${{ vars.ATTIC_PUBLIC_KEY }}
-          required-installable: ${{ github.repository == 'heartpunk/ifrl' && '.#angr-python' || '' }}
+          required-installable: .#angr-python
+          required-installables: |
+            .#angr-bazel-cffi-python
+            .#angr-bazel-protobuf-python
       - name: Validate image startup without host environment or network
         run: |
           set -euo pipefail

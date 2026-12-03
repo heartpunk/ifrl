@@ -21,4 +21,8 @@ disabled. Other configured substituters can supply ordinary dependencies.
 When changing the locked Angr output, first populate Attic, then publish a
 new release with the approved paths and their signed narinfo files. Keep
 each original signature and use a flat NAR URL matching its release asset.
-Update the fixed URL in the cache action in the same PR as the pin.
+Export the versioned cache paths before changing the pin used by CI.
+The Angr Bazel shell also requires its CFFI environment, its protobuf
+generator environment (which references grpcio and grpcio-tools), and
+nanobind. The worker image requires both Python environments. Restore
+these exact outputs before realizing the shell or building the image.
