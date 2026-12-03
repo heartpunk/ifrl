@@ -143,6 +143,7 @@ def lean_module(name, options = {}, external = False, worker = False, deps = [],
 
 def _prebuilt_module(ctx):
     return [
+        DefaultInfo(files = depset([ctx.file.olean, ctx.file.server, ctx.file.private, ctx.file.ir_sig, ctx.file.ir])),
         LeanModuleInfo(
             name = ctx.attr.module_name,
             olean = ctx.file.olean,
@@ -158,6 +159,7 @@ _prebuilt = rule(
         "module_name": attr.string(mandatory = True),
         "olean": attr.label(mandatory = True, allow_single_file = True),
         "server": attr.label(mandatory = True, allow_single_file = True),
+        "private": attr.label(mandatory = True, allow_single_file = True),
         "ir_sig": attr.label(mandatory = True, allow_single_file = True),
         "ir": attr.label(mandatory = True, allow_single_file = True),
     },
@@ -172,6 +174,7 @@ def lean_prebuilt_modules(package_name, modules):
             module_name = module,
             olean = Label(stem + ".olean"),
             server = Label(stem + ".olean.server"),
+            private = Label(stem + ".olean.private"),
             ir_sig = Label(stem + ".ir.sig"),
             ir = Label(stem + ".ir"),
         )
