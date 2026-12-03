@@ -87,6 +87,12 @@ jobs:
             bazel "${startup_flags[@]}" build "${build_flags[@]}" \
             --repo_env=IFRL_LEAN_ARTIFACTS_CACHE_ONLY=1 //bazel/lean/...
 
+      - name: Verify Mathlib Bazel incrementality through BuildBuddy
+        env:
+          BUILDBUDDY_API_KEY: ${{ secrets.BUILDBUDDY_API_KEY }}
+          IFRL_BUILDBUDDY_IMAGE: ghcr.io/heartpunk/ifrl-buildbuddy-worker@sha256:5e8c35447874a7736ac3d60631fd9ec8a207df471e734f90d7035112f7c76176
+        run: nix develop .#default --no-write-lock-file --command bash ci/mathlib-bazel-incrementality.sh
+
       - name: Check the mutation Python environment
         run: nix develop .#default --no-write-lock-file --command bash ci/mutation-python-smoke.sh
 
