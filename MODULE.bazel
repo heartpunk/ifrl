@@ -15,3 +15,6 @@ use_repo(floatlib, "ifrl_floatlib")
 
 batteries = use_extension("//bazel/lean:repositories.bzl", "batteries_module")
 use_repo(batteries, "ifrl_batteries")
+
+angr = use_extension("//bazel/angr:repositories.bzl", "angr_repositories")
+use_repo(angr, "ifrl_pyvex_source", "ifrl_vex_source")

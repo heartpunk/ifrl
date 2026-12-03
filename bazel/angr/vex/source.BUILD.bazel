@@ -1,0 +1,109 @@
+load("@rules_cc//cc:cc_binary.bzl", "cc_binary")
+load("@rules_cc//cc:cc_library.bzl", "cc_library")
+
+package(default_visibility = ["//visibility:private"])
+
+exports_files(glob(["pub/*.h"]) + ["LICENSE.GPL", "LICENSE.README"])
+
+cc_library(
+    name = "public_headers",
+    hdrs = glob(["pub/*.h"]),
+    includes = ["pub"],
+    visibility = ["//visibility:public"],
+)
+
+cc_binary(
+    name = "genoffsets",
+    srcs = ["auxprogs/genoffsets.c"],
+    copts = ["-std=gnu99"],
+    local_defines = ["AVX_512"],
+    deps = [":public_headers"],
+)
+
+genrule(
+    name = "guest_offsets",
+    outs = ["pub/libvex_guest_offsets.h"],
+    cmd = "$(execpath :genoffsets) > $@",
+    tools = [":genoffsets"],
+    visibility = ["//visibility:public"],
+)
+
+# Translation units from PyVEX's pinned CMake VEX_SRC, in upstream order.
+cc_library(
+    name = "vex",
+    srcs = [
+        "priv/guest_amd64_helpers.c",
+        "priv/guest_amd64_helpers_AVX512.c",
+        "priv/guest_amd64_toIR.c",
+        "priv/guest_arm64_helpers.c",
+        "priv/guest_arm64_toIR.c",
+        "priv/guest_arm_helpers.c",
+        "priv/guest_arm_toIR.c",
+        "priv/guest_generic_bb_to_IR.c",
+        "priv/guest_generic_x87.c",
+        "priv/guest_mips_helpers.c",
+        "priv/guest_mips_toIR.c",
+        "priv/guest_mipsdsp_toIR.c",
+        "priv/guest_nanomips_helpers.c",
+        "priv/guest_nanomips_toIR.c",
+        "priv/guest_ppc_helpers.c",
+        "priv/guest_ppc_toIR.c",
+        "priv/guest_riscv64_helpers.c",
+        "priv/guest_riscv64_toIR.c",
+        "priv/guest_s390_helpers.c",
+        "priv/guest_s390_toIR.c",
+        "priv/guest_x86_helpers.c",
+        "priv/guest_x86_toIR.c",
+        "priv/host_amd64_defs.c",
+        "priv/host_amd64_isel.c",
+        "priv/host_amd64_maddf.c",
+        "priv/host_arm64_defs.c",
+        "priv/host_arm64_isel.c",
+        "priv/host_arm_defs.c",
+        "priv/host_arm_isel.c",
+        "priv/host_generic_maddf.c",
+        "priv/host_generic_reg_alloc2.c",
+        "priv/host_generic_reg_alloc3.c",
+        "priv/host_generic_AVX512_stub.c",
+        "priv/host_generic_regs.c",
+        "priv/host_generic_simd128.c",
+        "priv/host_generic_simd256.c",
+        "priv/host_generic_simd64.c",
+        "priv/host_mips_defs.c",
+        "priv/host_mips_isel.c",
+        "priv/host_nanomips_defs.c",
+        "priv/host_nanomips_isel.c",
+        "priv/host_ppc_defs.c",
+        "priv/host_ppc_isel.c",
+        "priv/host_riscv64_defs.c",
+        "priv/host_riscv64_isel.c",
+        "priv/host_s390_defs.c",
+        "priv/host_s390_isel.c",
+        "priv/host_x86_defs.c",
+        "priv/host_x86_isel.c",
+        "priv/ir_defs.c",
+        "priv/ir_defs_AVX512.c",
+        "priv/ir_inject.c",
+        "priv/ir_match.c",
+        "priv/ir_opt.c",
+        "priv/main_globals.c",
+        "priv/main_main_AVX512.c",
+        "priv/main_util.c",
+        "priv/multiarch_main_main.c",
+        "priv/objdump/dis-init.c",
+        "priv/objdump/s390-dis.c",
+        "priv/objdump/s390-opc.c",
+    ] + glob(["priv/*.h", "priv/objdump/*.h"]),
+    hdrs = [":guest_offsets"],
+    textual_hdrs = [
+        "priv/guest_amd64_toIR_AVX512.c",
+        "priv/host_amd64_isel_AVX512.c",
+        "priv/main_main.c",
+        "priv/objdump/s390-opc.tab",
+    ],
+    copts = ["-O3", "-std=gnu99"],
+    includes = ["priv"],
+    local_defines = ["AVX_512", "NDEBUG", "PYVEX"],
+    visibility = ["//visibility:public"],
+    deps = [":public_headers"],
+)

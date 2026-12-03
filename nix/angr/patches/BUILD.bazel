@@ -1,0 +1,6 @@
+exports_files([
+    "vex-cmpxchg-preserve-rax.patch",
+    "vex-fchs-clear-c1.patch",
+    "vex-pclmul-ignore-register-rex-x.patch",
+    "vex-rotate-through-carry-preserve-zero-count-flags.patch",
+])

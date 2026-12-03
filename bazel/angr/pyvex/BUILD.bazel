@@ -1,0 +1,7 @@
+exports_files(["source.BUILD.bazel"])
+
+alias(
+    name = "libpyvex",
+    actual = "@ifrl_pyvex_source//:libpyvex.so",
+    visibility = ["//visibility:public"],
+)
