@@ -13,14 +13,21 @@ Enable each repository after the following prerequisites are in place:
    through the operator's trusted deployment configuration.
 2. Configure a distinct Tailscale workload identity per repository, issued by
    `https://token.actions.githubusercontent.com`. Match the exact audience
-   and subject `repo:heartpunk/<repo>:ref:refs/heads/main`. Keep alternate
-   subjects for pull requests, other branches and tags out of this trust. Give
+   and the repository's exact subject for `refs/heads/main`. For repositories
+   using GitHub's immutable subjects, the format is
+   `repo:heartpunk@114833/<repo>@<repository-id>:ref:refs/heads/main`. Older
+   repositories may still use `repo:heartpunk/<repo>:ref:refs/heads/main`.
+   Match the repository's configured format and, where supported, require
+   the `event_name` claim to equal `push`. Give
    `tag:github-attic-ci` access only to TCP port 8080 on the Abraxas cache
    host. Check that no existing grant opens additional destinations or SSH to
    that tag. The CI job requests an ephemeral node via OIDC.
 3. Set repository variables `ATTIC_TS_CLIENT_ID`, `ATTIC_TS_AUDIENCE`, and
    `ATTIC_PUBLIC_KEY`. Set the repository secret `ATTIC_PUSH_TOKEN` using
-   its own expiring token limited to pushing to `fleet`. Follow GitHub's
+   its own expiring token limited to publishing to `fleet`. The Attic client
+   reads the cache configuration before uploading. The existing public-read
+   permission on the tailnet-only cache supplies that read permission.
+   Follow GitHub's
    default fork policy of withholding secrets and write permissions from
    fork pull requests. Keep Tailscale's exact repository/branch restriction
    independent of GitHub's pull request approval setting.
