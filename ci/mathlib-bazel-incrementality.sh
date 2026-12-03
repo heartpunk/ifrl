@@ -180,8 +180,8 @@ if [[ ! -f "$declaration_source" ]]; then
     exit 1
 fi
 begin_edit "$declaration_source"
-printf '\n\ntheorem IFRLMathlibBazelIncrementalProbe : (0 : Nat) = 0 := rfl\n' \
-    >> "$declaration_source"
+printf '\n\ntheorem IFRLMathlibBazelIncrementalProbe_%s_%s : (0 : Nat) = 0 := rfl\n' \
+    "${GITHUB_RUN_ID:-manual}" "${GITHUB_RUN_ATTEMPT:-1}" >> "$declaration_source"
 run_probe public-declaration
 assert_modules "$probe_dir/public-declaration.exec.json" \
     "Mathlib.Analysis.SpecialFunctions.Pow.Complex" \
