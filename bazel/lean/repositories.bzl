@@ -125,7 +125,8 @@ _artifact_repository = repository_rule(
 
 def _lean_repositories(ctx):
     packages = json.decode(ctx.read(Label("//bazel/lean:lake-manifest.json")))["packages"]
-    aesop = {pkg["name"]: pkg["rev"] for pkg in packages}["aesop"]
+    revisions = {pkg["name"]: pkg["rev"] for pkg in packages}
+    aesop = revisions["aesop"]
     http_archive(
         name = "ifrl_aesop",
         url = "https://codeload.github.com/leanprover-community/aesop/tar.gz/" + aesop,
@@ -133,6 +134,16 @@ def _lean_repositories(ctx):
         strip_prefix = "aesop-" + aesop,
         type = "tar.gz",
         patches = [Label("//bazel/lean/aesop:aesop.patch")],
+        patch_strip = 1,
+    )
+    floatlib = revisions["floatlib"]
+    http_archive(
+        name = "ifrl_floatlib",
+        url = "https://codeload.github.com/lean-dojo/FloatLib/tar.gz/" + floatlib,
+        sha256 = "81e701fa0a1ded0250fa693ce0098248353fd4a2bb5ab3e8b3a462e265c6c839",
+        strip_prefix = "FloatLib-" + floatlib,
+        type = "tar.gz",
+        patches = [Label("//bazel/lean/floatlib:floatlib.patch")],
         patch_strip = 1,
     )
     _tools_repository(name = "ifrl_lean_tools")

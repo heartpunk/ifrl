@@ -1,0 +1,7 @@
+exports_files(["floatlib.patch"])
+
+alias(
+    name = "floatlib",
+    actual = "@ifrl_floatlib//:recorded",
+    visibility = ["//visibility:public"],
+)
