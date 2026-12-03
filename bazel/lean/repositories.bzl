@@ -144,6 +144,7 @@ def _lean_repositories(ctx):
         url = "https://codeload.github.com/leanprover-community/batteries/tar.gz/" + batteries,
         sha256 = "dfb91e30d8a0f7665d3b7c1ca7ffcae70e973d35a6a6cea09a913589a64fd016",
         strip_prefix = "batteries-" + batteries,
+        type = "tar.gz",
         build_file = Label("//bazel/lean/batteries:source.BUILD.bazel"),
     )
     aesop_module = ctx.path(source_build).dirname.get_child("module")
