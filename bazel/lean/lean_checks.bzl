@@ -1,7 +1,7 @@
 """Run checks against the artifacts produced by the ordinary Lean module graph."""
 
-load(":defs.bzl", "LeanModuleInfo")
 load("@ifrl_lean_tools//:tools.bzl", "LEAN")
+load(":defs.bzl", "LeanModuleInfo")
 
 _LeanRunfiles = provider(fields = ["entries"])
 
@@ -10,7 +10,7 @@ _ARTIFACT_SUFFIXES = [".olean", ".olean.private", ".olean.server", ".ir", ".ir.s
 def _collect(target, ctx):
     transitive = [
         dep[_LeanRunfiles].entries
-        for attr_name in ["deps", "srcs"]
+        for attr_name in ["deps", "srcs", "transitive_deps"]
         for dep in getattr(ctx.rule.attr, attr_name, [])
         if _LeanRunfiles in dep
     ]
@@ -31,7 +31,7 @@ def _collect(target, ctx):
             entries.append(("sources/" + stem + ".lean", source, priority))
     return [_LeanRunfiles(entries = depset(entries, transitive = transitive))]
 
-_runtime_aspect = aspect(implementation = _collect, attr_aspects = ["deps", "srcs"])
+_runtime_aspect = aspect(implementation = _collect, attr_aspects = ["deps", "srcs", "transitive_deps"])
 
 def _runfile_path(ctx, file):
     if file.short_path.startswith("../"):
