@@ -1,0 +1,37 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Defs",
+    src = "@ifrl_mathlib_source//:Mathlib/Basic/Countable/Defs.lean",
+    module_name = "Mathlib.Basic.Countable.Defs",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Basic.Countable.Defs"],
+)
+
+lean_module(
+    name = "Small",
+    src = "@ifrl_mathlib_source//:Mathlib/Basic/Countable/Small.lean",
+    module_name = "Mathlib.Basic.Countable.Small",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Basic.Countable.Small"],
+)
+
+lean_module(
+    name = "Basic",
+    src = "@ifrl_mathlib_source//:Mathlib/Basic/Countable/Basic.lean",
+    module_name = "Mathlib.Basic.Countable.Basic",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Basic.Countable.Basic"],
+)

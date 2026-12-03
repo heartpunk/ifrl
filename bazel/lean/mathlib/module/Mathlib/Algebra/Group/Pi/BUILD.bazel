@@ -1,0 +1,48 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Basic",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Group/Pi/Basic.lean",
+    module_name = "Mathlib.Algebra.Group.Pi.Basic",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Group.Pi.Basic"],
+)
+
+lean_module(
+    name = "Torsion",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Group/Pi/Torsion.lean",
+    module_name = "Mathlib.Algebra.Group.Pi.Torsion",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Group.Pi.Torsion"],
+)
+
+lean_module(
+    name = "Hom",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Group/Pi/Hom.lean",
+    module_name = "Mathlib.Algebra.Group.Pi.Hom",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Group.Pi.Hom"],
+)
+
+lean_module(
+    name = "Lemmas",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Group/Pi/Lemmas.lean",
+    module_name = "Mathlib.Algebra.Group.Pi.Lemmas",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Group.Pi.Lemmas"],
+)

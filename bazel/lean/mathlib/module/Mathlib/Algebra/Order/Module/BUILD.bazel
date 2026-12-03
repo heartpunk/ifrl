@@ -1,0 +1,48 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Defs",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Order/Module/Defs.lean",
+    module_name = "Mathlib.Algebra.Order.Module.Defs",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Order.Module.Defs"],
+)
+
+lean_module(
+    name = "Field",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Order/Module/Field.lean",
+    module_name = "Mathlib.Algebra.Order.Module.Field",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Order.Module.Field"],
+)
+
+lean_module(
+    name = "Pointwise",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Order/Module/Pointwise.lean",
+    module_name = "Mathlib.Algebra.Order.Module.Pointwise",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Order.Module.Pointwise"],
+)
+
+lean_module(
+    name = "Rat",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Order/Module/Rat.lean",
+    module_name = "Mathlib.Algebra.Order.Module.Rat",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Order.Module.Rat"],
+)

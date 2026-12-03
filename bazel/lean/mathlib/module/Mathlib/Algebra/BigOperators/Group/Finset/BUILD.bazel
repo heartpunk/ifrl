@@ -1,0 +1,92 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Defs",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/BigOperators/Group/Finset/Defs.lean",
+    module_name = "Mathlib.Algebra.BigOperators.Group.Finset.Defs",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.BigOperators.Group.Finset.Defs"],
+)
+
+lean_module(
+    name = "Basic",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/BigOperators/Group/Finset/Basic.lean",
+    module_name = "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.BigOperators.Group.Finset.Basic"],
+)
+
+lean_module(
+    name = "Piecewise",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/BigOperators/Group/Finset/Piecewise.lean",
+    module_name = "Mathlib.Algebra.BigOperators.Group.Finset.Piecewise",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.BigOperators.Group.Finset.Piecewise"],
+)
+
+lean_module(
+    name = "Lemmas",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/BigOperators/Group/Finset/Lemmas.lean",
+    module_name = "Mathlib.Algebra.BigOperators.Group.Finset.Lemmas",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.BigOperators.Group.Finset.Lemmas"],
+)
+
+lean_module(
+    name = "Pi",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/BigOperators/Group/Finset/Pi.lean",
+    module_name = "Mathlib.Algebra.BigOperators.Group.Finset.Pi",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.BigOperators.Group.Finset.Pi"],
+)
+
+lean_module(
+    name = "Indicator",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/BigOperators/Group/Finset/Indicator.lean",
+    module_name = "Mathlib.Algebra.BigOperators.Group.Finset.Indicator",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.BigOperators.Group.Finset.Indicator"],
+)
+
+lean_module(
+    name = "Sigma",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/BigOperators/Group/Finset/Sigma.lean",
+    module_name = "Mathlib.Algebra.BigOperators.Group.Finset.Sigma",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.BigOperators.Group.Finset.Sigma"],
+)
+
+lean_module(
+    name = "Preimage",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/BigOperators/Group/Finset/Preimage.lean",
+    module_name = "Mathlib.Algebra.BigOperators.Group.Finset.Preimage",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.BigOperators.Group.Finset.Preimage"],
+)

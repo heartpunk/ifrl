@@ -1,0 +1,37 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "CollectFacts",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/Order/CollectFacts.lean",
+    module_name = "Mathlib.Tactic.Order.CollectFacts",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.Order.CollectFacts"],
+)
+
+lean_module(
+    name = "Preprocessing",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/Order/Preprocessing.lean",
+    module_name = "Mathlib.Tactic.Order.Preprocessing",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.Order.Preprocessing"],
+)
+
+lean_module(
+    name = "ToInt",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/Order/ToInt.lean",
+    module_name = "Mathlib.Tactic.Order.ToInt",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.Order.ToInt"],
+)

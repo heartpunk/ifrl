@@ -1,0 +1,70 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Lemmas",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/Linarith/Lemmas.lean",
+    module_name = "Mathlib.Tactic.Linarith.Lemmas",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.Linarith.Lemmas"],
+)
+
+lean_module(
+    name = "Datatypes",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/Linarith/Datatypes.lean",
+    module_name = "Mathlib.Tactic.Linarith.Datatypes",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.Linarith.Datatypes"],
+)
+
+lean_module(
+    name = "Parsing",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/Linarith/Parsing.lean",
+    module_name = "Mathlib.Tactic.Linarith.Parsing",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.Linarith.Parsing"],
+)
+
+lean_module(
+    name = "Verification",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/Linarith/Verification.lean",
+    module_name = "Mathlib.Tactic.Linarith.Verification",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.Linarith.Verification"],
+)
+
+lean_module(
+    name = "Preprocessing",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/Linarith/Preprocessing.lean",
+    module_name = "Mathlib.Tactic.Linarith.Preprocessing",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.Linarith.Preprocessing"],
+)
+
+lean_module(
+    name = "Frontend",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/Linarith/Frontend.lean",
+    module_name = "Mathlib.Tactic.Linarith.Frontend",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.Linarith.Frontend"],
+)

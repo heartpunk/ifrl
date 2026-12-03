@@ -1,0 +1,81 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Ring",
+    src = "@ifrl_mathlib_source//:Mathlib/GroupTheory/GroupAction/Ring.lean",
+    module_name = "Mathlib.GroupTheory.GroupAction.Ring",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.GroupTheory.GroupAction.Ring"],
+)
+
+lean_module(
+    name = "Hom",
+    src = "@ifrl_mathlib_source//:Mathlib/GroupTheory/GroupAction/Hom.lean",
+    module_name = "Mathlib.GroupTheory.GroupAction.Hom",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.GroupTheory.GroupAction.Hom"],
+)
+
+lean_module(
+    name = "Defs",
+    src = "@ifrl_mathlib_source//:Mathlib/GroupTheory/GroupAction/Defs.lean",
+    module_name = "Mathlib.GroupTheory.GroupAction.Defs",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.GroupTheory.GroupAction.Defs"],
+)
+
+lean_module(
+    name = "SubMulAction",
+    src = "@ifrl_mathlib_source//:Mathlib/GroupTheory/GroupAction/SubMulAction.lean",
+    module_name = "Mathlib.GroupTheory.GroupAction.SubMulAction",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.GroupTheory.GroupAction.SubMulAction"],
+)
+
+lean_module(
+    name = "ConjAct",
+    src = "@ifrl_mathlib_source//:Mathlib/GroupTheory/GroupAction/ConjAct.lean",
+    module_name = "Mathlib.GroupTheory.GroupAction.ConjAct",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.GroupTheory.GroupAction.ConjAct"],
+)
+
+lean_module(
+    name = "Basic",
+    src = "@ifrl_mathlib_source//:Mathlib/GroupTheory/GroupAction/Basic.lean",
+    module_name = "Mathlib.GroupTheory.GroupAction.Basic",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.GroupTheory.GroupAction.Basic"],
+)
+
+lean_module(
+    name = "Quotient",
+    src = "@ifrl_mathlib_source//:Mathlib/GroupTheory/GroupAction/Quotient.lean",
+    module_name = "Mathlib.GroupTheory.GroupAction.Quotient",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.GroupTheory.GroupAction.Quotient"],
+)

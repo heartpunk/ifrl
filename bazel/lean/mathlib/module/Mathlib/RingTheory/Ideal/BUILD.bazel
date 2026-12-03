@@ -1,0 +1,114 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Defs",
+    src = "@ifrl_mathlib_source//:Mathlib/RingTheory/Ideal/Defs.lean",
+    module_name = "Mathlib.RingTheory.Ideal.Defs",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.RingTheory.Ideal.Defs"],
+)
+
+lean_module(
+    name = "Lattice",
+    src = "@ifrl_mathlib_source//:Mathlib/RingTheory/Ideal/Lattice.lean",
+    module_name = "Mathlib.RingTheory.Ideal.Lattice",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.RingTheory.Ideal.Lattice"],
+)
+
+lean_module(
+    name = "Prime",
+    src = "@ifrl_mathlib_source//:Mathlib/RingTheory/Ideal/Prime.lean",
+    module_name = "Mathlib.RingTheory.Ideal.Prime",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.RingTheory.Ideal.Prime"],
+)
+
+lean_module(
+    name = "Span",
+    src = "@ifrl_mathlib_source//:Mathlib/RingTheory/Ideal/Span.lean",
+    module_name = "Mathlib.RingTheory.Ideal.Span",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.RingTheory.Ideal.Span"],
+)
+
+lean_module(
+    name = "Maximal",
+    src = "@ifrl_mathlib_source//:Mathlib/RingTheory/Ideal/Maximal.lean",
+    module_name = "Mathlib.RingTheory.Ideal.Maximal",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.RingTheory.Ideal.Maximal"],
+)
+
+lean_module(
+    name = "Nonunits",
+    src = "@ifrl_mathlib_source//:Mathlib/RingTheory/Ideal/Nonunits.lean",
+    module_name = "Mathlib.RingTheory.Ideal.Nonunits",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.RingTheory.Ideal.Nonunits"],
+)
+
+lean_module(
+    name = "Basic",
+    src = "@ifrl_mathlib_source//:Mathlib/RingTheory/Ideal/Basic.lean",
+    module_name = "Mathlib.RingTheory.Ideal.Basic",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.RingTheory.Ideal.Basic"],
+)
+
+lean_module(
+    name = "Operations",
+    src = "@ifrl_mathlib_source//:Mathlib/RingTheory/Ideal/Operations.lean",
+    module_name = "Mathlib.RingTheory.Ideal.Operations",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.RingTheory.Ideal.Operations"],
+)
+
+lean_module(
+    name = "Maps",
+    src = "@ifrl_mathlib_source//:Mathlib/RingTheory/Ideal/Maps.lean",
+    module_name = "Mathlib.RingTheory.Ideal.Maps",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.RingTheory.Ideal.Maps"],
+)
+
+lean_module(
+    name = "Prod",
+    src = "@ifrl_mathlib_source//:Mathlib/RingTheory/Ideal/Prod.lean",
+    module_name = "Mathlib.RingTheory.Ideal.Prod",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.RingTheory.Ideal.Prod"],
+)

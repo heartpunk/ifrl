@@ -1,0 +1,81 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Discrete",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/Instances/Discrete.lean",
+    module_name = "Mathlib.Topology.Instances.Discrete",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.Instances.Discrete"],
+)
+
+lean_module(
+    name = "Sign",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/Instances/Sign.lean",
+    module_name = "Mathlib.Topology.Instances.Sign",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.Instances.Sign"],
+)
+
+lean_module(
+    name = "Int",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/Instances/Int.lean",
+    module_name = "Mathlib.Topology.Instances.Int",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.Instances.Int"],
+)
+
+lean_module(
+    name = "Nat",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/Instances/Nat.lean",
+    module_name = "Mathlib.Topology.Instances.Nat",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.Instances.Nat"],
+)
+
+lean_module(
+    name = "Rat",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/Instances/Rat.lean",
+    module_name = "Mathlib.Topology.Instances.Rat",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.Instances.Rat"],
+)
+
+lean_module(
+    name = "ZMultiples",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/Instances/ZMultiples.lean",
+    module_name = "Mathlib.Topology.Instances.ZMultiples",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.Instances.ZMultiples"],
+)
+
+lean_module(
+    name = "RealVectorSpace",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/Instances/RealVectorSpace.lean",
+    module_name = "Mathlib.Topology.Instances.RealVectorSpace",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.Instances.RealVectorSpace"],
+)

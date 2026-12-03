@@ -1,0 +1,48 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Basic",
+    src = "@ifrl_mathlib_source//:Mathlib/Basic/Real/Basic.lean",
+    module_name = "Mathlib.Basic.Real.Basic",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Basic.Real.Basic"],
+)
+
+lean_module(
+    name = "Star",
+    src = "@ifrl_mathlib_source//:Mathlib/Basic/Real/Star.lean",
+    module_name = "Mathlib.Basic.Real.Star",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Basic.Real.Star"],
+)
+
+lean_module(
+    name = "Pointwise",
+    src = "@ifrl_mathlib_source//:Mathlib/Basic/Real/Pointwise.lean",
+    module_name = "Mathlib.Basic.Real.Pointwise",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Basic.Real.Pointwise"],
+)
+
+lean_module(
+    name = "ENatENNReal",
+    src = "@ifrl_mathlib_source//:Mathlib/Basic/Real/ENatENNReal.lean",
+    module_name = "Mathlib.Basic.Real.ENatENNReal",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Basic.Real.ENatENNReal"],
+)

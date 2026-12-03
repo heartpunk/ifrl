@@ -1,0 +1,48 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "List",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Order/BigOperators/Group/List.lean",
+    module_name = "Mathlib.Algebra.Order.BigOperators.Group.List",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Order.BigOperators.Group.List"],
+)
+
+lean_module(
+    name = "Multiset",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Order/BigOperators/Group/Multiset.lean",
+    module_name = "Mathlib.Algebra.Order.BigOperators.Group.Multiset",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Order.BigOperators.Group.Multiset"],
+)
+
+lean_module(
+    name = "Finset",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Order/BigOperators/Group/Finset.lean",
+    module_name = "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Order.BigOperators.Group.Finset"],
+)
+
+lean_module(
+    name = "LocallyFinite",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Order/BigOperators/Group/LocallyFinite.lean",
+    module_name = "Mathlib.Algebra.Order.BigOperators.Group.LocallyFinite",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Order.BigOperators.Group.LocallyFinite"],
+)

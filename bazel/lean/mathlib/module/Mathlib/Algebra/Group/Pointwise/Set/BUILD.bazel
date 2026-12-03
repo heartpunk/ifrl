@@ -1,0 +1,70 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Scalar",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Group/Pointwise/Set/Scalar.lean",
+    module_name = "Mathlib.Algebra.Group.Pointwise.Set.Scalar",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Group.Pointwise.Set.Scalar"],
+)
+
+lean_module(
+    name = "Basic",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Group/Pointwise/Set/Basic.lean",
+    module_name = "Mathlib.Algebra.Group.Pointwise.Set.Basic",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Group.Pointwise.Set.Basic"],
+)
+
+lean_module(
+    name = "Lattice",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Group/Pointwise/Set/Lattice.lean",
+    module_name = "Mathlib.Algebra.Group.Pointwise.Set.Lattice",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Group.Pointwise.Set.Lattice"],
+)
+
+lean_module(
+    name = "ListOfFn",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Group/Pointwise/Set/ListOfFn.lean",
+    module_name = "Mathlib.Algebra.Group.Pointwise.Set.ListOfFn",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Group.Pointwise.Set.ListOfFn"],
+)
+
+lean_module(
+    name = "BigOperators",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Group/Pointwise/Set/BigOperators.lean",
+    module_name = "Mathlib.Algebra.Group.Pointwise.Set.BigOperators",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Group.Pointwise.Set.BigOperators"],
+)
+
+lean_module(
+    name = "Finite",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Group/Pointwise/Set/Finite.lean",
+    module_name = "Mathlib.Algebra.Group.Pointwise.Set.Finite",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Group.Pointwise.Set.Finite"],
+)

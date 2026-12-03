@@ -1,0 +1,136 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Result",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/NormNum/Result.lean",
+    module_name = "Mathlib.Tactic.NormNum.Result",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.NormNum.Result"],
+)
+
+lean_module(
+    name = "Core",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/NormNum/Core.lean",
+    module_name = "Mathlib.Tactic.NormNum.Core",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.NormNum.Core"],
+)
+
+lean_module(
+    name = "Basic",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/NormNum/Basic.lean",
+    module_name = "Mathlib.Tactic.NormNum.Basic",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.NormNum.Basic"],
+)
+
+lean_module(
+    name = "Pow",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/NormNum/Pow.lean",
+    module_name = "Mathlib.Tactic.NormNum.Pow",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.NormNum.Pow"],
+)
+
+lean_module(
+    name = "Inv",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/NormNum/Inv.lean",
+    module_name = "Mathlib.Tactic.NormNum.Inv",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.NormNum.Inv"],
+)
+
+lean_module(
+    name = "Eq",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/NormNum/Eq.lean",
+    module_name = "Mathlib.Tactic.NormNum.Eq",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.NormNum.Eq"],
+)
+
+lean_module(
+    name = "Abs",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/NormNum/Abs.lean",
+    module_name = "Mathlib.Tactic.NormNum.Abs",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.NormNum.Abs"],
+)
+
+lean_module(
+    name = "Ineq",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/NormNum/Ineq.lean",
+    module_name = "Mathlib.Tactic.NormNum.Ineq",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.NormNum.Ineq"],
+)
+
+lean_module(
+    name = "DivMod",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/NormNum/DivMod.lean",
+    module_name = "Mathlib.Tactic.NormNum.DivMod",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.NormNum.DivMod"],
+)
+
+lean_module(
+    name = "OfScientific",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/NormNum/OfScientific.lean",
+    module_name = "Mathlib.Tactic.NormNum.OfScientific",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.NormNum.OfScientific"],
+)
+
+lean_module(
+    name = "BigOperators",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/NormNum/BigOperators.lean",
+    module_name = "Mathlib.Tactic.NormNum.BigOperators",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.NormNum.BigOperators"],
+)
+
+lean_module(
+    name = "NatFactorial",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/NormNum/NatFactorial.lean",
+    module_name = "Mathlib.Tactic.NormNum.NatFactorial",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.NormNum.NatFactorial"],
+)

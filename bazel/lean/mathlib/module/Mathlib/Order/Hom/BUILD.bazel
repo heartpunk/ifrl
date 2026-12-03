@@ -1,0 +1,103 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Basic",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/Hom/Basic.lean",
+    module_name = "Mathlib.Order.Hom.Basic",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.Hom.Basic"],
+)
+
+lean_module(
+    name = "Bounded",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/Hom/Bounded.lean",
+    module_name = "Mathlib.Order.Hom.Bounded",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.Hom.Bounded"],
+)
+
+lean_module(
+    name = "Lattice",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/Hom/Lattice.lean",
+    module_name = "Mathlib.Order.Hom.Lattice",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.Hom.Lattice"],
+)
+
+lean_module(
+    name = "BoundedLattice",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/Hom/BoundedLattice.lean",
+    module_name = "Mathlib.Order.Hom.BoundedLattice",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.Hom.BoundedLattice"],
+)
+
+lean_module(
+    name = "WithTopBot",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/Hom/WithTopBot.lean",
+    module_name = "Mathlib.Order.Hom.WithTopBot",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.Hom.WithTopBot"],
+)
+
+lean_module(
+    name = "Set",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/Hom/Set.lean",
+    module_name = "Mathlib.Order.Hom.Set",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.Hom.Set"],
+)
+
+lean_module(
+    name = "Lex",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/Hom/Lex.lean",
+    module_name = "Mathlib.Order.Hom.Lex",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.Hom.Lex"],
+)
+
+lean_module(
+    name = "Order",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/Hom/Order.lean",
+    module_name = "Mathlib.Order.Hom.Order",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.Hom.Order"],
+)
+
+lean_module(
+    name = "CompleteLattice",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/Hom/CompleteLattice.lean",
+    module_name = "Mathlib.Order.Hom.CompleteLattice",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.Hom.CompleteLattice"],
+)

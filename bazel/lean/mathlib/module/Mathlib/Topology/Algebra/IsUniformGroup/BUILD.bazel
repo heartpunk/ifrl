@@ -1,0 +1,37 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Defs",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/Algebra/IsUniformGroup/Defs.lean",
+    module_name = "Mathlib.Topology.Algebra.IsUniformGroup.Defs",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.Algebra.IsUniformGroup.Defs"],
+)
+
+lean_module(
+    name = "Constructions",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/Algebra/IsUniformGroup/Constructions.lean",
+    module_name = "Mathlib.Topology.Algebra.IsUniformGroup.Constructions",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.Algebra.IsUniformGroup.Constructions"],
+)
+
+lean_module(
+    name = "Basic",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/Algebra/IsUniformGroup/Basic.lean",
+    module_name = "Mathlib.Topology.Algebra.IsUniformGroup.Basic",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.Algebra.IsUniformGroup.Basic"],
+)

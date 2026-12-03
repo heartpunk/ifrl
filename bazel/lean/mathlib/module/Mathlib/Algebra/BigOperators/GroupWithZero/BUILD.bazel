@@ -1,0 +1,26 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Finset",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/BigOperators/GroupWithZero/Finset.lean",
+    module_name = "Mathlib.Algebra.BigOperators.GroupWithZero.Finset",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.BigOperators.GroupWithZero.Finset"],
+)
+
+lean_module(
+    name = "Action",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/BigOperators/GroupWithZero/Action.lean",
+    module_name = "Mathlib.Algebra.BigOperators.GroupWithZero.Action",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.BigOperators.GroupWithZero.Action"],
+)

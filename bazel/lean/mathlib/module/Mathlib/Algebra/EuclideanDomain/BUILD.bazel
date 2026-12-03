@@ -1,0 +1,48 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Defs",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/EuclideanDomain/Defs.lean",
+    module_name = "Mathlib.Algebra.EuclideanDomain.Defs",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.EuclideanDomain.Defs"],
+)
+
+lean_module(
+    name = "Field",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/EuclideanDomain/Field.lean",
+    module_name = "Mathlib.Algebra.EuclideanDomain.Field",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.EuclideanDomain.Field"],
+)
+
+lean_module(
+    name = "Int",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/EuclideanDomain/Int.lean",
+    module_name = "Mathlib.Algebra.EuclideanDomain.Int",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.EuclideanDomain.Int"],
+)
+
+lean_module(
+    name = "Basic",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/EuclideanDomain/Basic.lean",
+    module_name = "Mathlib.Algebra.EuclideanDomain.Basic",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.EuclideanDomain.Basic"],
+)

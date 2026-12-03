@@ -1,0 +1,48 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Canonical",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Order/Field/Canonical.lean",
+    module_name = "Mathlib.Algebra.Order.Field.Canonical",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Order.Field.Canonical"],
+)
+
+lean_module(
+    name = "Power",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Order/Field/Power.lean",
+    module_name = "Mathlib.Algebra.Order.Field.Power",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Order.Field.Power"],
+)
+
+lean_module(
+    name = "Basic",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Order/Field/Basic.lean",
+    module_name = "Mathlib.Algebra.Order.Field.Basic",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Order.Field.Basic"],
+)
+
+lean_module(
+    name = "Rat",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Order/Field/Rat.lean",
+    module_name = "Mathlib.Algebra.Order.Field.Rat",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Order.Field.Rat"],
+)

@@ -1,0 +1,158 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Defs",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Module/Submodule/Defs.lean",
+    module_name = "Mathlib.Algebra.Module.Submodule.Defs",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Module.Submodule.Defs"],
+)
+
+lean_module(
+    name = "LinearMap",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Module/Submodule/LinearMap.lean",
+    module_name = "Mathlib.Algebra.Module.Submodule.LinearMap",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Module.Submodule.LinearMap"],
+)
+
+lean_module(
+    name = "Basic",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Module/Submodule/Basic.lean",
+    module_name = "Mathlib.Algebra.Module.Submodule.Basic",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Module.Submodule.Basic"],
+)
+
+lean_module(
+    name = "Lattice",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Module/Submodule/Lattice.lean",
+    module_name = "Mathlib.Algebra.Module.Submodule.Lattice",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Module.Submodule.Lattice"],
+)
+
+lean_module(
+    name = "RestrictScalars",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Module/Submodule/RestrictScalars.lean",
+    module_name = "Mathlib.Algebra.Module.Submodule.RestrictScalars",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Module.Submodule.RestrictScalars"],
+)
+
+lean_module(
+    name = "Map",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Module/Submodule/Map.lean",
+    module_name = "Mathlib.Algebra.Module.Submodule.Map",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Module.Submodule.Map"],
+)
+
+lean_module(
+    name = "Ker",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Module/Submodule/Ker.lean",
+    module_name = "Mathlib.Algebra.Module.Submodule.Ker",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Module.Submodule.Ker"],
+)
+
+lean_module(
+    name = "EqLocus",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Module/Submodule/EqLocus.lean",
+    module_name = "Mathlib.Algebra.Module.Submodule.EqLocus",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Module.Submodule.EqLocus"],
+)
+
+lean_module(
+    name = "Range",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Module/Submodule/Range.lean",
+    module_name = "Mathlib.Algebra.Module.Submodule.Range",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Module.Submodule.Range"],
+)
+
+lean_module(
+    name = "Equiv",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Module/Submodule/Equiv.lean",
+    module_name = "Mathlib.Algebra.Module.Submodule.Equiv",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Module.Submodule.Equiv"],
+)
+
+lean_module(
+    name = "Invariant",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Module/Submodule/Invariant.lean",
+    module_name = "Mathlib.Algebra.Module.Submodule.Invariant",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Module.Submodule.Invariant"],
+)
+
+lean_module(
+    name = "Pointwise",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Module/Submodule/Pointwise.lean",
+    module_name = "Mathlib.Algebra.Module.Submodule.Pointwise",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Module.Submodule.Pointwise"],
+)
+
+lean_module(
+    name = "Bilinear",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Module/Submodule/Bilinear.lean",
+    module_name = "Mathlib.Algebra.Module.Submodule.Bilinear",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Module.Submodule.Bilinear"],
+)
+
+lean_module(
+    name = "Finsupp",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Module/Submodule/Finsupp.lean",
+    module_name = "Mathlib.Algebra.Module.Submodule.Finsupp",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Module.Submodule.Finsupp"],
+)

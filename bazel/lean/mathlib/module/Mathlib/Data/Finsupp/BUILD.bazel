@@ -1,0 +1,136 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Defs",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Finsupp/Defs.lean",
+    module_name = "Mathlib.Data.Finsupp.Defs",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Finsupp.Defs"],
+)
+
+lean_module(
+    name = "Single",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Finsupp/Single.lean",
+    module_name = "Mathlib.Data.Finsupp.Single",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Finsupp.Single"],
+)
+
+lean_module(
+    name = "Indicator",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Finsupp/Indicator.lean",
+    module_name = "Mathlib.Data.Finsupp.Indicator",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Finsupp.Indicator"],
+)
+
+lean_module(
+    name = "Ext",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Finsupp/Ext.lean",
+    module_name = "Mathlib.Data.Finsupp.Ext",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Finsupp.Ext"],
+)
+
+lean_module(
+    name = "SMulWithZero",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Finsupp/SMulWithZero.lean",
+    module_name = "Mathlib.Data.Finsupp.SMulWithZero",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Finsupp.SMulWithZero"],
+)
+
+lean_module(
+    name = "Fintype",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Finsupp/Fintype.lean",
+    module_name = "Mathlib.Data.Finsupp.Fintype",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Finsupp.Fintype"],
+)
+
+lean_module(
+    name = "Basic",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Finsupp/Basic.lean",
+    module_name = "Mathlib.Data.Finsupp.Basic",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Finsupp.Basic"],
+)
+
+lean_module(
+    name = "Option",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Finsupp/Option.lean",
+    module_name = "Mathlib.Data.Finsupp.Option",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Finsupp.Option"],
+)
+
+lean_module(
+    name = "Multiset",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Finsupp/Multiset.lean",
+    module_name = "Mathlib.Data.Finsupp.Multiset",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Finsupp.Multiset"],
+)
+
+lean_module(
+    name = "SMul",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Finsupp/SMul.lean",
+    module_name = "Mathlib.Data.Finsupp.SMul",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Finsupp.SMul"],
+)
+
+lean_module(
+    name = "ToDFinsupp",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Finsupp/ToDFinsupp.lean",
+    module_name = "Mathlib.Data.Finsupp.ToDFinsupp",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Finsupp.ToDFinsupp"],
+)
+
+lean_module(
+    name = "Order",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Finsupp/Order.lean",
+    module_name = "Mathlib.Data.Finsupp.Order",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Finsupp.Order"],
+)

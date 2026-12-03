@@ -1,0 +1,48 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Basic",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/Bornology/Basic.lean",
+    module_name = "Mathlib.Topology.Bornology.Basic",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.Bornology.Basic"],
+)
+
+lean_module(
+    name = "Hom",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/Bornology/Hom.lean",
+    module_name = "Mathlib.Topology.Bornology.Hom",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.Bornology.Hom"],
+)
+
+lean_module(
+    name = "Constructions",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/Bornology/Constructions.lean",
+    module_name = "Mathlib.Topology.Bornology.Constructions",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.Bornology.Constructions"],
+)
+
+lean_module(
+    name = "Real",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/Bornology/Real.lean",
+    module_name = "Mathlib.Topology.Bornology.Real",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.Bornology.Real"],
+)

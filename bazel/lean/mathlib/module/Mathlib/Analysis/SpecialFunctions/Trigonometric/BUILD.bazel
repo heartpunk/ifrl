@@ -1,0 +1,37 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Basic",
+    src = "@ifrl_mathlib_source//:Mathlib/Analysis/SpecialFunctions/Trigonometric/Basic.lean",
+    module_name = "Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic"],
+)
+
+lean_module(
+    name = "Inverse",
+    src = "@ifrl_mathlib_source//:Mathlib/Analysis/SpecialFunctions/Trigonometric/Inverse.lean",
+    module_name = "Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse"],
+)
+
+lean_module(
+    name = "Angle",
+    src = "@ifrl_mathlib_source//:Mathlib/Analysis/SpecialFunctions/Trigonometric/Angle.lean",
+    module_name = "Mathlib.Analysis.SpecialFunctions.Trigonometric.Angle",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Analysis.SpecialFunctions.Trigonometric.Angle"],
+)

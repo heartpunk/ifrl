@@ -1,0 +1,59 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Basic",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Set/Finite/Basic.lean",
+    module_name = "Mathlib.Data.Set.Finite.Basic",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Set.Finite.Basic"],
+)
+
+lean_module(
+    name = "Range",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Set/Finite/Range.lean",
+    module_name = "Mathlib.Data.Set.Finite.Range",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Set.Finite.Range"],
+)
+
+lean_module(
+    name = "Powerset",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Set/Finite/Powerset.lean",
+    module_name = "Mathlib.Data.Set.Finite.Powerset",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Set.Finite.Powerset"],
+)
+
+lean_module(
+    name = "Lattice",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Set/Finite/Lattice.lean",
+    module_name = "Mathlib.Data.Set.Finite.Lattice",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Set.Finite.Lattice"],
+)
+
+lean_module(
+    name = "Lemmas",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Set/Finite/Lemmas.lean",
+    module_name = "Mathlib.Data.Set.Finite.Lemmas",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Set.Finite.Lemmas"],
+)

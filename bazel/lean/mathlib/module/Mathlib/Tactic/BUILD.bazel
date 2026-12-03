@@ -1,0 +1,1357 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "AdaptationNote",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/AdaptationNote.lean",
+    module_name = "Mathlib.Tactic.AdaptationNote",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.AdaptationNote"],
+)
+
+lean_module(
+    name = "DeclarationNames",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/DeclarationNames.lean",
+    module_name = "Mathlib.Tactic.DeclarationNames",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.DeclarationNames"],
+)
+
+lean_module(
+    name = "Lemma",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/Lemma.lean",
+    module_name = "Mathlib.Tactic.Lemma",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.Lemma"],
+)
+
+lean_module(
+    name = "TypeStar",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/TypeStar.lean",
+    module_name = "Mathlib.Tactic.TypeStar",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.TypeStar"],
+)
+
+lean_module(
+    name = "TacticAnalysis",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/TacticAnalysis.lean",
+    module_name = "Mathlib.Tactic.TacticAnalysis",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.TacticAnalysis"],
+)
+
+lean_module(
+    name = "Lift",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/Lift.lean",
+    module_name = "Mathlib.Tactic.Lift",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.Lift"],
+)
+
+lean_module(
+    name = "MinImports",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/MinImports.lean",
+    module_name = "Mathlib.Tactic.MinImports",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.MinImports"],
+)
+
+lean_module(
+    name = "ExtractGoal",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/ExtractGoal.lean",
+    module_name = "Mathlib.Tactic.ExtractGoal",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.ExtractGoal"],
+)
+
+lean_module(
+    name = "ApplyCongr",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/ApplyCongr.lean",
+    module_name = "Mathlib.Tactic.ApplyCongr",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.ApplyCongr"],
+)
+
+lean_module(
+    name = "ApplyWith",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/ApplyWith.lean",
+    module_name = "Mathlib.Tactic.ApplyWith",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.ApplyWith"],
+)
+
+lean_module(
+    name = "CasesM",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/CasesM.lean",
+    module_name = "Mathlib.Tactic.CasesM",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.CasesM"],
+)
+
+lean_module(
+    name = "Check",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/Check.lean",
+    module_name = "Mathlib.Tactic.Check",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.Check"],
+)
+
+lean_module(
+    name = "ClearExcept",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/ClearExcept.lean",
+    module_name = "Mathlib.Tactic.ClearExcept",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.ClearExcept"],
+)
+
+lean_module(
+    name = "ClearExclamation",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/ClearExclamation.lean",
+    module_name = "Mathlib.Tactic.ClearExclamation",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.ClearExclamation"],
+)
+
+lean_module(
+    name = "Clear_",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/Clear_.lean",
+    module_name = "Mathlib.Tactic.Clear_",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.Clear_"],
+)
+
+lean_module(
+    name = "Coe",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/Coe.lean",
+    module_name = "Mathlib.Tactic.Coe",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.Coe"],
+)
+
+lean_module(
+    name = "Constructor",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/Constructor.lean",
+    module_name = "Mathlib.Tactic.Constructor",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.Constructor"],
+)
+
+lean_module(
+    name = "Conv",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/Conv.lean",
+    module_name = "Mathlib.Tactic.Conv",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.Conv"],
+)
+
+lean_module(
+    name = "DSimpPercent",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/DSimpPercent.lean",
+    module_name = "Mathlib.Tactic.DSimpPercent",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.DSimpPercent"],
+)
+
+lean_module(
+    name = "DefEqTransformations",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/DefEqTransformations.lean",
+    module_name = "Mathlib.Tactic.DefEqTransformations",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.DefEqTransformations"],
+)
+
+lean_module(
+    name = "DepRewrite",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/DepRewrite.lean",
+    module_name = "Mathlib.Tactic.DepRewrite",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.DepRewrite"],
+)
+
+lean_module(
+    name = "ErwQuestion",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/ErwQuestion.lean",
+    module_name = "Mathlib.Tactic.ErwQuestion",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.ErwQuestion"],
+)
+
+lean_module(
+    name = "ExistsI",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/ExistsI.lean",
+    module_name = "Mathlib.Tactic.ExistsI",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.ExistsI"],
+)
+
+lean_module(
+    name = "ExtendDoc",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/ExtendDoc.lean",
+    module_name = "Mathlib.Tactic.ExtendDoc",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.ExtendDoc"],
+)
+
+lean_module(
+    name = "FailIfNoProgress",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/FailIfNoProgress.lean",
+    module_name = "Mathlib.Tactic.FailIfNoProgress",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.FailIfNoProgress"],
+)
+
+lean_module(
+    name = "FastInstance",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/FastInstance.lean",
+    module_name = "Mathlib.Tactic.FastInstance",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.FastInstance"],
+)
+
+lean_module(
+    name = "GrindAttrs",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/GrindAttrs.lean",
+    module_name = "Mathlib.Tactic.GrindAttrs",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.GrindAttrs"],
+)
+
+lean_module(
+    name = "GuardGoalNums",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/GuardGoalNums.lean",
+    module_name = "Mathlib.Tactic.GuardGoalNums",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.GuardGoalNums"],
+)
+
+lean_module(
+    name = "GuardHypNums",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/GuardHypNums.lean",
+    module_name = "Mathlib.Tactic.GuardHypNums",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.GuardHypNums"],
+)
+
+lean_module(
+    name = "HaveI",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/HaveI.lean",
+    module_name = "Mathlib.Tactic.HaveI",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.HaveI"],
+)
+
+lean_module(
+    name = "HigherOrder",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/HigherOrder.lean",
+    module_name = "Mathlib.Tactic.HigherOrder",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.HigherOrder"],
+)
+
+lean_module(
+    name = "InferParam",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/InferParam.lean",
+    module_name = "Mathlib.Tactic.InferParam",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.InferParam"],
+)
+
+lean_module(
+    name = "Inhabit",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/Inhabit.lean",
+    module_name = "Mathlib.Tactic.Inhabit",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.Inhabit"],
+)
+
+lean_module(
+    name = "NthRewrite",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/NthRewrite.lean",
+    module_name = "Mathlib.Tactic.NthRewrite",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.NthRewrite"],
+)
+
+lean_module(
+    name = "Observe",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/Observe.lean",
+    module_name = "Mathlib.Tactic.Observe",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.Observe"],
+)
+
+lean_module(
+    name = "OfNat",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/OfNat.lean",
+    module_name = "Mathlib.Tactic.OfNat",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.OfNat"],
+)
+
+lean_module(
+    name = "PPWithUniv",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/PPWithUniv.lean",
+    module_name = "Mathlib.Tactic.PPWithUniv",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.PPWithUniv"],
+)
+
+lean_module(
+    name = "RSuffices",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/RSuffices.lean",
+    module_name = "Mathlib.Tactic.RSuffices",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.RSuffices"],
+)
+
+lean_module(
+    name = "Recover",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/Recover.lean",
+    module_name = "Mathlib.Tactic.Recover",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.Recover"],
+)
+
+lean_module(
+    name = "Rename",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/Rename.lean",
+    module_name = "Mathlib.Tactic.Rename",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.Rename"],
+)
+
+lean_module(
+    name = "Set",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/Set.lean",
+    module_name = "Mathlib.Tactic.Set",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.Set"],
+)
+
+lean_module(
+    name = "SimpIntro",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/SimpIntro.lean",
+    module_name = "Mathlib.Tactic.SimpIntro",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.SimpIntro"],
+)
+
+lean_module(
+    name = "SimpRw",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/SimpRw.lean",
+    module_name = "Mathlib.Tactic.SimpRw",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.SimpRw"],
+)
+
+lean_module(
+    name = "Spread",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/Spread.lean",
+    module_name = "Mathlib.Tactic.Spread",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.Spread"],
+)
+
+lean_module(
+    name = "Substs",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/Substs.lean",
+    module_name = "Mathlib.Tactic.Substs",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.Substs"],
+)
+
+lean_module(
+    name = "SuccessIfFailWithMsg",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/SuccessIfFailWithMsg.lean",
+    module_name = "Mathlib.Tactic.SuccessIfFailWithMsg",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.SuccessIfFailWithMsg"],
+)
+
+lean_module(
+    name = "SudoSetOption",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/SudoSetOption.lean",
+    module_name = "Mathlib.Tactic.SudoSetOption",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.SudoSetOption"],
+)
+
+lean_module(
+    name = "SwapVar",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/SwapVar.lean",
+    module_name = "Mathlib.Tactic.SwapVar",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.SwapVar"],
+)
+
+lean_module(
+    name = "ToExpr",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/ToExpr.lean",
+    module_name = "Mathlib.Tactic.ToExpr",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.ToExpr"],
+)
+
+lean_module(
+    name = "Trace",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/Trace.lean",
+    module_name = "Mathlib.Tactic.Trace",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.Trace"],
+)
+
+lean_module(
+    name = "TryThis",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/TryThis.lean",
+    module_name = "Mathlib.Tactic.TryThis",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.TryThis"],
+)
+
+lean_module(
+    name = "UnsetOption",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/UnsetOption.lean",
+    module_name = "Mathlib.Tactic.UnsetOption",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.UnsetOption"],
+)
+
+lean_module(
+    name = "Use",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/Use.lean",
+    module_name = "Mathlib.Tactic.Use",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.Use"],
+)
+
+lean_module(
+    name = "Variable",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/Variable.lean",
+    module_name = "Mathlib.Tactic.Variable",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.Variable"],
+)
+
+lean_module(
+    name = "ApplyAt",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/ApplyAt.lean",
+    module_name = "Mathlib.Tactic.ApplyAt",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.ApplyAt"],
+)
+
+lean_module(
+    name = "Core",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/Core.lean",
+    module_name = "Mathlib.Tactic.Core",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.Core"],
+)
+
+lean_module(
+    name = "DefEqAbuse",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/DefEqAbuse.lean",
+    module_name = "Mathlib.Tactic.DefEqAbuse",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.DefEqAbuse"],
+)
+
+lean_module(
+    name = "DeprecateTo",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/DeprecateTo.lean",
+    module_name = "Mathlib.Tactic.DeprecateTo",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.DeprecateTo"],
+)
+
+lean_module(
+    name = "Eqns",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/Eqns.lean",
+    module_name = "Mathlib.Tactic.Eqns",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.Eqns"],
+)
+
+lean_module(
+    name = "FBinop",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/FBinop.lean",
+    module_name = "Mathlib.Tactic.FBinop",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.FBinop"],
+)
+
+lean_module(
+    name = "Find",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/Find.lean",
+    module_name = "Mathlib.Tactic.Find",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.Find"],
+)
+
+lean_module(
+    name = "Ineq",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/Ineq.lean",
+    module_name = "Mathlib.Tactic.Ineq",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.Ineq"],
+)
+
+lean_module(
+    name = "RenameBVar",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/RenameBVar.lean",
+    module_name = "Mathlib.Tactic.RenameBVar",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.RenameBVar"],
+)
+
+lean_module(
+    name = "ScopedNS",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/ScopedNS.lean",
+    module_name = "Mathlib.Tactic.ScopedNS",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.ScopedNS"],
+)
+
+lean_module(
+    name = "ToLevel",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/ToLevel.lean",
+    module_name = "Mathlib.Tactic.ToLevel",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.ToLevel"],
+)
+
+lean_module(
+    name = "Basic",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/Basic.lean",
+    module_name = "Mathlib.Tactic.Basic",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.Basic"],
+)
+
+lean_module(
+    name = "MkIffOfInductiveProp",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/MkIffOfInductiveProp.lean",
+    module_name = "Mathlib.Tactic.MkIffOfInductiveProp",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.MkIffOfInductiveProp"],
+)
+
+lean_module(
+    name = "Setm",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/Setm.lean",
+    module_name = "Mathlib.Tactic.Setm",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.Setm"],
+)
+
+lean_module(
+    name = "SplitIfs",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/SplitIfs.lean",
+    module_name = "Mathlib.Tactic.SplitIfs",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.SplitIfs"],
+)
+
+lean_module(
+    name = "TermCongr",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/TermCongr.lean",
+    module_name = "Mathlib.Tactic.TermCongr",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.TermCongr"],
+)
+
+lean_module(
+    name = "IrreducibleDef",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/IrreducibleDef.lean",
+    module_name = "Mathlib.Tactic.IrreducibleDef",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.IrreducibleDef"],
+)
+
+lean_module(
+    name = "CongrM",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/CongrM.lean",
+    module_name = "Mathlib.Tactic.CongrM",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.CongrM"],
+)
+
+lean_module(
+    name = "Linter",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/Linter.lean",
+    module_name = "Mathlib.Tactic.Linter",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.Linter"],
+)
+
+lean_module(
+    name = "Subsingleton",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/Subsingleton.lean",
+    module_name = "Mathlib.Tactic.Subsingleton",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.Subsingleton"],
+)
+
+lean_module(
+    name = "Simps",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/Simps.lean",
+    module_name = "Mathlib.Tactic.Simps",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.Simps"],
+)
+
+lean_module(
+    name = "CongrExclamation",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/CongrExclamation.lean",
+    module_name = "Mathlib.Tactic.CongrExclamation",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.CongrExclamation"],
+)
+
+lean_module(
+    name = "Push",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/Push.lean",
+    module_name = "Mathlib.Tactic.Push",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.Push"],
+)
+
+lean_module(
+    name = "Contrapose",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/Contrapose.lean",
+    module_name = "Mathlib.Tactic.Contrapose",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.Contrapose"],
+)
+
+lean_module(
+    name = "Hint",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/Hint.lean",
+    module_name = "Mathlib.Tactic.Hint",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.Hint"],
+)
+
+lean_module(
+    name = "ByCases",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/ByCases.lean",
+    module_name = "Mathlib.Tactic.ByCases",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.ByCases"],
+)
+
+lean_module(
+    name = "ByContra",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/ByContra.lean",
+    module_name = "Mathlib.Tactic.ByContra",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.ByContra"],
+)
+
+lean_module(
+    name = "Convert",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/Convert.lean",
+    module_name = "Mathlib.Tactic.Convert",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.Convert"],
+)
+
+lean_module(
+    name = "WLOG",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/WLOG.lean",
+    module_name = "Mathlib.Tactic.WLOG",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.WLOG"],
+)
+
+lean_module(
+    name = "Says",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/Says.lean",
+    module_name = "Mathlib.Tactic.Says",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.Says"],
+)
+
+lean_module(
+    name = "ToFun",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/ToFun.lean",
+    module_name = "Mathlib.Tactic.ToFun",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.ToFun"],
+)
+
+lean_module(
+    name = "CrossRefAttribute",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/CrossRefAttribute.lean",
+    module_name = "Mathlib.Tactic.CrossRefAttribute",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.CrossRefAttribute"],
+)
+
+lean_module(
+    name = "ToAdditive",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/ToAdditive.lean",
+    module_name = "Mathlib.Tactic.ToAdditive",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.ToAdditive"],
+)
+
+lean_module(
+    name = "ToDual",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/ToDual.lean",
+    module_name = "Mathlib.Tactic.ToDual",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.ToDual"],
+)
+
+lean_module(
+    name = "GCongr",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/GCongr.lean",
+    module_name = "Mathlib.Tactic.GCongr",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.GCongr"],
+)
+
+lean_module(
+    name = "GRewrite",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/GRewrite.lean",
+    module_name = "Mathlib.Tactic.GRewrite",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.GRewrite"],
+)
+
+lean_module(
+    name = "Tauto",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/Tauto.lean",
+    module_name = "Mathlib.Tactic.Tauto",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.Tauto"],
+)
+
+lean_module(
+    name = "FunProp",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/FunProp.lean",
+    module_name = "Mathlib.Tactic.FunProp",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.FunProp"],
+)
+
+lean_module(
+    name = "SetNotationForOrder",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/SetNotationForOrder.lean",
+    module_name = "Mathlib.Tactic.SetNotationForOrder",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.SetNotationForOrder"],
+)
+
+lean_module(
+    name = "Choose",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/Choose.lean",
+    module_name = "Mathlib.Tactic.Choose",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.Choose"],
+)
+
+lean_module(
+    name = "ClickSuggestions",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/ClickSuggestions.lean",
+    module_name = "Mathlib.Tactic.ClickSuggestions",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.ClickSuggestions"],
+)
+
+lean_module(
+    name = "TFAE",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/TFAE.lean",
+    module_name = "Mathlib.Tactic.TFAE",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.TFAE"],
+)
+
+lean_module(
+    name = "Nontriviality",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/Nontriviality.lean",
+    module_name = "Mathlib.Tactic.Nontriviality",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.Nontriviality"],
+)
+
+lean_module(
+    name = "ProxyType",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/ProxyType.lean",
+    module_name = "Mathlib.Tactic.ProxyType",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.ProxyType"],
+)
+
+lean_module(
+    name = "SetLike",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/SetLike.lean",
+    module_name = "Mathlib.Tactic.SetLike",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.SetLike"],
+)
+
+lean_module(
+    name = "Continuity",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/Continuity.lean",
+    module_name = "Mathlib.Tactic.Continuity",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.Continuity"],
+)
+
+lean_module(
+    name = "ContinuousFunctionalCalculus",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/ContinuousFunctionalCalculus.lean",
+    module_name = "Mathlib.Tactic.ContinuousFunctionalCalculus",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.ContinuousFunctionalCalculus"],
+)
+
+lean_module(
+    name = "Order",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/Order.lean",
+    module_name = "Mathlib.Tactic.Order",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.Order"],
+)
+
+lean_module(
+    name = "Zify",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/Zify.lean",
+    module_name = "Mathlib.Tactic.Zify",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.Zify"],
+)
+
+lean_module(
+    name = "ApplyFun",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/ApplyFun.lean",
+    module_name = "Mathlib.Tactic.ApplyFun",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.ApplyFun"],
+)
+
+lean_module(
+    name = "TautoSet",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/TautoSet.lean",
+    module_name = "Mathlib.Tactic.TautoSet",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.TautoSet"],
+)
+
+lean_module(
+    name = "Common",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/Common.lean",
+    module_name = "Mathlib.Tactic.Common",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.Common"],
+)
+
+lean_module(
+    name = "FinCases",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/FinCases.lean",
+    module_name = "Mathlib.Tactic.FinCases",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.FinCases"],
+)
+
+lean_module(
+    name = "Abel",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/Abel.lean",
+    module_name = "Mathlib.Tactic.Abel",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.Abel"],
+)
+
+lean_module(
+    name = "NoncommRing",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/NoncommRing.lean",
+    module_name = "Mathlib.Tactic.NoncommRing",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.NoncommRing"],
+)
+
+lean_module(
+    name = "DeriveFintype",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/DeriveFintype.lean",
+    module_name = "Mathlib.Tactic.DeriveFintype",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.DeriveFintype"],
+)
+
+lean_module(
+    name = "Finiteness",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/Finiteness.lean",
+    module_name = "Mathlib.Tactic.Finiteness",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.Finiteness"],
+)
+
+lean_module(
+    name = "FieldSimp",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/FieldSimp.lean",
+    module_name = "Mathlib.Tactic.FieldSimp",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.FieldSimp"],
+)
+
+lean_module(
+    name = "Ring",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/Ring.lean",
+    module_name = "Mathlib.Tactic.Ring",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.Ring"],
+)
+
+lean_module(
+    name = "Group",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/Group.lean",
+    module_name = "Mathlib.Tactic.Group",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.Group"],
+)
+
+lean_module(
+    name = "Bound",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/Bound.lean",
+    module_name = "Mathlib.Tactic.Bound",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.Bound"],
+)
+
+lean_module(
+    name = "Field",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/Field.lean",
+    module_name = "Mathlib.Tactic.Field",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.Field"],
+)
+
+lean_module(
+    name = "LinearCombination",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/LinearCombination.lean",
+    module_name = "Mathlib.Tactic.LinearCombination",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.LinearCombination"],
+)
+
+lean_module(
+    name = "NormNum",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/NormNum.lean",
+    module_name = "Mathlib.Tactic.NormNum",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.NormNum"],
+)
+
+lean_module(
+    name = "IntervalCases",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/IntervalCases.lean",
+    module_name = "Mathlib.Tactic.IntervalCases",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.IntervalCases"],
+)
+
+lean_module(
+    name = "Linarith",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/Linarith.lean",
+    module_name = "Mathlib.Tactic.Linarith",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.Linarith"],
+)
+
+lean_module(
+    name = "Algebraize",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/Algebraize.lean",
+    module_name = "Mathlib.Tactic.Algebraize",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.Algebraize"],
+)
+
+lean_module(
+    name = "Module",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/Module.lean",
+    module_name = "Mathlib.Tactic.Module",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.Module"],
+)
+
+lean_module(
+    name = "ModuleNF",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/ModuleNF.lean",
+    module_name = "Mathlib.Tactic.ModuleNF",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.ModuleNF"],
+)

@@ -1,0 +1,378 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Attr",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Finset/Attr.lean",
+    module_name = "Mathlib.Data.Finset.Attr",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Finset.Attr"],
+)
+
+lean_module(
+    name = "Defs",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Finset/Defs.lean",
+    module_name = "Mathlib.Data.Finset.Defs",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Finset.Defs"],
+)
+
+lean_module(
+    name = "Empty",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Finset/Empty.lean",
+    module_name = "Mathlib.Data.Finset.Empty",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Finset.Empty"],
+)
+
+lean_module(
+    name = "Order",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Finset/Order.lean",
+    module_name = "Mathlib.Data.Finset.Order",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Finset.Order"],
+)
+
+lean_module(
+    name = "Attach",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Finset/Attach.lean",
+    module_name = "Mathlib.Data.Finset.Attach",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Finset.Attach"],
+)
+
+lean_module(
+    name = "Erase",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Finset/Erase.lean",
+    module_name = "Mathlib.Data.Finset.Erase",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Finset.Erase"],
+)
+
+lean_module(
+    name = "Filter",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Finset/Filter.lean",
+    module_name = "Mathlib.Data.Finset.Filter",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Finset.Filter"],
+)
+
+lean_module(
+    name = "Dedup",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Finset/Dedup.lean",
+    module_name = "Mathlib.Data.Finset.Dedup",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Finset.Dedup"],
+)
+
+lean_module(
+    name = "Insert",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Finset/Insert.lean",
+    module_name = "Mathlib.Data.Finset.Insert",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Finset.Insert"],
+)
+
+lean_module(
+    name = "Disjoint",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Finset/Disjoint.lean",
+    module_name = "Mathlib.Data.Finset.Disjoint",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Finset.Disjoint"],
+)
+
+lean_module(
+    name = "SDiff",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Finset/SDiff.lean",
+    module_name = "Mathlib.Data.Finset.SDiff",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Finset.SDiff"],
+)
+
+lean_module(
+    name = "Range",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Finset/Range.lean",
+    module_name = "Mathlib.Data.Finset.Range",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Finset.Range"],
+)
+
+lean_module(
+    name = "Basic",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Finset/Basic.lean",
+    module_name = "Mathlib.Data.Finset.Basic",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Finset.Basic"],
+)
+
+lean_module(
+    name = "Image",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Finset/Image.lean",
+    module_name = "Mathlib.Data.Finset.Image",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Finset.Image"],
+)
+
+lean_module(
+    name = "SymmDiff",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Finset/SymmDiff.lean",
+    module_name = "Mathlib.Data.Finset.SymmDiff",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Finset.SymmDiff"],
+)
+
+lean_module(
+    name = "BooleanAlgebra",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Finset/BooleanAlgebra.lean",
+    module_name = "Mathlib.Data.Finset.BooleanAlgebra",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Finset.BooleanAlgebra"],
+)
+
+lean_module(
+    name = "Card",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Finset/Card.lean",
+    module_name = "Mathlib.Data.Finset.Card",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Finset.Card"],
+)
+
+lean_module(
+    name = "Fold",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Finset/Fold.lean",
+    module_name = "Mathlib.Data.Finset.Fold",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Finset.Fold"],
+)
+
+lean_module(
+    name = "Fin",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Finset/Fin.lean",
+    module_name = "Mathlib.Data.Finset.Fin",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Finset.Fin"],
+)
+
+lean_module(
+    name = "Piecewise",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Finset/Piecewise.lean",
+    module_name = "Mathlib.Data.Finset.Piecewise",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Finset.Piecewise"],
+)
+
+lean_module(
+    name = "Sum",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Finset/Sum.lean",
+    module_name = "Mathlib.Data.Finset.Sum",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Finset.Sum"],
+)
+
+lean_module(
+    name = "Max",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Finset/Max.lean",
+    module_name = "Mathlib.Data.Finset.Max",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Finset.Max"],
+)
+
+lean_module(
+    name = "Union",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Finset/Union.lean",
+    module_name = "Mathlib.Data.Finset.Union",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Finset.Union"],
+)
+
+lean_module(
+    name = "Option",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Finset/Option.lean",
+    module_name = "Mathlib.Data.Finset.Option",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Finset.Option"],
+)
+
+lean_module(
+    name = "Pi",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Finset/Pi.lean",
+    module_name = "Mathlib.Data.Finset.Pi",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Finset.Pi"],
+)
+
+lean_module(
+    name = "Prod",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Finset/Prod.lean",
+    module_name = "Mathlib.Data.Finset.Prod",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Finset.Prod"],
+)
+
+lean_module(
+    name = "Sort",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Finset/Sort.lean",
+    module_name = "Mathlib.Data.Finset.Sort",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Finset.Sort"],
+)
+
+lean_module(
+    name = "Sigma",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Finset/Sigma.lean",
+    module_name = "Mathlib.Data.Finset.Sigma",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Finset.Sigma"],
+)
+
+lean_module(
+    name = "NoncommProd",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Finset/NoncommProd.lean",
+    module_name = "Mathlib.Data.Finset.NoncommProd",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Finset.NoncommProd"],
+)
+
+lean_module(
+    name = "Powerset",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Finset/Powerset.lean",
+    module_name = "Mathlib.Data.Finset.Powerset",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Finset.Powerset"],
+)
+
+lean_module(
+    name = "Preimage",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Finset/Preimage.lean",
+    module_name = "Mathlib.Data.Finset.Preimage",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Finset.Preimage"],
+)
+
+lean_module(
+    name = "NAry",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Finset/NAry.lean",
+    module_name = "Mathlib.Data.Finset.NAry",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Finset.NAry"],
+)
+
+lean_module(
+    name = "NatAntidiagonal",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Finset/NatAntidiagonal.lean",
+    module_name = "Mathlib.Data.Finset.NatAntidiagonal",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Finset.NatAntidiagonal"],
+)
+
+lean_module(
+    name = "Density",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Finset/Density.lean",
+    module_name = "Mathlib.Data.Finset.Density",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Finset.Density"],
+)

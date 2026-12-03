@@ -1,0 +1,26 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Basic",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/Metrizable/Basic.lean",
+    module_name = "Mathlib.Topology.Metrizable.Basic",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.Metrizable.Basic"],
+)
+
+lean_module(
+    name = "Uniformity",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/Metrizable/Uniformity.lean",
+    module_name = "Mathlib.Topology.Metrizable.Uniformity",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.Metrizable.Uniformity"],
+)

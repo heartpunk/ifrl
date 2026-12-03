@@ -1,0 +1,37 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Basic",
+    src = "@ifrl_mathlib_source//:Mathlib/RingTheory/TwoSidedIdeal/Basic.lean",
+    module_name = "Mathlib.RingTheory.TwoSidedIdeal.Basic",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.RingTheory.TwoSidedIdeal.Basic"],
+)
+
+lean_module(
+    name = "Lattice",
+    src = "@ifrl_mathlib_source//:Mathlib/RingTheory/TwoSidedIdeal/Lattice.lean",
+    module_name = "Mathlib.RingTheory.TwoSidedIdeal.Lattice",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.RingTheory.TwoSidedIdeal.Lattice"],
+)
+
+lean_module(
+    name = "Kernel",
+    src = "@ifrl_mathlib_source//:Mathlib/RingTheory/TwoSidedIdeal/Kernel.lean",
+    module_name = "Mathlib.RingTheory.TwoSidedIdeal.Kernel",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.RingTheory.TwoSidedIdeal.Kernel"],
+)

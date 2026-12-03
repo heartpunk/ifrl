@@ -1,0 +1,356 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Semigroup",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Group/Semigroup.lean",
+    module_name = "Mathlib.Algebra.Group.Semigroup",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Group.Semigroup"],
+)
+
+lean_module(
+    name = "Monoid",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Group/Monoid.lean",
+    module_name = "Mathlib.Algebra.Group.Monoid",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Group.Monoid"],
+)
+
+lean_module(
+    name = "DivInvMonoid",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Group/DivInvMonoid.lean",
+    module_name = "Mathlib.Algebra.Group.DivInvMonoid",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Group.DivInvMonoid"],
+)
+
+lean_module(
+    name = "Defs",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Group/Defs.lean",
+    module_name = "Mathlib.Algebra.Group.Defs",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Group.Defs"],
+)
+
+lean_module(
+    name = "IsCommutative",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Group/IsCommutative.lean",
+    module_name = "Mathlib.Algebra.Group.IsCommutative",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Group.IsCommutative"],
+)
+
+lean_module(
+    name = "PUnit",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Group/PUnit.lean",
+    module_name = "Mathlib.Algebra.Group.PUnit",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Group.PUnit"],
+)
+
+lean_module(
+    name = "Commutator",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Group/Commutator.lean",
+    module_name = "Mathlib.Algebra.Group.Commutator",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Group.Commutator"],
+)
+
+lean_module(
+    name = "IsApply",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Group/IsApply.lean",
+    module_name = "Mathlib.Algebra.Group.IsApply",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Group.IsApply"],
+)
+
+lean_module(
+    name = "PowIterate",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Group/PowIterate.lean",
+    module_name = "Mathlib.Algebra.Group.PowIterate",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Group.PowIterate"],
+)
+
+lean_module(
+    name = "InjSurj",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Group/InjSurj.lean",
+    module_name = "Mathlib.Algebra.Group.InjSurj",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Group.InjSurj"],
+)
+
+lean_module(
+    name = "ULift",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Group/ULift.lean",
+    module_name = "Mathlib.Algebra.Group.ULift",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Group.ULift"],
+)
+
+lean_module(
+    name = "Basic",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Group/Basic.lean",
+    module_name = "Mathlib.Algebra.Group.Basic",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Group.Basic"],
+)
+
+lean_module(
+    name = "SelfInv",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Group/SelfInv.lean",
+    module_name = "Mathlib.Algebra.Group.SelfInv",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Group.SelfInv"],
+)
+
+lean_module(
+    name = "Torsion",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Group/Torsion.lean",
+    module_name = "Mathlib.Algebra.Group.Torsion",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Group.Torsion"],
+)
+
+lean_module(
+    name = "Idempotent",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Group/Idempotent.lean",
+    module_name = "Mathlib.Algebra.Group.Idempotent",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Group.Idempotent"],
+)
+
+lean_module(
+    name = "ModEq",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Group/ModEq.lean",
+    module_name = "Mathlib.Algebra.Group.ModEq",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Group.ModEq"],
+)
+
+lean_module(
+    name = "FunLike",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Group/FunLike.lean",
+    module_name = "Mathlib.Algebra.Group.FunLike",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Group.FunLike"],
+)
+
+lean_module(
+    name = "Opposite",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Group/Opposite.lean",
+    module_name = "Mathlib.Algebra.Group.Opposite",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Group.Opposite"],
+)
+
+lean_module(
+    name = "Embedding",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Group/Embedding.lean",
+    module_name = "Mathlib.Algebra.Group.Embedding",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Group.Embedding"],
+)
+
+lean_module(
+    name = "Prod",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Group/Prod.lean",
+    module_name = "Mathlib.Algebra.Group.Prod",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Group.Prod"],
+)
+
+lean_module(
+    name = "Even",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Group/Even.lean",
+    module_name = "Mathlib.Algebra.Group.Even",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Group.Even"],
+)
+
+lean_module(
+    name = "Center",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Group/Center.lean",
+    module_name = "Mathlib.Algebra.Group.Center",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Group.Center"],
+)
+
+lean_module(
+    name = "Support",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Group/Support.lean",
+    module_name = "Mathlib.Algebra.Group.Support",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Group.Support"],
+)
+
+lean_module(
+    name = "Indicator",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Group/Indicator.lean",
+    module_name = "Mathlib.Algebra.Group.Indicator",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Group.Indicator"],
+)
+
+lean_module(
+    name = "End",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Group/End.lean",
+    module_name = "Mathlib.Algebra.Group.End",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Group.End"],
+)
+
+lean_module(
+    name = "Conj",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Group/Conj.lean",
+    module_name = "Mathlib.Algebra.Group.Conj",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Group.Conj"],
+)
+
+lean_module(
+    name = "Graph",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Group/Graph.lean",
+    module_name = "Mathlib.Algebra.Group.Graph",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Group.Graph"],
+)
+
+lean_module(
+    name = "TransferInstance",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Group/TransferInstance.lean",
+    module_name = "Mathlib.Algebra.Group.TransferInstance",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Group.TransferInstance"],
+)
+
+lean_module(
+    name = "Shrink",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Group/Shrink.lean",
+    module_name = "Mathlib.Algebra.Group.Shrink",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Group.Shrink"],
+)
+
+lean_module(
+    name = "EvenFunction",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Group/EvenFunction.lean",
+    module_name = "Mathlib.Algebra.Group.EvenFunction",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Group.EvenFunction"],
+)
+
+lean_module(
+    name = "Finsupp",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Group/Finsupp.lean",
+    module_name = "Mathlib.Algebra.Group.Finsupp",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Group.Finsupp"],
+)
+
+lean_module(
+    name = "AddChar",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Group/AddChar.lean",
+    module_name = "Mathlib.Algebra.Group.AddChar",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Group.AddChar"],
+)

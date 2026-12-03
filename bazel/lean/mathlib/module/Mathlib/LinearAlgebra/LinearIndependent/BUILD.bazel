@@ -1,0 +1,37 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Defs",
+    src = "@ifrl_mathlib_source//:Mathlib/LinearAlgebra/LinearIndependent/Defs.lean",
+    module_name = "Mathlib.LinearAlgebra.LinearIndependent.Defs",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.LinearAlgebra.LinearIndependent.Defs"],
+)
+
+lean_module(
+    name = "Basic",
+    src = "@ifrl_mathlib_source//:Mathlib/LinearAlgebra/LinearIndependent/Basic.lean",
+    module_name = "Mathlib.LinearAlgebra.LinearIndependent.Basic",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.LinearAlgebra.LinearIndependent.Basic"],
+)
+
+lean_module(
+    name = "Lemmas",
+    src = "@ifrl_mathlib_source//:Mathlib/LinearAlgebra/LinearIndependent/Lemmas.lean",
+    module_name = "Mathlib.LinearAlgebra.LinearIndependent.Lemmas",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.LinearAlgebra.LinearIndependent.Lemmas"],
+)

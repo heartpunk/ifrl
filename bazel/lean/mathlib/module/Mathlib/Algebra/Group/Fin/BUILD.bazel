@@ -1,0 +1,26 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Basic",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Group/Fin/Basic.lean",
+    module_name = "Mathlib.Algebra.Group.Fin.Basic",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Group.Fin.Basic"],
+)
+
+lean_module(
+    name = "Tuple",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Group/Fin/Tuple.lean",
+    module_name = "Mathlib.Algebra.Group.Fin.Tuple",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Group.Fin.Tuple"],
+)

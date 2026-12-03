@@ -1,0 +1,323 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Defs",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Set/Defs.lean",
+    module_name = "Mathlib.Data.Set.Defs",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Set.Defs"],
+)
+
+lean_module(
+    name = "CoeSort",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Set/CoeSort.lean",
+    module_name = "Mathlib.Data.Set.CoeSort",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Set.CoeSort"],
+)
+
+lean_module(
+    name = "Operations",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Set/Operations.lean",
+    module_name = "Mathlib.Data.Set.Operations",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Set.Operations"],
+)
+
+lean_module(
+    name = "Notation",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Set/Notation.lean",
+    module_name = "Mathlib.Data.Set.Notation",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Set.Notation"],
+)
+
+lean_module(
+    name = "Basic",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Set/Basic.lean",
+    module_name = "Mathlib.Data.Set.Basic",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Set.Basic"],
+)
+
+lean_module(
+    name = "Disjoint",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Set/Disjoint.lean",
+    module_name = "Mathlib.Data.Set.Disjoint",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Set.Disjoint"],
+)
+
+lean_module(
+    name = "Inclusion",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Set/Inclusion.lean",
+    module_name = "Mathlib.Data.Set.Inclusion",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Set.Inclusion"],
+)
+
+lean_module(
+    name = "Order",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Set/Order.lean",
+    module_name = "Mathlib.Data.Set.Order",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Set.Order"],
+)
+
+lean_module(
+    name = "Insert",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Set/Insert.lean",
+    module_name = "Mathlib.Data.Set.Insert",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Set.Insert"],
+)
+
+lean_module(
+    name = "Subsingleton",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Set/Subsingleton.lean",
+    module_name = "Mathlib.Data.Set.Subsingleton",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Set.Subsingleton"],
+)
+
+lean_module(
+    name = "BoolIndicator",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Set/BoolIndicator.lean",
+    module_name = "Mathlib.Data.Set.BoolIndicator",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Set.BoolIndicator"],
+)
+
+lean_module(
+    name = "SymmDiff",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Set/SymmDiff.lean",
+    module_name = "Mathlib.Data.Set.SymmDiff",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Set.SymmDiff"],
+)
+
+lean_module(
+    name = "Image",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Set/Image.lean",
+    module_name = "Mathlib.Data.Set.Image",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Set.Image"],
+)
+
+lean_module(
+    name = "Restrict",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Set/Restrict.lean",
+    module_name = "Mathlib.Data.Set.Restrict",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Set.Restrict"],
+)
+
+lean_module(
+    name = "Prod",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Set/Prod.lean",
+    module_name = "Mathlib.Data.Set.Prod",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Set.Prod"],
+)
+
+lean_module(
+    name = "NAry",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Set/NAry.lean",
+    module_name = "Mathlib.Data.Set.NAry",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Set.NAry"],
+)
+
+lean_module(
+    name = "Function",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Set/Function.lean",
+    module_name = "Mathlib.Data.Set.Function",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Set.Function"],
+)
+
+lean_module(
+    name = "List",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Set/List.lean",
+    module_name = "Mathlib.Data.Set.List",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Set.List"],
+)
+
+lean_module(
+    name = "Monotone",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Set/Monotone.lean",
+    module_name = "Mathlib.Data.Set.Monotone",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Set.Monotone"],
+)
+
+lean_module(
+    name = "Piecewise",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Set/Piecewise.lean",
+    module_name = "Mathlib.Data.Set.Piecewise",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Set.Piecewise"],
+)
+
+lean_module(
+    name = "BooleanAlgebra",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Set/BooleanAlgebra.lean",
+    module_name = "Mathlib.Data.Set.BooleanAlgebra",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Set.BooleanAlgebra"],
+)
+
+lean_module(
+    name = "Sigma",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Set/Sigma.lean",
+    module_name = "Mathlib.Data.Set.Sigma",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Set.Sigma"],
+)
+
+lean_module(
+    name = "UnionLift",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Set/UnionLift.lean",
+    module_name = "Mathlib.Data.Set.UnionLift",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Set.UnionLift"],
+)
+
+lean_module(
+    name = "Functor",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Set/Functor.lean",
+    module_name = "Mathlib.Data.Set.Functor",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Set.Functor"],
+)
+
+lean_module(
+    name = "Subset",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Set/Subset.lean",
+    module_name = "Mathlib.Data.Set.Subset",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Set.Subset"],
+)
+
+lean_module(
+    name = "Constructions",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Set/Constructions.lean",
+    module_name = "Mathlib.Data.Set.Constructions",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Set.Constructions"],
+)
+
+lean_module(
+    name = "Countable",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Set/Countable.lean",
+    module_name = "Mathlib.Data.Set.Countable",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Set.Countable"],
+)
+
+lean_module(
+    name = "Semiring",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Set/Semiring.lean",
+    module_name = "Mathlib.Data.Set.Semiring",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Set.Semiring"],
+)
+
+lean_module(
+    name = "Card",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Set/Card.lean",
+    module_name = "Mathlib.Data.Set.Card",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Set.Card"],
+)

@@ -1,0 +1,37 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Defs",
+    src = "@ifrl_mathlib_source//:Mathlib/RingTheory/Ideal/Quotient/Defs.lean",
+    module_name = "Mathlib.RingTheory.Ideal.Quotient.Defs",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.RingTheory.Ideal.Quotient.Defs"],
+)
+
+lean_module(
+    name = "Basic",
+    src = "@ifrl_mathlib_source//:Mathlib/RingTheory/Ideal/Quotient/Basic.lean",
+    module_name = "Mathlib.RingTheory.Ideal.Quotient.Basic",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.RingTheory.Ideal.Quotient.Basic"],
+)
+
+lean_module(
+    name = "Operations",
+    src = "@ifrl_mathlib_source//:Mathlib/RingTheory/Ideal/Quotient/Operations.lean",
+    module_name = "Mathlib.RingTheory.Ideal.Quotient.Operations",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.RingTheory.Ideal.Quotient.Operations"],
+)

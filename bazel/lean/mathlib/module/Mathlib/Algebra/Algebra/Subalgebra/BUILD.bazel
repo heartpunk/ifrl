@@ -1,0 +1,59 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Basic",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Algebra/Subalgebra/Basic.lean",
+    module_name = "Mathlib.Algebra.Algebra.Subalgebra.Basic",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Algebra.Subalgebra.Basic"],
+)
+
+lean_module(
+    name = "Lattice",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Algebra/Subalgebra/Lattice.lean",
+    module_name = "Mathlib.Algebra.Algebra.Subalgebra.Lattice",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Algebra.Subalgebra.Lattice"],
+)
+
+lean_module(
+    name = "Directed",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Algebra/Subalgebra/Directed.lean",
+    module_name = "Mathlib.Algebra.Algebra.Subalgebra.Directed",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Algebra.Subalgebra.Directed"],
+)
+
+lean_module(
+    name = "Tower",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Algebra/Subalgebra/Tower.lean",
+    module_name = "Mathlib.Algebra.Algebra.Subalgebra.Tower",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Algebra.Subalgebra.Tower"],
+)
+
+lean_module(
+    name = "Operations",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Algebra/Subalgebra/Operations.lean",
+    module_name = "Mathlib.Algebra.Algebra.Subalgebra.Operations",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Algebra.Subalgebra.Operations"],
+)

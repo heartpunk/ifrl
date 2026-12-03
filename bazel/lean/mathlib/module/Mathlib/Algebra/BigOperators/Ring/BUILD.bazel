@@ -1,0 +1,37 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "List",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/BigOperators/Ring/List.lean",
+    module_name = "Mathlib.Algebra.BigOperators.Ring.List",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.BigOperators.Ring.List"],
+)
+
+lean_module(
+    name = "Multiset",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/BigOperators/Ring/Multiset.lean",
+    module_name = "Mathlib.Algebra.BigOperators.Ring.Multiset",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.BigOperators.Ring.Multiset"],
+)
+
+lean_module(
+    name = "Finset",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/BigOperators/Ring/Finset.lean",
+    module_name = "Mathlib.Algebra.BigOperators.Ring.Finset",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.BigOperators.Ring.Finset"],
+)

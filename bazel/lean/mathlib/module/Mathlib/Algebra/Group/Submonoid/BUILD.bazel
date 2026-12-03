@@ -1,0 +1,114 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Defs",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Group/Submonoid/Defs.lean",
+    module_name = "Mathlib.Algebra.Group.Submonoid.Defs",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Group.Submonoid.Defs"],
+)
+
+lean_module(
+    name = "MulAction",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Group/Submonoid/MulAction.lean",
+    module_name = "Mathlib.Algebra.Group.Submonoid.MulAction",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Group.Submonoid.MulAction"],
+)
+
+lean_module(
+    name = "DistribMulAction",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Group/Submonoid/DistribMulAction.lean",
+    module_name = "Mathlib.Algebra.Group.Submonoid.DistribMulAction",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Group.Submonoid.DistribMulAction"],
+)
+
+lean_module(
+    name = "Basic",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Group/Submonoid/Basic.lean",
+    module_name = "Mathlib.Algebra.Group.Submonoid.Basic",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Group.Submonoid.Basic"],
+)
+
+lean_module(
+    name = "MulOpposite",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Group/Submonoid/MulOpposite.lean",
+    module_name = "Mathlib.Algebra.Group.Submonoid.MulOpposite",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Group.Submonoid.MulOpposite"],
+)
+
+lean_module(
+    name = "Operations",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Group/Submonoid/Operations.lean",
+    module_name = "Mathlib.Algebra.Group.Submonoid.Operations",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Group.Submonoid.Operations"],
+)
+
+lean_module(
+    name = "Finite",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Group/Submonoid/Finite.lean",
+    module_name = "Mathlib.Algebra.Group.Submonoid.Finite",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Group.Submonoid.Finite"],
+)
+
+lean_module(
+    name = "Membership",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Group/Submonoid/Membership.lean",
+    module_name = "Mathlib.Algebra.Group.Submonoid.Membership",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Group.Submonoid.Membership"],
+)
+
+lean_module(
+    name = "BigOperators",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Group/Submonoid/BigOperators.lean",
+    module_name = "Mathlib.Algebra.Group.Submonoid.BigOperators",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Group.Submonoid.BigOperators"],
+)
+
+lean_module(
+    name = "Pointwise",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Group/Submonoid/Pointwise.lean",
+    module_name = "Mathlib.Algebra.Group.Submonoid.Pointwise",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Group.Submonoid.Pointwise"],
+)

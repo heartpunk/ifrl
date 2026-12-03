@@ -1,0 +1,114 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Basic",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/SuccPred/Basic.lean",
+    module_name = "Mathlib.Order.SuccPred.Basic",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.SuccPred.Basic"],
+)
+
+lean_module(
+    name = "Archimedean",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/SuccPred/Archimedean.lean",
+    module_name = "Mathlib.Order.SuccPred.Archimedean",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.SuccPred.Archimedean"],
+)
+
+lean_module(
+    name = "WithBot",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/SuccPred/WithBot.lean",
+    module_name = "Mathlib.Order.SuccPred.WithBot",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.SuccPred.WithBot"],
+)
+
+lean_module(
+    name = "Limit",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/SuccPred/Limit.lean",
+    module_name = "Mathlib.Order.SuccPred.Limit",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.SuccPred.Limit"],
+)
+
+lean_module(
+    name = "Relation",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/SuccPred/Relation.lean",
+    module_name = "Mathlib.Order.SuccPred.Relation",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.SuccPred.Relation"],
+)
+
+lean_module(
+    name = "CompleteLinearOrder",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/SuccPred/CompleteLinearOrder.lean",
+    module_name = "Mathlib.Order.SuccPred.CompleteLinearOrder",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.SuccPred.CompleteLinearOrder"],
+)
+
+lean_module(
+    name = "Nat",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/SuccPred/Nat.lean",
+    module_name = "Mathlib.Order.SuccPred.Nat",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.SuccPred.Nat"],
+)
+
+lean_module(
+    name = "Int",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/SuccPred/Int.lean",
+    module_name = "Mathlib.Order.SuccPred.Int",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.SuccPred.Int"],
+)
+
+lean_module(
+    name = "ENat",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/SuccPred/ENat.lean",
+    module_name = "Mathlib.Order.SuccPred.ENat",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.SuccPred.ENat"],
+)
+
+lean_module(
+    name = "LinearLocallyFinite",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/SuccPred/LinearLocallyFinite.lean",
+    module_name = "Mathlib.Order.SuccPred.LinearLocallyFinite",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.SuccPred.LinearLocallyFinite"],
+)

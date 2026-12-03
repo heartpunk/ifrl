@@ -1,0 +1,37 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Basic",
+    src = "@ifrl_mathlib_source//:Mathlib/Lean/Expr/Basic.lean",
+    module_name = "Mathlib.Lean.Expr.Basic",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Lean.Expr.Basic"],
+)
+
+lean_module(
+    name = "Rat",
+    src = "@ifrl_mathlib_source//:Mathlib/Lean/Expr/Rat.lean",
+    module_name = "Mathlib.Lean.Expr.Rat",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Lean.Expr.Rat"],
+)
+
+lean_module(
+    name = "ExtraRecognizers",
+    src = "@ifrl_mathlib_source//:Mathlib/Lean/Expr/ExtraRecognizers.lean",
+    module_name = "Mathlib.Lean.Expr.ExtraRecognizers",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Lean.Expr.ExtraRecognizers"],
+)

@@ -1,0 +1,246 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "ParseCommand",
+    src = "@ifrl_mathlib_source//:Mathlib/Util/ParseCommand.lean",
+    module_name = "Mathlib.Util.ParseCommand",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Util.ParseCommand"],
+)
+
+lean_module(
+    name = "CodeActions",
+    src = "@ifrl_mathlib_source//:Mathlib/Util/CodeActions.lean",
+    module_name = "Mathlib.Util.CodeActions",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Util.CodeActions"],
+)
+
+lean_module(
+    name = "VersoRoles",
+    src = "@ifrl_mathlib_source//:Mathlib/Util/VersoRoles.lean",
+    module_name = "Mathlib.Util.VersoRoles",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Util.VersoRoles"],
+)
+
+lean_module(
+    name = "AddRelatedDecl",
+    src = "@ifrl_mathlib_source//:Mathlib/Util/AddRelatedDecl.lean",
+    module_name = "Mathlib.Util.AddRelatedDecl",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Util.AddRelatedDecl"],
+)
+
+lean_module(
+    name = "AtLocation",
+    src = "@ifrl_mathlib_source//:Mathlib/Util/AtLocation.lean",
+    module_name = "Mathlib.Util.AtLocation",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Util.AtLocation"],
+)
+
+lean_module(
+    name = "CompileInductive",
+    src = "@ifrl_mathlib_source//:Mathlib/Util/CompileInductive.lean",
+    module_name = "Mathlib.Util.CompileInductive",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Util.CompileInductive"],
+)
+
+lean_module(
+    name = "CountHeartbeats",
+    src = "@ifrl_mathlib_source//:Mathlib/Util/CountHeartbeats.lean",
+    module_name = "Mathlib.Util.CountHeartbeats",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Util.CountHeartbeats"],
+)
+
+lean_module(
+    name = "DelabNonCanonical",
+    src = "@ifrl_mathlib_source//:Mathlib/Util/DelabNonCanonical.lean",
+    module_name = "Mathlib.Util.DelabNonCanonical",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Util.DelabNonCanonical"],
+)
+
+lean_module(
+    name = "ElabWithoutMVars",
+    src = "@ifrl_mathlib_source//:Mathlib/Util/ElabWithoutMVars.lean",
+    module_name = "Mathlib.Util.ElabWithoutMVars",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Util.ElabWithoutMVars"],
+)
+
+lean_module(
+    name = "PPOptions",
+    src = "@ifrl_mathlib_source//:Mathlib/Util/PPOptions.lean",
+    module_name = "Mathlib.Util.PPOptions",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Util.PPOptions"],
+)
+
+lean_module(
+    name = "Tactic",
+    src = "@ifrl_mathlib_source//:Mathlib/Util/Tactic.lean",
+    module_name = "Mathlib.Util.Tactic",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Util.Tactic"],
+)
+
+lean_module(
+    name = "TermReduce",
+    src = "@ifrl_mathlib_source//:Mathlib/Util/TermReduce.lean",
+    module_name = "Mathlib.Util.TermReduce",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Util.TermReduce"],
+)
+
+lean_module(
+    name = "TransImports",
+    src = "@ifrl_mathlib_source//:Mathlib/Util/TransImports.lean",
+    module_name = "Mathlib.Util.TransImports",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Util.TransImports"],
+)
+
+lean_module(
+    name = "WhatsNew",
+    src = "@ifrl_mathlib_source//:Mathlib/Util/WhatsNew.lean",
+    module_name = "Mathlib.Util.WhatsNew",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Util.WhatsNew"],
+)
+
+lean_module(
+    name = "WithWeakNamespace",
+    src = "@ifrl_mathlib_source//:Mathlib/Util/WithWeakNamespace.lean",
+    module_name = "Mathlib.Util.WithWeakNamespace",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Util.WithWeakNamespace"],
+)
+
+lean_module(
+    name = "Delaborators",
+    src = "@ifrl_mathlib_source//:Mathlib/Util/Delaborators.lean",
+    module_name = "Mathlib.Util.Delaborators",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Util.Delaborators"],
+)
+
+lean_module(
+    name = "DischargerAsTactic",
+    src = "@ifrl_mathlib_source//:Mathlib/Util/DischargerAsTactic.lean",
+    module_name = "Mathlib.Util.DischargerAsTactic",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Util.DischargerAsTactic"],
+)
+
+lean_module(
+    name = "PrintSorries",
+    src = "@ifrl_mathlib_source//:Mathlib/Util/PrintSorries.lean",
+    module_name = "Mathlib.Util.PrintSorries",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Util.PrintSorries"],
+)
+
+lean_module(
+    name = "Notation3",
+    src = "@ifrl_mathlib_source//:Mathlib/Util/Notation3.lean",
+    module_name = "Mathlib.Util.Notation3",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Util.Notation3"],
+)
+
+lean_module(
+    name = "AtomM",
+    src = "@ifrl_mathlib_source//:Mathlib/Util/AtomM.lean",
+    module_name = "Mathlib.Util.AtomM",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Util.AtomM"],
+)
+
+lean_module(
+    name = "Qq",
+    src = "@ifrl_mathlib_source//:Mathlib/Util/Qq.lean",
+    module_name = "Mathlib.Util.Qq",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Util.Qq"],
+)
+
+lean_module(
+    name = "SynthesizeUsing",
+    src = "@ifrl_mathlib_source//:Mathlib/Util/SynthesizeUsing.lean",
+    module_name = "Mathlib.Util.SynthesizeUsing",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Util.SynthesizeUsing"],
+)

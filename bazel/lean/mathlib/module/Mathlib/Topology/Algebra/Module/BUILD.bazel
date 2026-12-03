@@ -1,0 +1,37 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Basic",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/Algebra/Module/Basic.lean",
+    module_name = "Mathlib.Topology.Algebra.Module.Basic",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.Algebra.Module.Basic"],
+)
+
+lean_module(
+    name = "ClosedSubmodule",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/Algebra/Module/ClosedSubmodule.lean",
+    module_name = "Mathlib.Topology.Algebra.Module.ClosedSubmodule",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.Algebra.Module.ClosedSubmodule"],
+)
+
+lean_module(
+    name = "Star",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/Algebra/Module/Star.lean",
+    module_name = "Mathlib.Topology.Algebra.Module.Star",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.Algebra.Module.Star"],
+)

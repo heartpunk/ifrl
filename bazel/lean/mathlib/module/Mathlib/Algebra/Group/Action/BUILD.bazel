@@ -1,0 +1,147 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Defs",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Group/Action/Defs.lean",
+    module_name = "Mathlib.Algebra.Group.Action.Defs",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Group.Action.Defs"],
+)
+
+lean_module(
+    name = "Faithful",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Group/Action/Faithful.lean",
+    module_name = "Mathlib.Algebra.Group.Action.Faithful",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Group.Action.Faithful"],
+)
+
+lean_module(
+    name = "Units",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Group/Action/Units.lean",
+    module_name = "Mathlib.Algebra.Group.Action.Units",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Group.Action.Units"],
+)
+
+lean_module(
+    name = "Opposite",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Group/Action/Opposite.lean",
+    module_name = "Mathlib.Algebra.Group.Action.Opposite",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Group.Action.Opposite"],
+)
+
+lean_module(
+    name = "TypeTags",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Group/Action/TypeTags.lean",
+    module_name = "Mathlib.Algebra.Group.Action.TypeTags",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Group.Action.TypeTags"],
+)
+
+lean_module(
+    name = "Pretransitive",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Group/Action/Pretransitive.lean",
+    module_name = "Mathlib.Algebra.Group.Action.Pretransitive",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Group.Action.Pretransitive"],
+)
+
+lean_module(
+    name = "Hom",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Group/Action/Hom.lean",
+    module_name = "Mathlib.Algebra.Group.Action.Hom",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Group.Action.Hom"],
+)
+
+lean_module(
+    name = "Prod",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Group/Action/Prod.lean",
+    module_name = "Mathlib.Algebra.Group.Action.Prod",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Group.Action.Prod"],
+)
+
+lean_module(
+    name = "Basic",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Group/Action/Basic.lean",
+    module_name = "Mathlib.Algebra.Group.Action.Basic",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Group.Action.Basic"],
+)
+
+lean_module(
+    name = "Pi",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Group/Action/Pi.lean",
+    module_name = "Mathlib.Algebra.Group.Action.Pi",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Group.Action.Pi"],
+)
+
+lean_module(
+    name = "FunLike",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Group/Action/FunLike.lean",
+    module_name = "Mathlib.Algebra.Group.Action.FunLike",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Group.Action.FunLike"],
+)
+
+lean_module(
+    name = "End",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Group/Action/End.lean",
+    module_name = "Mathlib.Algebra.Group.Action.End",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Group.Action.End"],
+)
+
+lean_module(
+    name = "TransferInstance",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Group/Action/TransferInstance.lean",
+    module_name = "Mathlib.Algebra.Group.Action.TransferInstance",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Group.Action.TransferInstance"],
+)

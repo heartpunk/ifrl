@@ -1,0 +1,103 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Attributes",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/Translate/Attributes.lean",
+    module_name = "Mathlib.Tactic.Translate.Attributes",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.Translate.Attributes"],
+)
+
+lean_module(
+    name = "Reorder",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/Translate/Reorder.lean",
+    module_name = "Mathlib.Tactic.Translate.Reorder",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.Translate.Reorder"],
+)
+
+lean_module(
+    name = "UnfoldBoundary",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/Translate/UnfoldBoundary.lean",
+    module_name = "Mathlib.Tactic.Translate.UnfoldBoundary",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.Translate.UnfoldBoundary"],
+)
+
+lean_module(
+    name = "GuessName",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/Translate/GuessName.lean",
+    module_name = "Mathlib.Tactic.Translate.GuessName",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.Translate.GuessName"],
+)
+
+lean_module(
+    name = "Expr",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/Translate/Expr.lean",
+    module_name = "Mathlib.Tactic.Translate.Expr",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.Translate.Expr"],
+)
+
+lean_module(
+    name = "Core",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/Translate/Core.lean",
+    module_name = "Mathlib.Tactic.Translate.Core",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.Translate.Core"],
+)
+
+lean_module(
+    name = "TagUnfoldBoundary",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/Translate/TagUnfoldBoundary.lean",
+    module_name = "Mathlib.Tactic.Translate.TagUnfoldBoundary",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.Translate.TagUnfoldBoundary"],
+)
+
+lean_module(
+    name = "ToAdditive",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/Translate/ToAdditive.lean",
+    module_name = "Mathlib.Tactic.Translate.ToAdditive",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.Translate.ToAdditive"],
+)
+
+lean_module(
+    name = "ToDual",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/Translate/ToDual.lean",
+    module_name = "Mathlib.Tactic.Translate.ToDual",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.Translate.ToDual"],
+)

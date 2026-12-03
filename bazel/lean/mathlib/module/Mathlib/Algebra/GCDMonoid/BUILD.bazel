@@ -1,0 +1,48 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Basic",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/GCDMonoid/Basic.lean",
+    module_name = "Mathlib.Algebra.GCDMonoid.Basic",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.GCDMonoid.Basic"],
+)
+
+lean_module(
+    name = "Nat",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/GCDMonoid/Nat.lean",
+    module_name = "Mathlib.Algebra.GCDMonoid.Nat",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.GCDMonoid.Nat"],
+)
+
+lean_module(
+    name = "Multiset",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/GCDMonoid/Multiset.lean",
+    module_name = "Mathlib.Algebra.GCDMonoid.Multiset",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.GCDMonoid.Multiset"],
+)
+
+lean_module(
+    name = "Finset",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/GCDMonoid/Finset.lean",
+    module_name = "Mathlib.Algebra.GCDMonoid.Finset",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.GCDMonoid.Finset"],
+)

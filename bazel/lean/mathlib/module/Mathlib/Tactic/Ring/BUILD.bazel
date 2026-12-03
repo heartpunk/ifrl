@@ -1,0 +1,59 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Common",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/Ring/Common.lean",
+    module_name = "Mathlib.Tactic.Ring.Common",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.Ring.Common"],
+)
+
+lean_module(
+    name = "Basic",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/Ring/Basic.lean",
+    module_name = "Mathlib.Tactic.Ring.Basic",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.Ring.Basic"],
+)
+
+lean_module(
+    name = "RingNF",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/Ring/RingNF.lean",
+    module_name = "Mathlib.Tactic.Ring.RingNF",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.Ring.RingNF"],
+)
+
+lean_module(
+    name = "PNat",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/Ring/PNat.lean",
+    module_name = "Mathlib.Tactic.Ring.PNat",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.Ring.PNat"],
+)
+
+lean_module(
+    name = "Compare",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/Ring/Compare.lean",
+    module_name = "Mathlib.Tactic.Ring.Compare",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.Ring.Compare"],
+)

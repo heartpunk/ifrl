@@ -1,0 +1,125 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "ZeroLEOne",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Order/ZeroLEOne.lean",
+    module_name = "Mathlib.Algebra.Order.ZeroLEOne",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Order.ZeroLEOne"],
+)
+
+lean_module(
+    name = "IsBotOne",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Order/IsBotOne.lean",
+    module_name = "Mathlib.Algebra.Order.IsBotOne",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Order.IsBotOne"],
+)
+
+lean_module(
+    name = "AddTorsor",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Order/AddTorsor.lean",
+    module_name = "Mathlib.Algebra.Order.AddTorsor",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Order.AddTorsor"],
+)
+
+lean_module(
+    name = "AddGroupWithTop",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Order/AddGroupWithTop.lean",
+    module_name = "Mathlib.Algebra.Order.AddGroupWithTop",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Order.AddGroupWithTop"],
+)
+
+lean_module(
+    name = "Quantale",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Order/Quantale.lean",
+    module_name = "Mathlib.Algebra.Order.Quantale",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Order.Quantale"],
+)
+
+lean_module(
+    name = "Pi",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Order/Pi.lean",
+    module_name = "Mathlib.Algebra.Order.Pi",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Order.Pi"],
+)
+
+lean_module(
+    name = "SuccPred",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Order/SuccPred.lean",
+    module_name = "Mathlib.Algebra.Order.SuccPred",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Order.SuccPred"],
+)
+
+lean_module(
+    name = "Kleene",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Order/Kleene.lean",
+    module_name = "Mathlib.Algebra.Order.Kleene",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Order.Kleene"],
+)
+
+lean_module(
+    name = "Invertible",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Order/Invertible.lean",
+    module_name = "Mathlib.Algebra.Order.Invertible",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Order.Invertible"],
+)
+
+lean_module(
+    name = "Round",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Order/Round.lean",
+    module_name = "Mathlib.Algebra.Order.Round",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Order.Round"],
+)
+
+lean_module(
+    name = "ToIntervalMod",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Order/ToIntervalMod.lean",
+    module_name = "Mathlib.Algebra.Order.ToIntervalMod",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Order.ToIntervalMod"],
+)

@@ -1,0 +1,70 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "SelectInsertParamsClass",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/Widget/SelectInsertParamsClass.lean",
+    module_name = "Mathlib.Tactic.Widget.SelectInsertParamsClass",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.Widget.SelectInsertParamsClass"],
+)
+
+lean_module(
+    name = "SelectPanelUtils",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/Widget/SelectPanelUtils.lean",
+    module_name = "Mathlib.Tactic.Widget.SelectPanelUtils",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.Widget.SelectPanelUtils"],
+)
+
+lean_module(
+    name = "CongrM",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/Widget/CongrM.lean",
+    module_name = "Mathlib.Tactic.Widget.CongrM",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.Widget.CongrM"],
+)
+
+lean_module(
+    name = "Conv",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/Widget/Conv.lean",
+    module_name = "Mathlib.Tactic.Widget.Conv",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.Widget.Conv"],
+)
+
+lean_module(
+    name = "Calc",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/Widget/Calc.lean",
+    module_name = "Mathlib.Tactic.Widget.Calc",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.Widget.Calc"],
+)
+
+lean_module(
+    name = "LibraryRewrite",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/Widget/LibraryRewrite.lean",
+    module_name = "Mathlib.Tactic.Widget.LibraryRewrite",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.Widget.LibraryRewrite"],
+)

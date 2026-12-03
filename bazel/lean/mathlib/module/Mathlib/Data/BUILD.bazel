@@ -1,0 +1,59 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Ineq",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Ineq.lean",
+    module_name = "Mathlib.Data.Ineq",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Ineq"],
+)
+
+lean_module(
+    name = "Subtype",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Subtype.lean",
+    module_name = "Mathlib.Data.Subtype",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Subtype"],
+)
+
+lean_module(
+    name = "Quot",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Quot.lean",
+    module_name = "Mathlib.Data.Quot",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Quot"],
+)
+
+lean_module(
+    name = "ULift",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/ULift.lean",
+    module_name = "Mathlib.Data.ULift",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.ULift"],
+)
+
+lean_module(
+    name = "Part",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Part.lean",
+    module_name = "Mathlib.Data.Part",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Part"],
+)

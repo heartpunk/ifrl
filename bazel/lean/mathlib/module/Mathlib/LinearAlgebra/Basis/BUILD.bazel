@@ -1,0 +1,59 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Defs",
+    src = "@ifrl_mathlib_source//:Mathlib/LinearAlgebra/Basis/Defs.lean",
+    module_name = "Mathlib.LinearAlgebra.Basis.Defs",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.LinearAlgebra.Basis.Defs"],
+)
+
+lean_module(
+    name = "Basic",
+    src = "@ifrl_mathlib_source//:Mathlib/LinearAlgebra/Basis/Basic.lean",
+    module_name = "Mathlib.LinearAlgebra.Basis.Basic",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.LinearAlgebra.Basis.Basic"],
+)
+
+lean_module(
+    name = "SMul",
+    src = "@ifrl_mathlib_source//:Mathlib/LinearAlgebra/Basis/SMul.lean",
+    module_name = "Mathlib.LinearAlgebra.Basis.SMul",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.LinearAlgebra.Basis.SMul"],
+)
+
+lean_module(
+    name = "Fin",
+    src = "@ifrl_mathlib_source//:Mathlib/LinearAlgebra/Basis/Fin.lean",
+    module_name = "Mathlib.LinearAlgebra.Basis.Fin",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.LinearAlgebra.Basis.Fin"],
+)
+
+lean_module(
+    name = "Prod",
+    src = "@ifrl_mathlib_source//:Mathlib/LinearAlgebra/Basis/Prod.lean",
+    module_name = "Mathlib.LinearAlgebra.Basis.Prod",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.LinearAlgebra.Basis.Prod"],
+)

@@ -1,0 +1,37 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Free",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Module/Torsion/Free.lean",
+    module_name = "Mathlib.Algebra.Module.Torsion.Free",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Module.Torsion.Free"],
+)
+
+lean_module(
+    name = "Field",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Module/Torsion/Field.lean",
+    module_name = "Mathlib.Algebra.Module.Torsion.Field",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Module.Torsion.Field"],
+)
+
+lean_module(
+    name = "Pi",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Module/Torsion/Pi.lean",
+    module_name = "Mathlib.Algebra.Module.Torsion.Pi",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Module.Torsion.Pi"],
+)

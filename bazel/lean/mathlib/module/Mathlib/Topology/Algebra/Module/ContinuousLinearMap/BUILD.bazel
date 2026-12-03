@@ -1,0 +1,48 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Basic",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/Algebra/Module/ContinuousLinearMap/Basic.lean",
+    module_name = "Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic"],
+)
+
+lean_module(
+    name = "PiProd",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/Algebra/Module/ContinuousLinearMap/PiProd.lean",
+    module_name = "Mathlib.Topology.Algebra.Module.ContinuousLinearMap.PiProd",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.Algebra.Module.ContinuousLinearMap.PiProd"],
+)
+
+lean_module(
+    name = "Restrict",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/Algebra/Module/ContinuousLinearMap/Restrict.lean",
+    module_name = "Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Restrict",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Restrict"],
+)
+
+lean_module(
+    name = "RestrictScalars",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/Algebra/Module/ContinuousLinearMap/RestrictScalars.lean",
+    module_name = "Mathlib.Topology.Algebra.Module.ContinuousLinearMap.RestrictScalars",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.Algebra.Module.ContinuousLinearMap.RestrictScalars"],
+)

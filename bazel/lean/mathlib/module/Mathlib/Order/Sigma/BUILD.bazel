@@ -1,0 +1,15 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Lex",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/Sigma/Lex.lean",
+    module_name = "Mathlib.Order.Sigma.Lex",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.Sigma.Lex"],
+)

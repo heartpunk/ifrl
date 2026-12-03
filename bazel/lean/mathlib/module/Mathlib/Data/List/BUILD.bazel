@@ -1,0 +1,422 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Induction",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/List/Induction.lean",
+    module_name = "Mathlib.Data.List.Induction",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.List.Induction"],
+)
+
+lean_module(
+    name = "TFAE",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/List/TFAE.lean",
+    module_name = "Mathlib.Data.List.TFAE",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.List.TFAE"],
+)
+
+lean_module(
+    name = "Monad",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/List/Monad.lean",
+    module_name = "Mathlib.Data.List.Monad",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.List.Monad"],
+)
+
+lean_module(
+    name = "Flatten",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/List/Flatten.lean",
+    module_name = "Mathlib.Data.List.Flatten",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.List.Flatten"],
+)
+
+lean_module(
+    name = "Defs",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/List/Defs.lean",
+    module_name = "Mathlib.Data.List.Defs",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.List.Defs"],
+)
+
+lean_module(
+    name = "Indexes",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/List/Indexes.lean",
+    module_name = "Mathlib.Data.List.Indexes",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.List.Indexes"],
+)
+
+lean_module(
+    name = "GetD",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/List/GetD.lean",
+    module_name = "Mathlib.Data.List.GetD",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.List.GetD"],
+)
+
+lean_module(
+    name = "Pairwise",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/List/Pairwise.lean",
+    module_name = "Mathlib.Data.List.Pairwise",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.List.Pairwise"],
+)
+
+lean_module(
+    name = "Find",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/List/Find.lean",
+    module_name = "Mathlib.Data.List.Find",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.List.Find"],
+)
+
+lean_module(
+    name = "InsertIdx",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/List/InsertIdx.lean",
+    module_name = "Mathlib.Data.List.InsertIdx",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.List.InsertIdx"],
+)
+
+lean_module(
+    name = "Count",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/List/Count.lean",
+    module_name = "Mathlib.Data.List.Count",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.List.Count"],
+)
+
+lean_module(
+    name = "Forall2",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/List/Forall2.lean",
+    module_name = "Mathlib.Data.List.Forall2",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.List.Forall2"],
+)
+
+lean_module(
+    name = "ProdSigma",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/List/ProdSigma.lean",
+    module_name = "Mathlib.Data.List.ProdSigma",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.List.ProdSigma"],
+)
+
+lean_module(
+    name = "TakeDrop",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/List/TakeDrop.lean",
+    module_name = "Mathlib.Data.List.TakeDrop",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.List.TakeDrop"],
+)
+
+lean_module(
+    name = "Basic",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/List/Basic.lean",
+    module_name = "Mathlib.Data.List.Basic",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.List.Basic"],
+)
+
+lean_module(
+    name = "Enum",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/List/Enum.lean",
+    module_name = "Mathlib.Data.List.Enum",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.List.Enum"],
+)
+
+lean_module(
+    name = "Lattice",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/List/Lattice.lean",
+    module_name = "Mathlib.Data.List.Lattice",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.List.Lattice"],
+)
+
+lean_module(
+    name = "Nodup",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/List/Nodup.lean",
+    module_name = "Mathlib.Data.List.Nodup",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.List.Nodup"],
+)
+
+lean_module(
+    name = "Duplicate",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/List/Duplicate.lean",
+    module_name = "Mathlib.Data.List.Duplicate",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.List.Duplicate"],
+)
+
+lean_module(
+    name = "NatAntidiagonal",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/List/NatAntidiagonal.lean",
+    module_name = "Mathlib.Data.List.NatAntidiagonal",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.List.NatAntidiagonal"],
+)
+
+lean_module(
+    name = "Dedup",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/List/Dedup.lean",
+    module_name = "Mathlib.Data.List.Dedup",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.List.Dedup"],
+)
+
+lean_module(
+    name = "OffDiag",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/List/OffDiag.lean",
+    module_name = "Mathlib.Data.List.OffDiag",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.List.OffDiag"],
+)
+
+lean_module(
+    name = "Zip",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/List/Zip.lean",
+    module_name = "Mathlib.Data.List.Zip",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.List.Zip"],
+)
+
+lean_module(
+    name = "Infix",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/List/Infix.lean",
+    module_name = "Mathlib.Data.List.Infix",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.List.Infix"],
+)
+
+lean_module(
+    name = "Rotate",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/List/Rotate.lean",
+    module_name = "Mathlib.Data.List.Rotate",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.List.Rotate"],
+)
+
+lean_module(
+    name = "Lex",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/List/Lex.lean",
+    module_name = "Mathlib.Data.List.Lex",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.List.Lex"],
+)
+
+lean_module(
+    name = "Permutation",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/List/Permutation.lean",
+    module_name = "Mathlib.Data.List.Permutation",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.List.Permutation"],
+)
+
+lean_module(
+    name = "Range",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/List/Range.lean",
+    module_name = "Mathlib.Data.List.Range",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.List.Range"],
+)
+
+lean_module(
+    name = "Chain",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/List/Chain.lean",
+    module_name = "Mathlib.Data.List.Chain",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.List.Chain"],
+)
+
+lean_module(
+    name = "Sublists",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/List/Sublists.lean",
+    module_name = "Mathlib.Data.List.Sublists",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.List.Sublists"],
+)
+
+lean_module(
+    name = "MinMax",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/List/MinMax.lean",
+    module_name = "Mathlib.Data.List.MinMax",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.List.MinMax"],
+)
+
+lean_module(
+    name = "OfFn",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/List/OfFn.lean",
+    module_name = "Mathlib.Data.List.OfFn",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.List.OfFn"],
+)
+
+lean_module(
+    name = "FinRange",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/List/FinRange.lean",
+    module_name = "Mathlib.Data.List.FinRange",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.List.FinRange"],
+)
+
+lean_module(
+    name = "Sort",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/List/Sort.lean",
+    module_name = "Mathlib.Data.List.Sort",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.List.Sort"],
+)
+
+lean_module(
+    name = "NodupEquivFin",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/List/NodupEquivFin.lean",
+    module_name = "Mathlib.Data.List.NodupEquivFin",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.List.NodupEquivFin"],
+)
+
+lean_module(
+    name = "Prime",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/List/Prime.lean",
+    module_name = "Mathlib.Data.List.Prime",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.List.Prime"],
+)
+
+lean_module(
+    name = "Pi",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/List/Pi.lean",
+    module_name = "Mathlib.Data.List.Pi",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.List.Pi"],
+)
+
+lean_module(
+    name = "Cycle",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/List/Cycle.lean",
+    module_name = "Mathlib.Data.List.Cycle",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.List.Cycle"],
+)

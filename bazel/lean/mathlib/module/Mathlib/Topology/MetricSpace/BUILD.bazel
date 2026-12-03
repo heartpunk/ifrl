@@ -1,0 +1,158 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Defs",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/MetricSpace/Defs.lean",
+    module_name = "Mathlib.Topology.MetricSpace.Defs",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.MetricSpace.Defs"],
+)
+
+lean_module(
+    name = "Cauchy",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/MetricSpace/Cauchy.lean",
+    module_name = "Mathlib.Topology.MetricSpace.Cauchy",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.MetricSpace.Cauchy"],
+)
+
+lean_module(
+    name = "ProperSpace",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/MetricSpace/ProperSpace.lean",
+    module_name = "Mathlib.Topology.MetricSpace.ProperSpace",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.MetricSpace.ProperSpace"],
+)
+
+lean_module(
+    name = "Basic",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/MetricSpace/Basic.lean",
+    module_name = "Mathlib.Topology.MetricSpace.Basic",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.MetricSpace.Basic"],
+)
+
+lean_module(
+    name = "Bounded",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/MetricSpace/Bounded.lean",
+    module_name = "Mathlib.Topology.MetricSpace.Bounded",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.MetricSpace.Bounded"],
+)
+
+lean_module(
+    name = "Antilipschitz",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/MetricSpace/Antilipschitz.lean",
+    module_name = "Mathlib.Topology.MetricSpace.Antilipschitz",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.MetricSpace.Antilipschitz"],
+)
+
+lean_module(
+    name = "Lipschitz",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/MetricSpace/Lipschitz.lean",
+    module_name = "Mathlib.Topology.MetricSpace.Lipschitz",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.MetricSpace.Lipschitz"],
+)
+
+lean_module(
+    name = "Isometry",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/MetricSpace/Isometry.lean",
+    module_name = "Mathlib.Topology.MetricSpace.Isometry",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.MetricSpace.Isometry"],
+)
+
+lean_module(
+    name = "DilationEquiv",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/MetricSpace/DilationEquiv.lean",
+    module_name = "Mathlib.Topology.MetricSpace.DilationEquiv",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.MetricSpace.DilationEquiv"],
+)
+
+lean_module(
+    name = "Dilation",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/MetricSpace/Dilation.lean",
+    module_name = "Mathlib.Topology.MetricSpace.Dilation",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.MetricSpace.Dilation"],
+)
+
+lean_module(
+    name = "IsometricSMul",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/MetricSpace/IsometricSMul.lean",
+    module_name = "Mathlib.Topology.MetricSpace.IsometricSMul",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.MetricSpace.IsometricSMul"],
+)
+
+lean_module(
+    name = "Algebra",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/MetricSpace/Algebra.lean",
+    module_name = "Mathlib.Topology.MetricSpace.Algebra",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.MetricSpace.Algebra"],
+)
+
+lean_module(
+    name = "HausdorffDistance",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/MetricSpace/HausdorffDistance.lean",
+    module_name = "Mathlib.Topology.MetricSpace.HausdorffDistance",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.MetricSpace.HausdorffDistance"],
+)
+
+lean_module(
+    name = "Thickening",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/MetricSpace/Thickening.lean",
+    module_name = "Mathlib.Topology.MetricSpace.Thickening",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.MetricSpace.Thickening"],
+)

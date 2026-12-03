@@ -1,0 +1,48 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Basic",
+    src = "@ifrl_mathlib_source//:Mathlib/Lean/Meta/RefinedDiscrTree/Basic.lean",
+    module_name = "Mathlib.Lean.Meta.RefinedDiscrTree.Basic",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Lean.Meta.RefinedDiscrTree.Basic"],
+)
+
+lean_module(
+    name = "Encode",
+    src = "@ifrl_mathlib_source//:Mathlib/Lean/Meta/RefinedDiscrTree/Encode.lean",
+    module_name = "Mathlib.Lean.Meta.RefinedDiscrTree.Encode",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Lean.Meta.RefinedDiscrTree.Encode"],
+)
+
+lean_module(
+    name = "Initialize",
+    src = "@ifrl_mathlib_source//:Mathlib/Lean/Meta/RefinedDiscrTree/Initialize.lean",
+    module_name = "Mathlib.Lean.Meta.RefinedDiscrTree.Initialize",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Lean.Meta.RefinedDiscrTree.Initialize"],
+)
+
+lean_module(
+    name = "Lookup",
+    src = "@ifrl_mathlib_source//:Mathlib/Lean/Meta/RefinedDiscrTree/Lookup.lean",
+    module_name = "Mathlib.Lean.Meta.RefinedDiscrTree.Lookup",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Lean.Meta.RefinedDiscrTree.Lookup"],
+)

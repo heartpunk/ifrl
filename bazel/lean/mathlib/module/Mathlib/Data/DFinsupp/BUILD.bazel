@@ -1,0 +1,70 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Defs",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/DFinsupp/Defs.lean",
+    module_name = "Mathlib.Data.DFinsupp.Defs",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.DFinsupp.Defs"],
+)
+
+lean_module(
+    name = "Ext",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/DFinsupp/Ext.lean",
+    module_name = "Mathlib.Data.DFinsupp.Ext",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.DFinsupp.Ext"],
+)
+
+lean_module(
+    name = "Module",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/DFinsupp/Module.lean",
+    module_name = "Mathlib.Data.DFinsupp.Module",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.DFinsupp.Module"],
+)
+
+lean_module(
+    name = "Sigma",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/DFinsupp/Sigma.lean",
+    module_name = "Mathlib.Data.DFinsupp.Sigma",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.DFinsupp.Sigma"],
+)
+
+lean_module(
+    name = "BigOperators",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/DFinsupp/BigOperators.lean",
+    module_name = "Mathlib.Data.DFinsupp.BigOperators",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.DFinsupp.BigOperators"],
+)
+
+lean_module(
+    name = "Submonoid",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/DFinsupp/Submonoid.lean",
+    module_name = "Mathlib.Data.DFinsupp.Submonoid",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.DFinsupp.Submonoid"],
+)

@@ -1,0 +1,26 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Arg",
+    src = "@ifrl_mathlib_source//:Mathlib/Analysis/SpecialFunctions/Complex/Arg.lean",
+    module_name = "Mathlib.Analysis.SpecialFunctions.Complex.Arg",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Analysis.SpecialFunctions.Complex.Arg"],
+)
+
+lean_module(
+    name = "Log",
+    src = "@ifrl_mathlib_source//:Mathlib/Analysis/SpecialFunctions/Complex/Log.lean",
+    module_name = "Mathlib.Analysis.SpecialFunctions.Complex.Log",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Analysis.SpecialFunctions.Complex.Log"],
+)

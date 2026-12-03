@@ -1,0 +1,257 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Defs",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Multiset/Defs.lean",
+    module_name = "Mathlib.Data.Multiset.Defs",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Multiset.Defs"],
+)
+
+lean_module(
+    name = "ZeroCons",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Multiset/ZeroCons.lean",
+    module_name = "Mathlib.Data.Multiset.ZeroCons",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Multiset.ZeroCons"],
+)
+
+lean_module(
+    name = "Basic",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Multiset/Basic.lean",
+    module_name = "Mathlib.Data.Multiset.Basic",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Multiset.Basic"],
+)
+
+lean_module(
+    name = "Count",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Multiset/Count.lean",
+    module_name = "Mathlib.Data.Multiset.Count",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Multiset.Count"],
+)
+
+lean_module(
+    name = "AddSub",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Multiset/AddSub.lean",
+    module_name = "Mathlib.Data.Multiset.AddSub",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Multiset.AddSub"],
+)
+
+lean_module(
+    name = "Replicate",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Multiset/Replicate.lean",
+    module_name = "Mathlib.Data.Multiset.Replicate",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Multiset.Replicate"],
+)
+
+lean_module(
+    name = "Find",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Multiset/Find.lean",
+    module_name = "Mathlib.Data.Multiset.Find",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Multiset.Find"],
+)
+
+lean_module(
+    name = "MapFold",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Multiset/MapFold.lean",
+    module_name = "Mathlib.Data.Multiset.MapFold",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Multiset.MapFold"],
+)
+
+lean_module(
+    name = "NatAntidiagonal",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Multiset/NatAntidiagonal.lean",
+    module_name = "Mathlib.Data.Multiset.NatAntidiagonal",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Multiset.NatAntidiagonal"],
+)
+
+lean_module(
+    name = "Filter",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Multiset/Filter.lean",
+    module_name = "Mathlib.Data.Multiset.Filter",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Multiset.Filter"],
+)
+
+lean_module(
+    name = "UnionInter",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Multiset/UnionInter.lean",
+    module_name = "Mathlib.Data.Multiset.UnionInter",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Multiset.UnionInter"],
+)
+
+lean_module(
+    name = "Range",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Multiset/Range.lean",
+    module_name = "Mathlib.Data.Multiset.Range",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Multiset.Range"],
+)
+
+lean_module(
+    name = "Dedup",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Multiset/Dedup.lean",
+    module_name = "Mathlib.Data.Multiset.Dedup",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Multiset.Dedup"],
+)
+
+lean_module(
+    name = "Fold",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Multiset/Fold.lean",
+    module_name = "Mathlib.Data.Multiset.Fold",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Multiset.Fold"],
+)
+
+lean_module(
+    name = "FinsetOps",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Multiset/FinsetOps.lean",
+    module_name = "Mathlib.Data.Multiset.FinsetOps",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Multiset.FinsetOps"],
+)
+
+lean_module(
+    name = "Lattice",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Multiset/Lattice.lean",
+    module_name = "Mathlib.Data.Multiset.Lattice",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Multiset.Lattice"],
+)
+
+lean_module(
+    name = "Sort",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Multiset/Sort.lean",
+    module_name = "Mathlib.Data.Multiset.Sort",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Multiset.Sort"],
+)
+
+lean_module(
+    name = "Sum",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Multiset/Sum.lean",
+    module_name = "Mathlib.Data.Multiset.Sum",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Multiset.Sum"],
+)
+
+lean_module(
+    name = "Bind",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Multiset/Bind.lean",
+    module_name = "Mathlib.Data.Multiset.Bind",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Multiset.Bind"],
+)
+
+lean_module(
+    name = "Pi",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Multiset/Pi.lean",
+    module_name = "Mathlib.Data.Multiset.Pi",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Multiset.Pi"],
+)
+
+lean_module(
+    name = "Sections",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Multiset/Sections.lean",
+    module_name = "Mathlib.Data.Multiset.Sections",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Multiset.Sections"],
+)
+
+lean_module(
+    name = "Powerset",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Multiset/Powerset.lean",
+    module_name = "Mathlib.Data.Multiset.Powerset",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Multiset.Powerset"],
+)
+
+lean_module(
+    name = "Antidiagonal",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Multiset/Antidiagonal.lean",
+    module_name = "Mathlib.Data.Multiset.Antidiagonal",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Multiset.Antidiagonal"],
+)

@@ -1,0 +1,81 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Defs",
+    src = "@ifrl_mathlib_source//:Mathlib/LinearAlgebra/Finsupp/Defs.lean",
+    module_name = "Mathlib.LinearAlgebra.Finsupp.Defs",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.LinearAlgebra.Finsupp.Defs"],
+)
+
+lean_module(
+    name = "SumProd",
+    src = "@ifrl_mathlib_source//:Mathlib/LinearAlgebra/Finsupp/SumProd.lean",
+    module_name = "Mathlib.LinearAlgebra.Finsupp.SumProd",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.LinearAlgebra.Finsupp.SumProd"],
+)
+
+lean_module(
+    name = "LSum",
+    src = "@ifrl_mathlib_source//:Mathlib/LinearAlgebra/Finsupp/LSum.lean",
+    module_name = "Mathlib.LinearAlgebra.Finsupp.LSum",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.LinearAlgebra.Finsupp.LSum"],
+)
+
+lean_module(
+    name = "Supported",
+    src = "@ifrl_mathlib_source//:Mathlib/LinearAlgebra/Finsupp/Supported.lean",
+    module_name = "Mathlib.LinearAlgebra.Finsupp.Supported",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.LinearAlgebra.Finsupp.Supported"],
+)
+
+lean_module(
+    name = "LinearCombination",
+    src = "@ifrl_mathlib_source//:Mathlib/LinearAlgebra/Finsupp/LinearCombination.lean",
+    module_name = "Mathlib.LinearAlgebra.Finsupp.LinearCombination",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.LinearAlgebra.Finsupp.LinearCombination"],
+)
+
+lean_module(
+    name = "Span",
+    src = "@ifrl_mathlib_source//:Mathlib/LinearAlgebra/Finsupp/Span.lean",
+    module_name = "Mathlib.LinearAlgebra.Finsupp.Span",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.LinearAlgebra.Finsupp.Span"],
+)
+
+lean_module(
+    name = "VectorSpace",
+    src = "@ifrl_mathlib_source//:Mathlib/LinearAlgebra/Finsupp/VectorSpace.lean",
+    module_name = "Mathlib.LinearAlgebra.Finsupp.VectorSpace",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.LinearAlgebra.Finsupp.VectorSpace"],
+)

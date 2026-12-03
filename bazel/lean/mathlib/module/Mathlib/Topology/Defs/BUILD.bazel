@@ -1,0 +1,59 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Basic",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/Defs/Basic.lean",
+    module_name = "Mathlib.Topology.Defs.Basic",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.Defs.Basic"],
+)
+
+lean_module(
+    name = "Filter",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/Defs/Filter.lean",
+    module_name = "Mathlib.Topology.Defs.Filter",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.Defs.Filter"],
+)
+
+lean_module(
+    name = "Sequences",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/Defs/Sequences.lean",
+    module_name = "Mathlib.Topology.Defs.Sequences",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.Defs.Sequences"],
+)
+
+lean_module(
+    name = "Ultrafilter",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/Defs/Ultrafilter.lean",
+    module_name = "Mathlib.Topology.Defs.Ultrafilter",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.Defs.Ultrafilter"],
+)
+
+lean_module(
+    name = "Induced",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/Defs/Induced.lean",
+    module_name = "Mathlib.Topology.Defs.Induced",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.Defs.Induced"],
+)

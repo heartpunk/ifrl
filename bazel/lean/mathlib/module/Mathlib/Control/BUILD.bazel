@@ -1,0 +1,70 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Combinators",
+    src = "@ifrl_mathlib_source//:Mathlib/Control/Combinators.lean",
+    module_name = "Mathlib.Control.Combinators",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Control.Combinators"],
+)
+
+lean_module(
+    name = "ULift",
+    src = "@ifrl_mathlib_source//:Mathlib/Control/ULift.lean",
+    module_name = "Mathlib.Control.ULift",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Control.ULift"],
+)
+
+lean_module(
+    name = "Basic",
+    src = "@ifrl_mathlib_source//:Mathlib/Control/Basic.lean",
+    module_name = "Mathlib.Control.Basic",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Control.Basic"],
+)
+
+lean_module(
+    name = "Functor",
+    src = "@ifrl_mathlib_source//:Mathlib/Control/Functor.lean",
+    module_name = "Mathlib.Control.Functor",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Control.Functor"],
+)
+
+lean_module(
+    name = "Applicative",
+    src = "@ifrl_mathlib_source//:Mathlib/Control/Applicative.lean",
+    module_name = "Mathlib.Control.Applicative",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Control.Applicative"],
+)
+
+lean_module(
+    name = "EquivFunctor",
+    src = "@ifrl_mathlib_source//:Mathlib/Control/EquivFunctor.lean",
+    module_name = "Mathlib.Control.EquivFunctor",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Control.EquivFunctor"],
+)

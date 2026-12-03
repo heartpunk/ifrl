@@ -1,0 +1,224 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "BinaryRec",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Nat/BinaryRec.lean",
+    module_name = "Mathlib.Data.Nat.BinaryRec",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Nat.BinaryRec"],
+)
+
+lean_module(
+    name = "Notation",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Nat/Notation.lean",
+    module_name = "Mathlib.Data.Nat.Notation",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Nat.Notation"],
+)
+
+lean_module(
+    name = "MaxPowDiv",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Nat/MaxPowDiv.lean",
+    module_name = "Mathlib.Data.Nat.MaxPowDiv",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Nat.MaxPowDiv"],
+)
+
+lean_module(
+    name = "Init",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Nat/Init.lean",
+    module_name = "Mathlib.Data.Nat.Init",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Nat.Init"],
+)
+
+lean_module(
+    name = "Bits",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Nat/Bits.lean",
+    module_name = "Mathlib.Data.Nat.Bits",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Nat.Bits"],
+)
+
+lean_module(
+    name = "Size",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Nat/Size.lean",
+    module_name = "Mathlib.Data.Nat.Size",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Nat.Size"],
+)
+
+lean_module(
+    name = "Basic",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Nat/Basic.lean",
+    module_name = "Mathlib.Data.Nat.Basic",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Nat.Basic"],
+)
+
+lean_module(
+    name = "Sqrt",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Nat/Sqrt.lean",
+    module_name = "Mathlib.Data.Nat.Sqrt",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Nat.Sqrt"],
+)
+
+lean_module(
+    name = "Find",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Nat/Find.lean",
+    module_name = "Mathlib.Data.Nat.Find",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Nat.Find"],
+)
+
+lean_module(
+    name = "Log",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Nat/Log.lean",
+    module_name = "Mathlib.Data.Nat.Log",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Nat.Log"],
+)
+
+lean_module(
+    name = "Set",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Nat/Set.lean",
+    module_name = "Mathlib.Data.Nat.Set",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Nat.Set"],
+)
+
+lean_module(
+    name = "Pairing",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Nat/Pairing.lean",
+    module_name = "Mathlib.Data.Nat.Pairing",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Nat.Pairing"],
+)
+
+lean_module(
+    name = "Bitwise",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Nat/Bitwise.lean",
+    module_name = "Mathlib.Data.Nat.Bitwise",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Nat.Bitwise"],
+)
+
+lean_module(
+    name = "ModEq",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Nat/ModEq.lean",
+    module_name = "Mathlib.Data.Nat.ModEq",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Nat.ModEq"],
+)
+
+lean_module(
+    name = "Count",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Nat/Count.lean",
+    module_name = "Mathlib.Data.Nat.Count",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Nat.Count"],
+)
+
+lean_module(
+    name = "Factors",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Nat/Factors.lean",
+    module_name = "Mathlib.Data.Nat.Factors",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Nat.Factors"],
+)
+
+lean_module(
+    name = "PrimeFin",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Nat/PrimeFin.lean",
+    module_name = "Mathlib.Data.Nat.PrimeFin",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Nat.PrimeFin"],
+)
+
+lean_module(
+    name = "PadicValNat",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Nat/PadicValNat.lean",
+    module_name = "Mathlib.Data.Nat.PadicValNat",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Nat.PadicValNat"],
+)
+
+lean_module(
+    name = "Periodic",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Nat/Periodic.lean",
+    module_name = "Mathlib.Data.Nat.Periodic",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Nat.Periodic"],
+)
+
+lean_module(
+    name = "Totient",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Nat/Totient.lean",
+    module_name = "Mathlib.Data.Nat.Totient",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Nat.Totient"],
+)

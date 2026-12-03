@@ -1,0 +1,59 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Defs",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Group/Subsemigroup/Defs.lean",
+    module_name = "Mathlib.Algebra.Group.Subsemigroup.Defs",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Group.Subsemigroup.Defs"],
+)
+
+lean_module(
+    name = "Basic",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Group/Subsemigroup/Basic.lean",
+    module_name = "Mathlib.Algebra.Group.Subsemigroup.Basic",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Group.Subsemigroup.Basic"],
+)
+
+lean_module(
+    name = "Membership",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Group/Subsemigroup/Membership.lean",
+    module_name = "Mathlib.Algebra.Group.Subsemigroup.Membership",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Group.Subsemigroup.Membership"],
+)
+
+lean_module(
+    name = "MulOpposite",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Group/Subsemigroup/MulOpposite.lean",
+    module_name = "Mathlib.Algebra.Group.Subsemigroup.MulOpposite",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Group.Subsemigroup.MulOpposite"],
+)
+
+lean_module(
+    name = "Operations",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Group/Subsemigroup/Operations.lean",
+    module_name = "Mathlib.Algebra.Group.Subsemigroup.Operations",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Group.Subsemigroup.Operations"],
+)

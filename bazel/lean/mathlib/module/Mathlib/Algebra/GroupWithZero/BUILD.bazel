@@ -1,0 +1,268 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Defs",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/GroupWithZero/Defs.lean",
+    module_name = "Mathlib.Algebra.GroupWithZero.Defs",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.GroupWithZero.Defs"],
+)
+
+lean_module(
+    name = "Nat",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/GroupWithZero/Nat.lean",
+    module_name = "Mathlib.Algebra.GroupWithZero.Nat",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.GroupWithZero.Nat"],
+)
+
+lean_module(
+    name = "Regular",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/GroupWithZero/Regular.lean",
+    module_name = "Mathlib.Algebra.GroupWithZero.Regular",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.GroupWithZero.Regular"],
+)
+
+lean_module(
+    name = "NeZero",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/GroupWithZero/NeZero.lean",
+    module_name = "Mathlib.Algebra.GroupWithZero.NeZero",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.GroupWithZero.NeZero"],
+)
+
+lean_module(
+    name = "InjSurj",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/GroupWithZero/InjSurj.lean",
+    module_name = "Mathlib.Algebra.GroupWithZero.InjSurj",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.GroupWithZero.InjSurj"],
+)
+
+lean_module(
+    name = "Pi",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/GroupWithZero/Pi.lean",
+    module_name = "Mathlib.Algebra.GroupWithZero.Pi",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.GroupWithZero.Pi"],
+)
+
+lean_module(
+    name = "ULift",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/GroupWithZero/ULift.lean",
+    module_name = "Mathlib.Algebra.GroupWithZero.ULift",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.GroupWithZero.ULift"],
+)
+
+lean_module(
+    name = "Basic",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/GroupWithZero/Basic.lean",
+    module_name = "Mathlib.Algebra.GroupWithZero.Basic",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.GroupWithZero.Basic"],
+)
+
+lean_module(
+    name = "Idempotent",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/GroupWithZero/Idempotent.lean",
+    module_name = "Mathlib.Algebra.GroupWithZero.Idempotent",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.GroupWithZero.Idempotent"],
+)
+
+lean_module(
+    name = "Hom",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/GroupWithZero/Hom.lean",
+    module_name = "Mathlib.Algebra.GroupWithZero.Hom",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.GroupWithZero.Hom"],
+)
+
+lean_module(
+    name = "Equiv",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/GroupWithZero/Equiv.lean",
+    module_name = "Mathlib.Algebra.GroupWithZero.Equiv",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.GroupWithZero.Equiv"],
+)
+
+lean_module(
+    name = "Opposite",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/GroupWithZero/Opposite.lean",
+    module_name = "Mathlib.Algebra.GroupWithZero.Opposite",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.GroupWithZero.Opposite"],
+)
+
+lean_module(
+    name = "Semiconj",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/GroupWithZero/Semiconj.lean",
+    module_name = "Mathlib.Algebra.GroupWithZero.Semiconj",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.GroupWithZero.Semiconj"],
+)
+
+lean_module(
+    name = "Commute",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/GroupWithZero/Commute.lean",
+    module_name = "Mathlib.Algebra.GroupWithZero.Commute",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.GroupWithZero.Commute"],
+)
+
+lean_module(
+    name = "Invertible",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/GroupWithZero/Invertible.lean",
+    module_name = "Mathlib.Algebra.GroupWithZero.Invertible",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.GroupWithZero.Invertible"],
+)
+
+lean_module(
+    name = "Center",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/GroupWithZero/Center.lean",
+    module_name = "Mathlib.Algebra.GroupWithZero.Center",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.GroupWithZero.Center"],
+)
+
+lean_module(
+    name = "Indicator",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/GroupWithZero/Indicator.lean",
+    module_name = "Mathlib.Algebra.GroupWithZero.Indicator",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.GroupWithZero.Indicator"],
+)
+
+lean_module(
+    name = "Divisibility",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/GroupWithZero/Divisibility.lean",
+    module_name = "Mathlib.Algebra.GroupWithZero.Divisibility",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.GroupWithZero.Divisibility"],
+)
+
+lean_module(
+    name = "WithZero",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/GroupWithZero/WithZero.lean",
+    module_name = "Mathlib.Algebra.GroupWithZero.WithZero",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.GroupWithZero.WithZero"],
+)
+
+lean_module(
+    name = "Prod",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/GroupWithZero/Prod.lean",
+    module_name = "Mathlib.Algebra.GroupWithZero.Prod",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.GroupWithZero.Prod"],
+)
+
+lean_module(
+    name = "Associated",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/GroupWithZero/Associated.lean",
+    module_name = "Mathlib.Algebra.GroupWithZero.Associated",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.GroupWithZero.Associated"],
+)
+
+lean_module(
+    name = "FunLike",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/GroupWithZero/FunLike.lean",
+    module_name = "Mathlib.Algebra.GroupWithZero.FunLike",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.GroupWithZero.FunLike"],
+)
+
+lean_module(
+    name = "NonZeroDivisors",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/GroupWithZero/NonZeroDivisors.lean",
+    module_name = "Mathlib.Algebra.GroupWithZero.NonZeroDivisors",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.GroupWithZero.NonZeroDivisors"],
+)
+
+lean_module(
+    name = "Subgroup",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/GroupWithZero/Subgroup.lean",
+    module_name = "Mathlib.Algebra.GroupWithZero.Subgroup",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.GroupWithZero.Subgroup"],
+)

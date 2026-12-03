@@ -1,0 +1,180 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Defs",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Algebra/Defs.lean",
+    module_name = "Mathlib.Algebra.Algebra.Defs",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Algebra.Defs"],
+)
+
+lean_module(
+    name = "Rat",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Algebra/Rat.lean",
+    module_name = "Mathlib.Algebra.Algebra.Rat",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Algebra.Rat"],
+)
+
+lean_module(
+    name = "Basic",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Algebra/Basic.lean",
+    module_name = "Mathlib.Algebra.Algebra.Basic",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Algebra.Basic"],
+)
+
+lean_module(
+    name = "Hom",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Algebra/Hom.lean",
+    module_name = "Mathlib.Algebra.Algebra.Hom",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Algebra.Hom"],
+)
+
+lean_module(
+    name = "NonUnitalHom",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Algebra/NonUnitalHom.lean",
+    module_name = "Mathlib.Algebra.Algebra.NonUnitalHom",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Algebra.NonUnitalHom"],
+)
+
+lean_module(
+    name = "Equiv",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Algebra/Equiv.lean",
+    module_name = "Mathlib.Algebra.Algebra.Equiv",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Algebra.Equiv"],
+)
+
+lean_module(
+    name = "Opposite",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Algebra/Opposite.lean",
+    module_name = "Mathlib.Algebra.Algebra.Opposite",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Algebra.Opposite"],
+)
+
+lean_module(
+    name = "Prod",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Algebra/Prod.lean",
+    module_name = "Mathlib.Algebra.Algebra.Prod",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Algebra.Prod"],
+)
+
+lean_module(
+    name = "Pi",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Algebra/Pi.lean",
+    module_name = "Mathlib.Algebra.Algebra.Pi",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Algebra.Pi"],
+)
+
+lean_module(
+    name = "IsSimpleRing",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Algebra/IsSimpleRing.lean",
+    module_name = "Mathlib.Algebra.Algebra.IsSimpleRing",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Algebra.IsSimpleRing"],
+)
+
+lean_module(
+    name = "NonUnitalSubalgebra",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Algebra/NonUnitalSubalgebra.lean",
+    module_name = "Mathlib.Algebra.Algebra.NonUnitalSubalgebra",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Algebra.NonUnitalSubalgebra"],
+)
+
+lean_module(
+    name = "Tower",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Algebra/Tower.lean",
+    module_name = "Mathlib.Algebra.Algebra.Tower",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Algebra.Tower"],
+)
+
+lean_module(
+    name = "RestrictScalars",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Algebra/RestrictScalars.lean",
+    module_name = "Mathlib.Algebra.Algebra.RestrictScalars",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Algebra.RestrictScalars"],
+)
+
+lean_module(
+    name = "Bilinear",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Algebra/Bilinear.lean",
+    module_name = "Mathlib.Algebra.Algebra.Bilinear",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Algebra.Bilinear"],
+)
+
+lean_module(
+    name = "Unitization",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Algebra/Unitization.lean",
+    module_name = "Mathlib.Algebra.Algebra.Unitization",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Algebra.Unitization"],
+)
+
+lean_module(
+    name = "Operations",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Algebra/Operations.lean",
+    module_name = "Mathlib.Algebra.Algebra.Operations",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Algebra.Operations"],
+)

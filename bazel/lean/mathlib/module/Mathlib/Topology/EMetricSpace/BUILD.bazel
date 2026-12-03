@@ -1,0 +1,70 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Defs",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/EMetricSpace/Defs.lean",
+    module_name = "Mathlib.Topology.EMetricSpace.Defs",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.EMetricSpace.Defs"],
+)
+
+lean_module(
+    name = "MulOpposite",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/EMetricSpace/MulOpposite.lean",
+    module_name = "Mathlib.Topology.EMetricSpace.MulOpposite",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.EMetricSpace.MulOpposite"],
+)
+
+lean_module(
+    name = "Basic",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/EMetricSpace/Basic.lean",
+    module_name = "Mathlib.Topology.EMetricSpace.Basic",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.EMetricSpace.Basic"],
+)
+
+lean_module(
+    name = "Pi",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/EMetricSpace/Pi.lean",
+    module_name = "Mathlib.Topology.EMetricSpace.Pi",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.EMetricSpace.Pi"],
+)
+
+lean_module(
+    name = "Diam",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/EMetricSpace/Diam.lean",
+    module_name = "Mathlib.Topology.EMetricSpace.Diam",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.EMetricSpace.Diam"],
+)
+
+lean_module(
+    name = "Lipschitz",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/EMetricSpace/Lipschitz.lean",
+    module_name = "Mathlib.Topology.EMetricSpace.Lipschitz",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.EMetricSpace.Lipschitz"],
+)

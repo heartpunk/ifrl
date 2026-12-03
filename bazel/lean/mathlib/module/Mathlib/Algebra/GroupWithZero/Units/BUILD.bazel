@@ -1,0 +1,48 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Basic",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/GroupWithZero/Units/Basic.lean",
+    module_name = "Mathlib.Algebra.GroupWithZero.Units.Basic",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.GroupWithZero.Units.Basic"],
+)
+
+lean_module(
+    name = "Lemmas",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/GroupWithZero/Units/Lemmas.lean",
+    module_name = "Mathlib.Algebra.GroupWithZero.Units.Lemmas",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.GroupWithZero.Units.Lemmas"],
+)
+
+lean_module(
+    name = "Equiv",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/GroupWithZero/Units/Equiv.lean",
+    module_name = "Mathlib.Algebra.GroupWithZero.Units.Equiv",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.GroupWithZero.Units.Equiv"],
+)
+
+lean_module(
+    name = "Fintype",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/GroupWithZero/Units/Fintype.lean",
+    module_name = "Mathlib.Algebra.GroupWithZero.Units.Fintype",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.GroupWithZero.Units.Fintype"],
+)

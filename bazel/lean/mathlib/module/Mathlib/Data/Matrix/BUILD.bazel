@@ -1,0 +1,70 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Diagonal",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Matrix/Diagonal.lean",
+    module_name = "Mathlib.Data.Matrix.Diagonal",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Matrix.Diagonal"],
+)
+
+lean_module(
+    name = "Mul",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Matrix/Mul.lean",
+    module_name = "Mathlib.Data.Matrix.Mul",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Matrix.Mul"],
+)
+
+lean_module(
+    name = "Basic",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Matrix/Basic.lean",
+    module_name = "Mathlib.Data.Matrix.Basic",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Matrix.Basic"],
+)
+
+lean_module(
+    name = "Basis",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Matrix/Basis.lean",
+    module_name = "Mathlib.Data.Matrix.Basis",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Matrix.Basis"],
+)
+
+lean_module(
+    name = "Composition",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Matrix/Composition.lean",
+    module_name = "Mathlib.Data.Matrix.Composition",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Matrix.Composition"],
+)
+
+lean_module(
+    name = "Block",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Matrix/Block.lean",
+    module_name = "Mathlib.Data.Matrix.Block",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Matrix.Block"],
+)

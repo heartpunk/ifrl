@@ -1,0 +1,81 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Pi",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Nat/Cast/Pi.lean",
+    module_name = "Mathlib.Data.Nat.Cast.Pi",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Nat.Cast.Pi"],
+)
+
+lean_module(
+    name = "Defs",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Nat/Cast/Defs.lean",
+    module_name = "Mathlib.Data.Nat.Cast.Defs",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Nat.Cast.Defs"],
+)
+
+lean_module(
+    name = "NeZero",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Nat/Cast/NeZero.lean",
+    module_name = "Mathlib.Data.Nat.Cast.NeZero",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Nat.Cast.NeZero"],
+)
+
+lean_module(
+    name = "Prod",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Nat/Cast/Prod.lean",
+    module_name = "Mathlib.Data.Nat.Cast.Prod",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Nat.Cast.Prod"],
+)
+
+lean_module(
+    name = "Commute",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Nat/Cast/Commute.lean",
+    module_name = "Mathlib.Data.Nat.Cast.Commute",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Nat.Cast.Commute"],
+)
+
+lean_module(
+    name = "Basic",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Nat/Cast/Basic.lean",
+    module_name = "Mathlib.Data.Nat.Cast.Basic",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Nat.Cast.Basic"],
+)
+
+lean_module(
+    name = "Field",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Nat/Cast/Field.lean",
+    module_name = "Mathlib.Data.Nat.Cast.Field",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Nat.Cast.Field"],
+)

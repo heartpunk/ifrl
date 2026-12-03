@@ -1,0 +1,37 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Defs",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Group/Int/Defs.lean",
+    module_name = "Mathlib.Algebra.Group.Int.Defs",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Group.Int.Defs"],
+)
+
+lean_module(
+    name = "Units",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Group/Int/Units.lean",
+    module_name = "Mathlib.Algebra.Group.Int.Units",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Group.Int.Units"],
+)
+
+lean_module(
+    name = "Even",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Group/Int/Even.lean",
+    module_name = "Mathlib.Algebra.Group.Int.Even",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Group.Int.Even"],
+)

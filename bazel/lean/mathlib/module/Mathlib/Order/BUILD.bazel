@@ -1,0 +1,587 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Notation",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/Notation.lean",
+    module_name = "Mathlib.Order.Notation",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.Notation"],
+)
+
+lean_module(
+    name = "TypeTags",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/TypeTags.lean",
+    module_name = "Mathlib.Order.TypeTags",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.TypeTags"],
+)
+
+lean_module(
+    name = "SetNotation",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/SetNotation.lean",
+    module_name = "Mathlib.Order.SetNotation",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.SetNotation"],
+)
+
+lean_module(
+    name = "Lex",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/Lex.lean",
+    module_name = "Mathlib.Order.Lex",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.Lex"],
+)
+
+lean_module(
+    name = "Basic",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/Basic.lean",
+    module_name = "Mathlib.Order.Basic",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.Basic"],
+)
+
+lean_module(
+    name = "ULift",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/ULift.lean",
+    module_name = "Mathlib.Order.ULift",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.ULift"],
+)
+
+lean_module(
+    name = "OrderDual",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/OrderDual.lean",
+    module_name = "Mathlib.Order.OrderDual",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.OrderDual"],
+)
+
+lean_module(
+    name = "Compare",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/Compare.lean",
+    module_name = "Mathlib.Order.Compare",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.Compare"],
+)
+
+lean_module(
+    name = "Max",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/Max.lean",
+    module_name = "Mathlib.Order.Max",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.Max"],
+)
+
+lean_module(
+    name = "RelClasses",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/RelClasses.lean",
+    module_name = "Mathlib.Order.RelClasses",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.RelClasses"],
+)
+
+lean_module(
+    name = "MinMax",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/MinMax.lean",
+    module_name = "Mathlib.Order.MinMax",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.MinMax"],
+)
+
+lean_module(
+    name = "Lattice",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/Lattice.lean",
+    module_name = "Mathlib.Order.Lattice",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.Lattice"],
+)
+
+lean_module(
+    name = "Nat",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/Nat.lean",
+    module_name = "Mathlib.Order.Nat",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.Nat"],
+)
+
+lean_module(
+    name = "Disjoint",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/Disjoint.lean",
+    module_name = "Mathlib.Order.Disjoint",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.Disjoint"],
+)
+
+lean_module(
+    name = "PropInstances",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/PropInstances.lean",
+    module_name = "Mathlib.Order.PropInstances",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.PropInstances"],
+)
+
+lean_module(
+    name = "Circular",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/Circular.lean",
+    module_name = "Mathlib.Order.Circular",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.Circular"],
+)
+
+lean_module(
+    name = "Iterate",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/Iterate.lean",
+    module_name = "Mathlib.Order.Iterate",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.Iterate"],
+)
+
+lean_module(
+    name = "WithBot",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/WithBot.lean",
+    module_name = "Mathlib.Order.WithBot",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.WithBot"],
+)
+
+lean_module(
+    name = "SymmDiff",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/SymmDiff.lean",
+    module_name = "Mathlib.Order.SymmDiff",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.SymmDiff"],
+)
+
+lean_module(
+    name = "Antisymmetrization",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/Antisymmetrization.lean",
+    module_name = "Mathlib.Order.Antisymmetrization",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.Antisymmetrization"],
+)
+
+lean_module(
+    name = "Directed",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/Directed.lean",
+    module_name = "Mathlib.Order.Directed",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.Directed"],
+)
+
+lean_module(
+    name = "WellFounded",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/WellFounded.lean",
+    module_name = "Mathlib.Order.WellFounded",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.WellFounded"],
+)
+
+lean_module(
+    name = "Minimal",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/Minimal.lean",
+    module_name = "Mathlib.Order.Minimal",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.Minimal"],
+)
+
+lean_module(
+    name = "LatticeIntervals",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/LatticeIntervals.lean",
+    module_name = "Mathlib.Order.LatticeIntervals",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.LatticeIntervals"],
+)
+
+lean_module(
+    name = "ScottContinuity",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/ScottContinuity.lean",
+    module_name = "Mathlib.Order.ScottContinuity",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.ScottContinuity"],
+)
+
+lean_module(
+    name = "Antichain",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/Antichain.lean",
+    module_name = "Mathlib.Order.Antichain",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.Antichain"],
+)
+
+lean_module(
+    name = "CompleteBooleanAlgebra",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/CompleteBooleanAlgebra.lean",
+    module_name = "Mathlib.Order.CompleteBooleanAlgebra",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.CompleteBooleanAlgebra"],
+)
+
+lean_module(
+    name = "Closure",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/Closure.lean",
+    module_name = "Mathlib.Order.Closure",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.Closure"],
+)
+
+lean_module(
+    name = "Copy",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/Copy.lean",
+    module_name = "Mathlib.Order.Copy",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.Copy"],
+)
+
+lean_module(
+    name = "OrdContinuous",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/OrdContinuous.lean",
+    module_name = "Mathlib.Order.OrdContinuous",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.OrdContinuous"],
+)
+
+lean_module(
+    name = "Zorn",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/Zorn.lean",
+    module_name = "Mathlib.Order.Zorn",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.Zorn"],
+)
+
+lean_module(
+    name = "Part",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/Part.lean",
+    module_name = "Mathlib.Order.Part",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.Part"],
+)
+
+lean_module(
+    name = "OmegaCompletePartialOrder",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/OmegaCompletePartialOrder.lean",
+    module_name = "Mathlib.Order.OmegaCompletePartialOrder",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.OmegaCompletePartialOrder"],
+)
+
+lean_module(
+    name = "InitialSeg",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/InitialSeg.lean",
+    module_name = "Mathlib.Order.InitialSeg",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.InitialSeg"],
+)
+
+lean_module(
+    name = "Cover",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/Cover.lean",
+    module_name = "Mathlib.Order.Cover",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.Cover"],
+)
+
+lean_module(
+    name = "ModularLattice",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/ModularLattice.lean",
+    module_name = "Mathlib.Order.ModularLattice",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.ModularLattice"],
+)
+
+lean_module(
+    name = "BourbakiWitt",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/BourbakiWitt.lean",
+    module_name = "Mathlib.Order.BourbakiWitt",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.BourbakiWitt"],
+)
+
+lean_module(
+    name = "CompleteLatticeIntervals",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/CompleteLatticeIntervals.lean",
+    module_name = "Mathlib.Order.CompleteLatticeIntervals",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.CompleteLatticeIntervals"],
+)
+
+lean_module(
+    name = "Atoms",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/Atoms.lean",
+    module_name = "Mathlib.Order.Atoms",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.Atoms"],
+)
+
+lean_module(
+    name = "ZornAtoms",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/ZornAtoms.lean",
+    module_name = "Mathlib.Order.ZornAtoms",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.ZornAtoms"],
+)
+
+lean_module(
+    name = "FixedPoints",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/FixedPoints.lean",
+    module_name = "Mathlib.Order.FixedPoints",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.FixedPoints"],
+)
+
+lean_module(
+    name = "Sublattice",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/Sublattice.lean",
+    module_name = "Mathlib.Order.Sublattice",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.Sublattice"],
+)
+
+lean_module(
+    name = "SupClosed",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/SupClosed.lean",
+    module_name = "Mathlib.Order.SupClosed",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.SupClosed"],
+)
+
+lean_module(
+    name = "SupIndep",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/SupIndep.lean",
+    module_name = "Mathlib.Order.SupIndep",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.SupIndep"],
+)
+
+lean_module(
+    name = "PartialSups",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/PartialSups.lean",
+    module_name = "Mathlib.Order.PartialSups",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.PartialSups"],
+)
+
+lean_module(
+    name = "SetAccumulate",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/SetAccumulate.lean",
+    module_name = "Mathlib.Order.SetAccumulate",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.SetAccumulate"],
+)
+
+lean_module(
+    name = "Disjointed",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/Disjointed.lean",
+    module_name = "Mathlib.Order.Disjointed",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.Disjointed"],
+)
+
+lean_module(
+    name = "OrderIsoNat",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/OrderIsoNat.lean",
+    module_name = "Mathlib.Order.OrderIsoNat",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.OrderIsoNat"],
+)
+
+lean_module(
+    name = "WellQuasiOrder",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/WellQuasiOrder.lean",
+    module_name = "Mathlib.Order.WellQuasiOrder",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.WellQuasiOrder"],
+)
+
+lean_module(
+    name = "WellFoundedSet",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/WellFoundedSet.lean",
+    module_name = "Mathlib.Order.WellFoundedSet",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.WellFoundedSet"],
+)
+
+lean_module(
+    name = "RelSeries",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/RelSeries.lean",
+    module_name = "Mathlib.Order.RelSeries",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.RelSeries"],
+)
+
+lean_module(
+    name = "LiminfLimsup",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/LiminfLimsup.lean",
+    module_name = "Mathlib.Order.LiminfLimsup",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.LiminfLimsup"],
+)
+
+lean_module(
+    name = "KrullDimension",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/KrullDimension.lean",
+    module_name = "Mathlib.Order.KrullDimension",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.KrullDimension"],
+)
