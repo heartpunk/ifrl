@@ -70,26 +70,14 @@ jobs:
         run: nix develop .#default --no-write-lock-file --command bash ci/lean-imports-smoke.sh
 
       - name: Build vendored Lean Bazel targets
-        env:
+        env: &buildbuddy_env
           BUILDBUDDY_API_KEY: ${{ secrets.BUILDBUDDY_API_KEY }}
           IFRL_BUILDBUDDY_IMAGE: ghcr.io/heartpunk/ifrl-buildbuddy-worker@sha256:5e8c35447874a7736ac3d60631fd9ec8a207df471e734f90d7035112f7c76176
-        run: |
-          startup_flags=()
-          build_flags=()
-          if [[ -n "$BUILDBUDDY_API_KEY" ]]; then
-            umask 077
-            auth_rc=$(mktemp "$RUNNER_TEMP/buildbuddy.XXXXXX")
-            trap 'rm -f "$auth_rc"' EXIT
-            printf 'build:buildbuddy --remote_header=x-buildbuddy-api-key=%s\nbuild:buildbuddy --bes_header=x-buildbuddy-api-key=%s\n' \
-              "$BUILDBUDDY_API_KEY" "$BUILDBUDDY_API_KEY" > "$auth_rc"
-            startup_flags+=("--bazelrc=$auth_rc")
-            build_flags+=(--config=buildbuddy --remote_download_outputs=minimal
-              "--remote_default_exec_properties=container-image=docker://$IFRL_BUILDBUDDY_IMAGE")
-          fi
-          unset BUILDBUDDY_API_KEY
-          nix develop .#default --no-write-lock-file --command \
-            bazel "${startup_flags[@]}" build "${build_flags[@]}" \
-            --repo_env=IFRL_LEAN_ARTIFACTS_CACHE_ONLY=1 //bazel/lean/...
+        run: bash ci/build-bazel.sh --repo_env=IFRL_LEAN_ARTIFACTS_CACHE_ONLY=1 //bazel/lean/...
+
+      - name: Build angr Bazel targets
+        env: *buildbuddy_env
+        run: bash ci/build-bazel.sh --config=angr //bazel/angr:angr
 
       - name: Check the mutation Python environment
         run: nix develop .#default --no-write-lock-file --command bash ci/mutation-python-smoke.sh

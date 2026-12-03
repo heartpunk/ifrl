@@ -65,6 +65,7 @@
           angr-bazel-cffi-python = angrBazel.cffiPython;
           angr-bazel-nanobind = angrBazel.nanobind;
           angr-bazel-protobuf-python = angrBazel.protobufPython;
+          angr-bazel-runtime-python = angrBazel.runtimePython;
           angr-python = pythonFor system;
           cosmic-ray = pkgs.python312Packages.cosmic-ray;
           exit-codes = pkgs.python312Packages.exit-codes;
@@ -77,9 +78,19 @@
         let
           pkgs = pkgsFor system;
           python = pythonFor system;
+          angrBazel = import ./nix/angr/bazel.nix { inherit pkgs; };
         in {
           default = pkgs.mkShell {
             IFRL_ANGR_ENVIRONMENT = "${python}";
+            IFRL_ANGR_BAZEL_CFFI_PYTHON = "${angrBazel.cffiPython}/bin/python3.12";
+            IFRL_ANGR_BAZEL_PROTOBUF_PYTHON = "${angrBazel.protobufPython}/bin/python3.12";
+            IFRL_ANGR_BAZEL_CPP = "${pkgs.stdenv.cc}/bin/cpp";
+            IFRL_ANGR_BAZEL_NANOBIND = "${pkgs.python312.pkgs.nanobind}/${pkgs.python312.sitePackages}/nanobind";
+            IFRL_ANGR_BAZEL_PYTHON_INCLUDE = "${pkgs.python312}/include/python3.12";
+            IFRL_ANGR_BAZEL_RUNTIME_PYTHON = "${angrBazel.runtimePython}/bin/python3.12";
+            IFRL_ANGR_CARGO = "${pkgs.cargo}/bin/cargo";
+            IFRL_ANGR_RUSTC = "${pkgs.rustc}/bin/rustc";
+            IFRL_ANGR_Z3_LIB = "${pkgs.lib.getLib pkgs.z3}/lib";
             IFRL_AST_GREP = "${pkgs.ast-grep}/bin/ast-grep";
             IFRL_TREE_SITTER_LEAN_PARSER = "${pkgs.tree-sitter-grammars.tree-sitter-lean}/parser";
             packages = [

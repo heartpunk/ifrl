@@ -1,0 +1,10 @@
+load("@rules_python//python:defs.bzl", "py_library")
+
+py_library(
+    name = "angr_data",
+    srcs = glob(["angr_data/**/*.py"]),
+    data = glob(["angr_data/**/*.json"]) + ["angr_data/py.typed"],
+    imports = ["."],
+    precompile = "disabled",
+    visibility = ["//visibility:public"],
+)

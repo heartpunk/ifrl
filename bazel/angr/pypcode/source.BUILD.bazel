@@ -1,0 +1,162 @@
+load("@rules_cc//cc:cc_binary.bzl", "cc_binary")
+load("@rules_cc//cc:cc_library.bzl", "cc_library")
+load("@rules_python//python:defs.bzl", "py_library")
+
+package(default_visibility = ["//visibility:private"])
+
+_COPTS = ["-O3", "-Wno-sign-compare"]
+_CXX_COPTS = _COPTS + ["-std=c++17"]
+_DEFINES = ["LOCAL_ZLIB=1", "NDEBUG", "NO_GZIP=1", "__TERMINAL__"]
+
+_ZLIB_SRCS = [
+    "pypcode/zlib/adler32.c",
+    "pypcode/zlib/deflate.c",
+    "pypcode/zlib/inffast.c",
+    "pypcode/zlib/inflate.c",
+    "pypcode/zlib/inftrees.c",
+    "pypcode/zlib/trees.c",
+    "pypcode/zlib/zutil.c",
+]
+
+_ZLIB_HEADERS = glob(["pypcode/zlib/*.h"])
+
+_SLEIGH_SRCS = [
+    "pypcode/sleigh/address.cc",
+    "pypcode/sleigh/compression.cc",
+    "pypcode/sleigh/context.cc",
+    "pypcode/sleigh/float.cc",
+    "pypcode/sleigh/globalcontext.cc",
+    "pypcode/sleigh/marshal.cc",
+    "pypcode/sleigh/opcodes.cc",
+    "pypcode/sleigh/pcodecompile.cc",
+    "pypcode/sleigh/pcodeparse.cc",
+    "pypcode/sleigh/pcoderaw.cc",
+    "pypcode/sleigh/semantics.cc",
+    "pypcode/sleigh/slaformat.cc",
+    "pypcode/sleigh/sleigh.cc",
+    "pypcode/sleigh/sleighbase.cc",
+    "pypcode/sleigh/slghpatexpress.cc",
+    "pypcode/sleigh/slghpattern.cc",
+    "pypcode/sleigh/slghsymbol.cc",
+    "pypcode/sleigh/space.cc",
+    "pypcode/sleigh/translate.cc",
+    "pypcode/sleigh/xml.cc",
+]
+
+_SLEIGH_HEADERS = ["pypcode/sleigh/types.h"] + glob(["pypcode/sleigh/*.hh"])
+
+cc_library(
+    name = "zlib",
+    srcs = _ZLIB_SRCS,
+    hdrs = _ZLIB_HEADERS,
+    copts = _COPTS,
+    local_defines = _DEFINES,
+)
+
+cc_library(
+    name = "sleigh_common",
+    srcs = _SLEIGH_SRCS,
+    hdrs = _SLEIGH_HEADERS,
+    copts = _CXX_COPTS,
+    local_defines = _DEFINES,
+    deps = [":zlib"],
+)
+
+cc_binary(
+    name = "pypcode/bin/sleigh",
+    srcs = [
+        "pypcode/sleigh/filemanage.cc",
+        "pypcode/sleigh/slgh_compile.cc",
+        "pypcode/sleigh/slghparse.cc",
+        "pypcode/sleigh/slghscan.cc",
+    ],
+    copts = _CXX_COPTS,
+    local_defines = _DEFINES,
+    deps = [":sleigh_common"],
+)
+
+# nanobind_add_module applies separate Release flags to these translation
+# units, so the compiler and the extension use separate object partitions.
+_EXTENSION_COPTS = ["-fno-stack-protector", "-ffunction-sections", "-fdata-sections"]
+_EXTENSION_CXX_COPTS = _CXX_COPTS + _EXTENSION_COPTS + ["-Os", "-fvisibility=hidden"]
+
+cc_library(
+    name = "extension_zlib",
+    srcs = _ZLIB_SRCS,
+    hdrs = _ZLIB_HEADERS,
+    copts = _COPTS + _EXTENSION_COPTS,
+    local_defines = _DEFINES,
+)
+
+cc_library(
+    name = "extension_sleigh",
+    srcs = _SLEIGH_SRCS,
+    hdrs = _SLEIGH_HEADERS,
+    copts = _EXTENSION_CXX_COPTS,
+    local_defines = _DEFINES,
+    deps = [":extension_zlib"],
+)
+
+cc_binary(
+    name = "pypcode/pypcode_native.cpython-312-x86_64-linux-gnu.so",
+    srcs = ["pypcode/pypcode_native.cpp"],
+    additional_compiler_inputs = ["pypcode/__version__.py"],
+    copts = _EXTENSION_CXX_COPTS,
+    linkopts = ["-Wl,--gc-sections", "-Wl,-s"],
+    local_defines = _DEFINES,
+    linkshared = True,
+    linkstatic = True,
+    target_compatible_with = ["@platforms//cpu:x86_64", "@platforms//os:linux"],
+    deps = [
+        ":extension_sleigh",
+        "@ifrl_angr_tools//:nanobind",
+    ],
+)
+
+_SPECS = glob(["pypcode/processors/**/*.slaspec"])
+
+_SPEC_INCLUDES = {
+    "pypcode/processors/6502/data/languages/65c02.slaspec": ["pypcode/processors/6502/data/languages/6502.slaspec"],
+    "pypcode/processors/Z80/data/languages/z180.slaspec": ["pypcode/processors/Z80/data/languages/z80.slaspec"],
+    "pypcode/processors/x86/data/languages/x86-64.slaspec": ["pypcode/processors/x86/data/languages/x86.slaspec"],
+}
+
+# Each SLEIGH invocation builds one specification. Includes only reference
+# files in the same language directory in this source release.
+[
+    genrule(
+        name = spec + "_compile",
+        srcs = [spec] + glob([spec.rsplit("/", 1)[0] + "/*.sinc"], allow_empty = True) + _SPEC_INCLUDES.get(spec, []),
+        outs = [spec[:-len(".slaspec")] + ".sla"],
+        cmd = "$(execpath :pypcode/bin/sleigh) $(location " + spec + ") $@",
+        tools = [":pypcode/bin/sleigh"],
+    )
+    for spec in _SPECS
+]
+
+filegroup(
+    name = "products",
+    srcs = [
+        ":pypcode/bin/sleigh",
+        ":pypcode/pypcode_native.cpython-312-x86_64-linux-gnu.so",
+    ] + [":" + spec + "_compile" for spec in _SPECS],
+    visibility = ["//visibility:public"],
+)
+
+py_library(
+    name = "pypcode",
+    srcs = glob(["pypcode/*.py"]),
+    data = [
+        ":products",
+        "pypcode/py.typed",
+        "pypcode/pypcode_native.cpp",
+        "pypcode/pypcode_native.pyi",
+    ] + glob([
+        "pypcode/docs/**/*",
+        "pypcode/processors/**/*",
+        "pypcode/sleigh/**/*",
+        "pypcode/zlib/**/*",
+    ]),
+    imports = ["."],
+    visibility = ["//visibility:public"],
+)

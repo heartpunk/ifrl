@@ -1,0 +1,7 @@
+exports_files(["source.BUILD.bazel"])
+
+alias(
+    name = "angr_data",
+    actual = "@ifrl_angr_data_source//:angr_data",
+    visibility = ["//visibility:public"],
+)
