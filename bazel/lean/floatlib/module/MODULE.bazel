@@ -7,3 +7,6 @@ local_path_override(module_name = "ifrl", path = "../../../..")
 
 lean = use_extension("@ifrl//bazel/lean:repositories.bzl", "lean_repositories")
 use_repo(lean, "ifrl_aesop", "ifrl_floatlib_source")
+
+mathlib = use_extension("@ifrl//bazel/lean:repositories.bzl", "mathlib_module")
+use_repo(mathlib, "ifrl_mathlib")

@@ -1,4 +1,5 @@
 # FloatLib compiler actions from RewindVM run e7319c83128ddf33.
+load("//:floatlib_imports.bzl", "mathlib_module_aliases")
 load("@ifrl//bazel/lean:defs.bzl", "lean_prebuilt_modules")
 
 package(default_visibility = ["//visibility:public"])
@@ -157,8 +158,7 @@ lean_prebuilt_modules(
     ],
 )
 
-lean_prebuilt_modules(
-    package_name = "mathlib",
+mathlib_module_aliases(
     modules = [
         "Mathlib.Algebra.Algebra.Basic",
         "Mathlib.Algebra.Algebra.Bilinear",
@@ -886,7 +886,6 @@ lean_prebuilt_modules(
         "Mathlib.Data.Int.Init",
         "Mathlib.Data.Int.Interval",
         "Mathlib.Data.Int.ModEq",
-        "Mathlib.Data.Int.NatAbs",
         "Mathlib.Data.Int.Notation",
         "Mathlib.Data.Int.Order.Basic",
         "Mathlib.Data.Int.Order.Units",
@@ -1618,7 +1617,6 @@ lean_prebuilt_modules(
         "Mathlib.Tactic.PPWithUniv",
         "Mathlib.Tactic.Positivity.Basic",
         "Mathlib.Tactic.Positivity.Core",
-        "Mathlib.Tactic.Positivity.Finset",
         "Mathlib.Tactic.ProxyType",
         "Mathlib.Tactic.Push",
         "Mathlib.Tactic.Push.Attr",
@@ -1913,6 +1911,15 @@ lean_prebuilt_modules(
         "Mathlib.Util.VersoRoles",
         "Mathlib.Util.WhatsNew",
         "Mathlib.Util.WithWeakNamespace",
+    ],
+)
+
+# The recorded Mathlib graph has no source targets for these two imports.
+lean_prebuilt_modules(
+    package_name = "mathlib",
+    modules = [
+        "Mathlib.Data.Int.NatAbs",
+        "Mathlib.Tactic.Positivity.Finset",
     ],
 )
 

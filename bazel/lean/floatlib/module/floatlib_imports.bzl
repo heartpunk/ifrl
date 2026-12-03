@@ -1,6 +1,15 @@
 # Shared lists of recorded compiler inputs from RewindVM run e7319c83128ddf33.
 # Each group contains labels used by the same set of FloatLib module actions.
 
+def mathlib_module_aliases(modules):
+    """Expose source-built Mathlib modules under FloatLib's recorded import labels."""
+    for module in modules:
+        components = module.split(".")
+        native.alias(
+            name = module,
+            actual = "@ifrl_mathlib//{}:{}".format("/".join(components[:-1]), components[-1]),
+        )
+
 FLOATLIB_OPTIONS = {
     "autoImplicit": False,
     "pp.unicode.fun": True,
