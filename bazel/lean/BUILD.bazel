@@ -1,5 +1,4 @@
 exports_files([
     "lake-manifest.json",
     "lakefile.toml",
-    "prepare.json",
 ])

@@ -2,6 +2,46 @@
 
 _LEAN_COMMIT = "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9"
 
+_CACHE_MODULES = [
+    "Aesop.BuiltinRules",
+    "Mathlib.Algebra.Group.Nat.Defs",
+    "Mathlib.Algebra.Order.Field.Basic",
+    "Mathlib.Algebra.Order.Field.Rat",
+    "Mathlib.Algebra.Order.Group.Nat",
+    "Mathlib.Algebra.Order.Sub.Basic",
+    "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+    "Mathlib.Basic.Real.Basic",
+    "Mathlib.Data.Int.NatAbs",
+    "Mathlib.Data.Nat.Bitwise",
+    "Mathlib.Data.Nat.Digits.Lemmas",
+    "Mathlib.Data.Nat.Log",
+    "Mathlib.Data.Nat.ModEq",
+    "Mathlib.Data.Nat.Size",
+    "Mathlib.Data.Ordering.Basic",
+    "Mathlib.Data.Rat.Cast.Order",
+    "Mathlib.Data.Rat.Floor",
+    "Mathlib.Data.Rat.Lemmas",
+    "Mathlib.Init",
+    "Mathlib.Tactic.Bound",
+    "Mathlib.Tactic.Linarith.Frontend",
+    "Mathlib.Tactic.NormNum.Abs",
+    "Mathlib.Tactic.NormNum.DivMod",
+    "Mathlib.Tactic.NormNum.Inv",
+    "Mathlib.Tactic.NormNum.OfScientific",
+    "Mathlib.Tactic.NormNum.Pow",
+    "Mathlib.Tactic.Positivity.Finset",
+    "Mathlib.Tactic.Ring.RingNF"
+]
+
+_BUILD_TARGETS = [
+    "+Aesop.BuiltinRules:leanArts",
+    "+FloatLib.Floats.Formats.BinaryInterchange.Arithmetic.Runtime:leanArts",
+    "+FloatLib.Floats.Formats.BinaryInterchange.Conversion.Cast.Runtime:leanArts",
+    "+FloatLib.Floats.Formats.BinaryInterchange.Model.Carrier:leanArts",
+    "+FloatLib.Floats.Formats.BinaryInterchange.Operations.Runtime:leanArts",
+    "+FloatLib.Numerics.Exact.Dyadic.Order:leanArts"
+]
+
 def _nix_tool(ctx, name):
     ctx.getenv("PATH")
     tool = ctx.which(name)
@@ -59,8 +99,8 @@ def _artifacts(ctx):
             "MATHLIB_CACHE_DIR": str(ctx.path(".mathlib-cache")),
             "MATHLIB_NO_CACHE_ON_UPDATE": "1",
         }
-        for command in json.decode(ctx.read(ctx.attr._prepare)):
-            _run(ctx, [lake] + command, environment = env, timeout = 1800)
+        _run(ctx, [lake, "exe", "cache", "get"] + _CACHE_MODULES, environment = env, timeout = 1800)
+        _run(ctx, [lake, "build"] + _BUILD_TARGETS, environment = env, timeout = 1800)
         for package in sorted(packages):
             directory = ctx.path(".lake/packages/" + package + "/.lake/build/lib/lean")
             if directory.exists:
@@ -79,7 +119,6 @@ _artifact_repository = repository_rule(
     attrs = {
         "_lakefile": attr.label(default = "//bazel/lean:lakefile.toml"),
         "_manifest": attr.label(default = "//bazel/lean:lake-manifest.json"),
-        "_prepare": attr.label(default = "//bazel/lean:prepare.json"),
     },
 )
 
