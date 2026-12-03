@@ -1,0 +1,34 @@
+# FloatLib compiler actions from RewindVM run e7319c83128ddf33.
+load("//:floatlib_imports.bzl", "FLOATLIB_EXTERNAL_IMPORTS", "FLOATLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "CompiledAs",
+    src = "@ifrl_floatlib_source//:FloatLib/Tactic/CompiledAs.lean",
+    module_name = "FloatLib.Tactic.CompiledAs",
+    package_name = "floatlib",
+    flags = ["--json"],
+    options = FLOATLIB_OPTIONS,
+    worker = True,
+    deps = FLOATLIB_EXTERNAL_IMPORTS["FloatLib.Tactic.CompiledAs"] + [
+        "//FloatLib/Util:Declaration",
+    ],
+)
+
+lean_module(
+    name = "IEEENames",
+    src = "@ifrl_floatlib_source//:FloatLib/Tactic/IEEENames.lean",
+    module_name = "FloatLib.Tactic.IEEENames",
+    package_name = "floatlib",
+    flags = ["--json"],
+    options = FLOATLIB_OPTIONS,
+    worker = True,
+    deps = FLOATLIB_EXTERNAL_IMPORTS["FloatLib.Tactic.IEEENames"] + [
+        "//FloatLib/Numerics:IEEEComparison",
+        "//FloatLib/Numerics:IEEEStatus",
+        "//FloatLib/Numerics:Repr",
+        "//FloatLib/Util:Declaration",
+    ],
+)

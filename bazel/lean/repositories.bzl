@@ -1,6 +1,7 @@
 """Local Nix tools and pinned third-party Lake artifacts for Lean actions."""
 
 load("@bazel_tools//tools/build_defs/repo:http.bzl", "http_archive")
+load("@bazel_tools//tools/build_defs/repo:local.bzl", "local_repository")
 
 _LEAN_COMMIT = "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9"
 
@@ -138,15 +139,21 @@ def _lean_repositories(ctx):
     )
     floatlib = revisions["floatlib"]
     http_archive(
-        name = "ifrl_floatlib",
+        name = "ifrl_floatlib_source",
         url = "https://codeload.github.com/lean-dojo/FloatLib/tar.gz/" + floatlib,
         sha256 = "81e701fa0a1ded0250fa693ce0098248353fd4a2bb5ab3e8b3a462e265c6c839",
         strip_prefix = "FloatLib-" + floatlib,
         type = "tar.gz",
-        patches = [Label("//bazel/lean/floatlib:floatlib.patch")],
-        patch_strip = 1,
+        build_file = Label("//bazel/lean/floatlib:source.BUILD.bazel"),
     )
     _tools_repository(name = "ifrl_lean_tools")
     _artifact_repository(name = "ifrl_lean_artifacts")
 
 lean_repositories = module_extension(implementation = _lean_repositories)
+
+def _floatlib_module(ctx):
+    module_file = ctx.path(Label("//bazel/lean/floatlib/module:MODULE.bazel"))
+    local_repository(name = "ifrl_floatlib", path = str(module_file.dirname))
+    return ctx.extension_metadata(reproducible = True)
+
+floatlib_module = module_extension(implementation = _floatlib_module)

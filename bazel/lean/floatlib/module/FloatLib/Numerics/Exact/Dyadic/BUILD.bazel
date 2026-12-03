@@ -1,0 +1,45 @@
+# FloatLib compiler actions from RewindVM run e7319c83128ddf33.
+load("//:floatlib_imports.bzl", "FLOATLIB_EXTERNAL_IMPORTS", "FLOATLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Basic",
+    src = "@ifrl_floatlib_source//:FloatLib/Numerics/Exact/Dyadic/Basic.lean",
+    module_name = "FloatLib.Numerics.Exact.Dyadic.Basic",
+    package_name = "floatlib",
+    flags = ["--json"],
+    options = FLOATLIB_OPTIONS,
+    worker = True,
+    deps = FLOATLIB_EXTERNAL_IMPORTS["FloatLib.Numerics.Exact.Dyadic.Basic"],
+)
+
+lean_module(
+    name = "Order",
+    src = "@ifrl_floatlib_source//:FloatLib/Numerics/Exact/Dyadic/Order.lean",
+    module_name = "FloatLib.Numerics.Exact.Dyadic.Order",
+    package_name = "floatlib",
+    flags = ["--json"],
+    options = FLOATLIB_OPTIONS,
+    worker = True,
+    deps = FLOATLIB_EXTERNAL_IMPORTS["FloatLib.Numerics.Exact.Dyadic.Order"] + [
+        "//FloatLib/Numerics/Exact/Dyadic/Arithmetic:Runtime",
+        "//FloatLib/Numerics/Exact/Dyadic/Comparison:Proof",
+        "//FloatLib/Numerics/Exact/Dyadic/Comparison:Runtime",
+        ":Basic",
+    ],
+)
+
+lean_module(
+    name = "Real",
+    src = "@ifrl_floatlib_source//:FloatLib/Numerics/Exact/Dyadic/Real.lean",
+    module_name = "FloatLib.Numerics.Exact.Dyadic.Real",
+    package_name = "floatlib",
+    flags = ["--json"],
+    options = FLOATLIB_OPTIONS,
+    worker = True,
+    deps = FLOATLIB_EXTERNAL_IMPORTS["FloatLib.Numerics.Exact.Dyadic.Real"] + [
+        ":Basic",
+    ],
+)

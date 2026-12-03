@@ -1,4 +1,4 @@
-exports_files(["floatlib.patch"])
+exports_files(["source.BUILD.bazel"])
 
 alias(
     name = "floatlib",
