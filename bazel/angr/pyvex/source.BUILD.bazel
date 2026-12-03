@@ -1,0 +1,17 @@
+load("@rules_cc//cc:cc_binary.bzl", "cc_binary")
+
+cc_binary(
+    name = "libpyvex.so",
+    srcs = [
+        "pyvex_c/pyvex.c",
+        "pyvex_c/analysis.c",
+        "pyvex_c/logging.c",
+        "pyvex_c/postprocess.c",
+    ] + glob(["pyvex_c/*.h"]),
+    copts = ["-O3", "-std=gnu99"],
+    local_defines = ["AVX_512", "NDEBUG"],
+    linkshared = True,
+    linkstatic = True,
+    visibility = ["//visibility:public"],
+    deps = ["@ifrl_vex_source//:vex"],
+)

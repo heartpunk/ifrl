@@ -18,3 +18,6 @@ use_repo(batteries, "ifrl_batteries")
 
 mathlib = use_extension("//bazel/lean:repositories.bzl", "mathlib_module")
 use_repo(mathlib, "ifrl_mathlib")
+
+angr = use_extension("//bazel/angr:repositories.bzl", "angr_repositories")
+use_repo(angr, "ifrl_pyvex_source", "ifrl_vex_source")
