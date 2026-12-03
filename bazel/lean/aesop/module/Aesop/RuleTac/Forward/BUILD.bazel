@@ -1,0 +1,20 @@
+# Lean actions from RewindVM run 475cfeefcdeef229.
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Basic",
+    src = "@ifrl_aesop_source//:Aesop/RuleTac/Forward/Basic.lean",
+    module_name = "Aesop.RuleTac.Forward.Basic",
+    package_name = "aesop",
+    flags = ["--json"],
+    worker = True,
+    deps = [
+        "//Aesop/Index:DiscrTreeConfig",
+        "//Aesop/Util:Basic",
+        "//Aesop/Util:UnorderedArraySet",
+        "//Aesop:Nanos",
+        "@ifrl//bazel/lean/aesop/batteries:Batteries.Data.Array.Merge",
+    ],
+)

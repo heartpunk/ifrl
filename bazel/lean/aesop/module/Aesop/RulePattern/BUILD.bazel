@@ -1,0 +1,24 @@
+# Lean actions from RewindVM run 475cfeefcdeef229.
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Cache",
+    src = "@ifrl_aesop_source//:Aesop/RulePattern/Cache.lean",
+    module_name = "Aesop.RulePattern.Cache",
+    package_name = "aesop",
+    flags = ["--json"],
+    worker = True,
+    deps = [
+        "//Aesop/Forward:LevelIndex",
+        "//Aesop/Forward:PremiseIndex",
+        "//Aesop/Forward:Substitution",
+        "//Aesop/Index:DiscrTreeConfig",
+        "//Aesop/Rule:Name",
+        "//Aesop/Util:Basic",
+        "//Aesop/Util:UnorderedArraySet",
+        "//Aesop:Nanos",
+        "@ifrl//bazel/lean/aesop/batteries:Batteries.Data.Array.Merge",
+    ],
+)

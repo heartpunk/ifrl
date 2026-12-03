@@ -1,0 +1,26 @@
+# Lean actions from RewindVM run 475cfeefcdeef229.
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Internal",
+    src = "@ifrl_aesop_source//:Aesop/Options/Internal.lean",
+    module_name = "Aesop.Options.Internal",
+    package_name = "aesop",
+    flags = ["--json"],
+    worker = True,
+    deps = [
+        "//Aesop:Check",
+        ":Public",
+    ],
+)
+
+lean_module(
+    name = "Public",
+    src = "@ifrl_aesop_source//:Aesop/Options/Public.lean",
+    module_name = "Aesop.Options.Public",
+    package_name = "aesop",
+    flags = ["--json"],
+    worker = True,
+)

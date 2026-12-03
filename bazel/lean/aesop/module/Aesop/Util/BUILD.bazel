@@ -1,0 +1,79 @@
+# Lean actions from RewindVM run 475cfeefcdeef229.
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Basic",
+    src = "@ifrl_aesop_source//:Aesop/Util/Basic.lean",
+    module_name = "Aesop.Util.Basic",
+    package_name = "aesop",
+    flags = ["--json"],
+    worker = True,
+    deps = [
+        "//Aesop/Index:DiscrTreeConfig",
+        "//Aesop:Nanos",
+        ":UnorderedArraySet",
+        "@ifrl//bazel/lean/aesop/batteries:Batteries.Data.Array.Merge",
+    ],
+)
+
+lean_module(
+    name = "EqualUpToIds",
+    src = "@ifrl_aesop_source//:Aesop/Util/EqualUpToIds.lean",
+    module_name = "Aesop.Util.EqualUpToIds",
+    package_name = "aesop",
+    flags = ["--json"],
+    worker = True,
+    deps = [
+        "@ifrl//bazel/lean/aesop/batteries:Batteries.Control.AlternativeMonad",
+    ],
+)
+
+lean_module(
+    name = "OrderedHashSet",
+    src = "@ifrl_aesop_source//:Aesop/Util/OrderedHashSet.lean",
+    module_name = "Aesop.Util.OrderedHashSet",
+    package_name = "aesop",
+    flags = ["--json"],
+    worker = True,
+)
+
+lean_module(
+    name = "Tactic",
+    src = "@ifrl_aesop_source//:Aesop/Util/Tactic.lean",
+    module_name = "Aesop.Util.Tactic",
+    package_name = "aesop",
+    flags = ["--json"],
+    worker = True,
+)
+
+lean_module(
+    name = "Unfold",
+    src = "@ifrl_aesop_source//:Aesop/Util/Unfold.lean",
+    module_name = "Aesop.Util.Unfold",
+    package_name = "aesop",
+    flags = ["--json"],
+    worker = True,
+)
+
+lean_module(
+    name = "UnionFind",
+    src = "@ifrl_aesop_source//:Aesop/Util/UnionFind.lean",
+    module_name = "Aesop.Util.UnionFind",
+    package_name = "aesop",
+    flags = ["--json"],
+    worker = True,
+)
+
+lean_module(
+    name = "UnorderedArraySet",
+    src = "@ifrl_aesop_source//:Aesop/Util/UnorderedArraySet.lean",
+    module_name = "Aesop.Util.UnorderedArraySet",
+    package_name = "aesop",
+    flags = ["--json"],
+    worker = True,
+    deps = [
+        "@ifrl//bazel/lean/aesop/batteries:Batteries.Data.Array.Merge",
+    ],
+)

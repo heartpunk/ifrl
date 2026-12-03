@@ -1,0 +1,85 @@
+# Lean actions from RewindVM run 475cfeefcdeef229.
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Basic",
+    src = "@ifrl_aesop_source//:Aesop/Stats/Basic.lean",
+    module_name = "Aesop.Stats.Basic",
+    package_name = "aesop",
+    flags = ["--json"],
+    worker = True,
+    deps = [
+        "//Aesop/Index:DiscrTreeConfig",
+        "//Aesop/Options:Public",
+        "//Aesop/Rule:Name",
+        "//Aesop/Util:Basic",
+        "//Aesop/Util:UnorderedArraySet",
+        "//Aesop:Nanos",
+        "//Aesop:Tracing",
+        "@ifrl//bazel/lean/aesop/batteries:Batteries.Data.Array.Merge",
+    ],
+)
+
+lean_module(
+    name = "Extension",
+    src = "@ifrl_aesop_source//:Aesop/Stats/Extension.lean",
+    module_name = "Aesop.Stats.Extension",
+    package_name = "aesop",
+    flags = ["--json"],
+    worker = True,
+    deps = [
+        "//Aesop/Index:DiscrTreeConfig",
+        "//Aesop/Options:Public",
+        "//Aesop/Rule:Name",
+        "//Aesop/Util:Basic",
+        "//Aesop/Util:UnorderedArraySet",
+        "//Aesop:Nanos",
+        "//Aesop:Tracing",
+        ":Basic",
+        "@ifrl//bazel/lean/aesop/batteries:Batteries.Data.Array.Merge",
+    ],
+)
+
+lean_module(
+    name = "File",
+    src = "@ifrl_aesop_source//:Aesop/Stats/File.lean",
+    module_name = "Aesop.Stats.File",
+    package_name = "aesop",
+    flags = ["--json"],
+    worker = True,
+    deps = [
+        "//Aesop/Index:DiscrTreeConfig",
+        "//Aesop/Options:Public",
+        "//Aesop/Rule:Name",
+        "//Aesop/Util:Basic",
+        "//Aesop/Util:UnorderedArraySet",
+        "//Aesop:Nanos",
+        "//Aesop:Tracing",
+        ":Basic",
+        "@ifrl//bazel/lean/aesop/batteries:Batteries.Data.Array.Merge",
+    ],
+)
+
+lean_module(
+    name = "Report",
+    src = "@ifrl_aesop_source//:Aesop/Stats/Report.lean",
+    module_name = "Aesop.Stats.Report",
+    package_name = "aesop",
+    flags = ["--json"],
+    worker = True,
+    deps = [
+        "//Aesop/Index:DiscrTreeConfig",
+        "//Aesop/Options:Public",
+        "//Aesop/Rule:Name",
+        "//Aesop/Util:Basic",
+        "//Aesop/Util:UnorderedArraySet",
+        "//Aesop:Nanos",
+        "//Aesop:Percent",
+        "//Aesop:Tracing",
+        ":Basic",
+        ":Extension",
+        "@ifrl//bazel/lean/aesop/batteries:Batteries.Data.Array.Merge",
+    ],
+)
