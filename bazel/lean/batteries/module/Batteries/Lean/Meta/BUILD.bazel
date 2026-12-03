@@ -1,0 +1,96 @@
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Basic",
+    src = "@ifrl_batteries_source//:Batteries/Lean/Meta/Basic.lean",
+    module_name = "Batteries.Lean.Meta.Basic",
+    package_name = "batteries",
+    flags = ["--json"],
+    options = {"linter.missingDocs": True},
+    worker = True,
+    deps = [
+        "//Batteries/Control:AlternativeMonad",
+    ],
+)
+
+lean_module(
+    name = "DiscrTree",
+    src = "@ifrl_batteries_source//:Batteries/Lean/Meta/DiscrTree.lean",
+    module_name = "Batteries.Lean.Meta.DiscrTree",
+    package_name = "batteries",
+    flags = ["--json"],
+    options = {"linter.missingDocs": True},
+    worker = True,
+    deps = [
+        "//Batteries/Lean:PersistentHashMap",
+        "//Batteries/Lean/Meta:Expr",
+        "//Batteries/Data/Array:Merge",
+    ],
+)
+
+lean_module(
+    name = "Expr",
+    src = "@ifrl_batteries_source//:Batteries/Lean/Meta/Expr.lean",
+    module_name = "Batteries.Lean.Meta.Expr",
+    package_name = "batteries",
+    flags = ["--json"],
+    options = {"linter.missingDocs": True},
+    worker = True,
+    deps = [
+    ],
+)
+
+lean_module(
+    name = "Inaccessible",
+    src = "@ifrl_batteries_source//:Batteries/Lean/Meta/Inaccessible.lean",
+    module_name = "Batteries.Lean.Meta.Inaccessible",
+    package_name = "batteries",
+    flags = ["--json"],
+    options = {"linter.missingDocs": True},
+    worker = True,
+    deps = [
+    ],
+)
+
+lean_module(
+    name = "InstantiateMVars",
+    src = "@ifrl_batteries_source//:Batteries/Lean/Meta/InstantiateMVars.lean",
+    module_name = "Batteries.Lean.Meta.InstantiateMVars",
+    package_name = "batteries",
+    flags = ["--json"],
+    options = {"linter.missingDocs": True},
+    worker = True,
+    deps = [
+        "//Batteries/Lean/Meta:Basic",
+        "//Batteries/Control:AlternativeMonad",
+    ],
+)
+
+lean_module(
+    name = "SavedState",
+    src = "@ifrl_batteries_source//:Batteries/Lean/Meta/SavedState.lean",
+    module_name = "Batteries.Lean.Meta.SavedState",
+    package_name = "batteries",
+    flags = ["--json"],
+    options = {"linter.missingDocs": True},
+    worker = True,
+    deps = [
+        "//Batteries/Lean:MonadBacktrack",
+        "//Batteries/Lean/Meta:Basic",
+        "//Batteries/Control:AlternativeMonad",
+    ],
+)
+
+lean_module(
+    name = "UnusedNames",
+    src = "@ifrl_batteries_source//:Batteries/Lean/Meta/UnusedNames.lean",
+    module_name = "Batteries.Lean.Meta.UnusedNames",
+    package_name = "batteries",
+    flags = ["--json"],
+    options = {"linter.missingDocs": True},
+    worker = True,
+    deps = [
+    ],
+)

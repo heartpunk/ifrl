@@ -1,7 +1,7 @@
 """Local Nix tools and pinned third-party Lake artifacts for Lean actions."""
 
-load("@bazel_tools//tools/build_defs/repo:http.bzl", "http_archive")
 load("@bazel_tools//tools/build_defs/repo:local.bzl", "local_repository")
+load("@bazel_tools//tools/build_defs/repo:http.bzl", "http_archive")
 
 _LEAN_COMMIT = "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9"
 
@@ -129,15 +129,26 @@ def _lean_repositories(ctx):
     packages = json.decode(ctx.read(Label("//bazel/lean:lake-manifest.json")))["packages"]
     revisions = {pkg["name"]: pkg["rev"] for pkg in packages}
     aesop = revisions["aesop"]
+    source_build = Label("//bazel/lean/aesop:source.BUILD.bazel")
     http_archive(
-        name = "ifrl_aesop",
+        name = "ifrl_aesop_source",
         url = "https://codeload.github.com/leanprover-community/aesop/tar.gz/" + aesop,
         sha256 = "124d88dd049f354e09ccee1e99cf7488f42e986f1c00a40ca39e46647d26c3dd",
         strip_prefix = "aesop-" + aesop,
         type = "tar.gz",
-        patches = [Label("//bazel/lean/aesop:aesop.patch")],
-        patch_strip = 1,
+        build_file = source_build,
     )
+    batteries = revisions["batteries"]
+    http_archive(
+        name = "ifrl_batteries_source",
+        url = "https://codeload.github.com/leanprover-community/batteries/tar.gz/" + batteries,
+        sha256 = "dfb91e30d8a0f7665d3b7c1ca7ffcae70e973d35a6a6cea09a913589a64fd016",
+        strip_prefix = "batteries-" + batteries,
+        type = "tar.gz",
+        build_file = Label("//bazel/lean/batteries:source.BUILD.bazel"),
+    )
+    aesop_module = ctx.path(source_build).dirname.get_child("module")
+    local_repository(name = "ifrl_aesop", path = str(aesop_module))
     floatlib = revisions["floatlib"]
     http_archive(
         name = "ifrl_floatlib_source",
@@ -149,6 +160,7 @@ def _lean_repositories(ctx):
     )
     _tools_repository(name = "ifrl_lean_tools")
     _artifact_repository(name = "ifrl_lean_artifacts")
+    return ctx.extension_metadata(reproducible = True)
 
 lean_repositories = module_extension(implementation = _lean_repositories)
 
@@ -158,3 +170,10 @@ def _floatlib_module(ctx):
     return ctx.extension_metadata(reproducible = True)
 
 floatlib_module = module_extension(implementation = _floatlib_module)
+
+def _batteries_module(ctx):
+    parent = ctx.path(Label("//bazel/lean/batteries:source.BUILD.bazel")).dirname
+    local_repository(name = "ifrl_batteries", path = str(parent.get_child("module")))
+    return ctx.extension_metadata(reproducible = True)
+
+batteries_module = module_extension(implementation = _batteries_module)

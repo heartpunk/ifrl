@@ -1,0 +1,52 @@
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "CodeAction",
+    src = "@ifrl_batteries_source//:Batteries/CodeAction.lean",
+    module_name = "Batteries.CodeAction",
+    package_name = "batteries",
+    flags = ["--json"],
+    options = {"linter.missingDocs": True},
+    worker = True,
+    deps = [
+        "//Batteries/Lean:Position",
+        "//Batteries/Data/List:Basic",
+        "//Batteries/CodeAction:Misc",
+        "//Batteries/CodeAction:Match",
+        "//Batteries/CodeAction:Basic",
+        "//Batteries/CodeAction:Attr",
+    ],
+)
+
+lean_module(
+    name = "Linter",
+    src = "@ifrl_batteries_source//:Batteries/Linter.lean",
+    module_name = "Batteries.Linter",
+    package_name = "batteries",
+    flags = ["--json"],
+    options = {"linter.missingDocs": True},
+    worker = True,
+    deps = [
+        "//Batteries/Tactic:Unreachable",
+        "//Batteries/Linter:UnreachableTactic",
+        "//Batteries/Linter:UnnecessarySeqFocus",
+        "//Batteries/Lean:TagAttribute",
+        "//Batteries/Lean:AttributeExtra",
+    ],
+)
+
+lean_module(
+    name = "Logic",
+    src = "@ifrl_batteries_source//:Batteries/Logic.lean",
+    module_name = "Batteries.Logic",
+    package_name = "batteries",
+    flags = ["--json"],
+    options = {"linter.missingDocs": True},
+    worker = True,
+    deps = [
+        "//Batteries/Tactic:Alias",
+        "//Batteries/CodeAction:Deprecated",
+    ],
+)

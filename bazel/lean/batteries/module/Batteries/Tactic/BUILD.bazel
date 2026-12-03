@@ -1,0 +1,179 @@
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Alias",
+    src = "@ifrl_batteries_source//:Batteries/Tactic/Alias.lean",
+    module_name = "Batteries.Tactic.Alias",
+    package_name = "batteries",
+    flags = ["--json"],
+    options = {"linter.missingDocs": True},
+    worker = True,
+    deps = [
+        "//Batteries/CodeAction:Deprecated",
+    ],
+)
+
+lean_module(
+    name = "Basic",
+    src = "@ifrl_batteries_source//:Batteries/Tactic/Basic.lean",
+    module_name = "Batteries.Tactic.Basic",
+    package_name = "batteries",
+    flags = ["--json"],
+    options = {"linter.missingDocs": True},
+    worker = True,
+    deps = [
+        "//Batteries/Util:ProofWanted",
+        "//Batteries/Tactic:Unreachable",
+        "//Batteries/Tactic:SeqFocus",
+        "//Batteries/Tactic/Lint:Misc",
+        "//Batteries/Tactic/Lint:Basic",
+        "//Batteries/Tactic:Init",
+        "//Batteries/Linter:UnreachableTactic",
+        "//Batteries/Linter:UnnecessarySeqFocus",
+        "//Batteries:Linter",
+        "//Batteries/Lean:TagAttribute",
+        "//Batteries/Lean:AttributeExtra",
+    ],
+)
+
+lean_module(
+    name = "Case",
+    src = "@ifrl_batteries_source//:Batteries/Tactic/Case.lean",
+    module_name = "Batteries.Tactic.Case",
+    package_name = "batteries",
+    flags = ["--json"],
+    options = {"linter.missingDocs": True},
+    worker = True,
+    deps = [
+    ],
+)
+
+lean_module(
+    name = "Congr",
+    src = "@ifrl_batteries_source//:Batteries/Tactic/Congr.lean",
+    module_name = "Batteries.Tactic.Congr",
+    package_name = "batteries",
+    flags = ["--json"],
+    options = {"linter.missingDocs": True},
+    worker = True,
+    deps = [
+    ],
+)
+
+lean_module(
+    name = "Exact",
+    src = "@ifrl_batteries_source//:Batteries/Tactic/Exact.lean",
+    module_name = "Batteries.Tactic.Exact",
+    package_name = "batteries",
+    flags = ["--json"],
+    options = {"linter.missingDocs": True},
+    worker = True,
+    deps = [
+    ],
+)
+
+lean_module(
+    name = "GeneralizeProofs",
+    src = "@ifrl_batteries_source//:Batteries/Tactic/GeneralizeProofs.lean",
+    module_name = "Batteries.Tactic.GeneralizeProofs",
+    package_name = "batteries",
+    flags = ["--json"],
+    options = {"linter.missingDocs": True},
+    worker = True,
+    deps = [
+        "//Batteries/Lean:Expr",
+    ],
+)
+
+lean_module(
+    name = "HelpCmd",
+    src = "@ifrl_batteries_source//:Batteries/Tactic/HelpCmd.lean",
+    module_name = "Batteries.Tactic.HelpCmd",
+    package_name = "batteries",
+    flags = ["--json"],
+    options = {"linter.missingDocs": True},
+    worker = True,
+    deps = [
+        "//Batteries/Util:LibraryNote",
+    ],
+)
+
+lean_module(
+    name = "Init",
+    src = "@ifrl_batteries_source//:Batteries/Tactic/Init.lean",
+    module_name = "Batteries.Tactic.Init",
+    package_name = "batteries",
+    flags = ["--json"],
+    options = {"linter.missingDocs": True},
+    worker = True,
+    deps = [
+    ],
+)
+
+lean_module(
+    name = "Lint",
+    src = "@ifrl_batteries_source//:Batteries/Tactic/Lint.lean",
+    module_name = "Batteries.Tactic.Lint",
+    package_name = "batteries",
+    flags = ["--json"],
+    options = {"linter.missingDocs": True},
+    worker = True,
+    deps = [
+        "//Batteries/Util:LibraryNote",
+        "//Batteries/Tactic/Lint:TypeClass",
+        "//Batteries/Tactic/Lint:Simp",
+        "//Batteries/Tactic/Lint:Misc",
+        "//Batteries/Tactic/Lint:Frontend",
+        "//Batteries/Tactic/Lint:Basic",
+    ],
+)
+
+lean_module(
+    name = "PermuteGoals",
+    src = "@ifrl_batteries_source//:Batteries/Tactic/PermuteGoals.lean",
+    module_name = "Batteries.Tactic.PermuteGoals",
+    package_name = "batteries",
+    flags = ["--json"],
+    options = {"linter.missingDocs": True},
+    worker = True,
+    deps = [
+    ],
+)
+
+lean_module(
+    name = "SeqFocus",
+    src = "@ifrl_batteries_source//:Batteries/Tactic/SeqFocus.lean",
+    module_name = "Batteries.Tactic.SeqFocus",
+    package_name = "batteries",
+    flags = ["--json"],
+    options = {"linter.missingDocs": True},
+    worker = True,
+    deps = [
+    ],
+)
+
+lean_module(
+    name = "Trans",
+    src = "@ifrl_batteries_source//:Batteries/Tactic/Trans.lean",
+    module_name = "Batteries.Tactic.Trans",
+    package_name = "batteries",
+    flags = ["--json"],
+    options = {"linter.missingDocs": True},
+    worker = True,
+    deps = [
+    ],
+)
+
+lean_module(
+    name = "Unreachable",
+    src = "@ifrl_batteries_source//:Batteries/Tactic/Unreachable.lean",
+    module_name = "Batteries.Tactic.Unreachable",
+    package_name = "batteries",
+    flags = ["--json"],
+    options = {"linter.missingDocs": True},
+    worker = True,
+    deps = [
+    ],
+)

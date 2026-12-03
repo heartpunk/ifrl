@@ -1,0 +1,7 @@
+exports_files(["source.BUILD.bazel"])
+
+alias(
+    name = "batteries",
+    actual = "@ifrl_batteries//:recorded",
+    visibility = ["//visibility:public"],
+)

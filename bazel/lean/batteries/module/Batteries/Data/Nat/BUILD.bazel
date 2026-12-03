@@ -1,0 +1,28 @@
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Basic",
+    src = "@ifrl_batteries_source//:Batteries/Data/Nat/Basic.lean",
+    module_name = "Batteries.Data.Nat.Basic",
+    package_name = "batteries",
+    flags = ["--json"],
+    options = {"linter.missingDocs": True},
+    worker = True,
+    deps = [
+    ],
+)
+
+lean_module(
+    name = "Lemmas",
+    src = "@ifrl_batteries_source//:Batteries/Data/Nat/Lemmas.lean",
+    module_name = "Batteries.Data.Nat.Lemmas",
+    package_name = "batteries",
+    flags = ["--json"],
+    options = {"linter.missingDocs": True},
+    worker = True,
+    deps = [
+        "//Batteries/Data/Nat:Basic",
+    ],
+)

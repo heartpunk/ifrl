@@ -1,0 +1,53 @@
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Cache",
+    src = "@ifrl_batteries_source//:Batteries/Util/Cache.lean",
+    module_name = "Batteries.Util.Cache",
+    package_name = "batteries",
+    flags = ["--json"],
+    options = {"linter.missingDocs": True},
+    worker = True,
+    deps = [
+    ],
+)
+
+lean_module(
+    name = "ExtendedBinder",
+    src = "@ifrl_batteries_source//:Batteries/Util/ExtendedBinder.lean",
+    module_name = "Batteries.Util.ExtendedBinder",
+    package_name = "batteries",
+    flags = ["--json"],
+    options = {"linter.missingDocs": True},
+    worker = True,
+    deps = [
+    ],
+)
+
+lean_module(
+    name = "LibraryNote",
+    src = "@ifrl_batteries_source//:Batteries/Util/LibraryNote.lean",
+    module_name = "Batteries.Util.LibraryNote",
+    package_name = "batteries",
+    flags = ["--json"],
+    options = {"linter.missingDocs": True},
+    worker = True,
+    deps = [
+    ],
+)
+
+lean_module(
+    name = "ProofWanted",
+    src = "@ifrl_batteries_source//:Batteries/Util/ProofWanted.lean",
+    module_name = "Batteries.Util.ProofWanted",
+    package_name = "batteries",
+    flags = ["--json"],
+    options = {"linter.missingDocs": True},
+    worker = True,
+    deps = [
+        "//Batteries/Tactic/Lint:Misc",
+        "//Batteries/Tactic/Lint:Basic",
+    ],
+)

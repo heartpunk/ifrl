@@ -1,0 +1,39 @@
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Order",
+    src = "@ifrl_batteries_source//:Batteries/Classes/Order.lean",
+    module_name = "Batteries.Classes.Order",
+    package_name = "batteries",
+    flags = ["--json"],
+    options = {"linter.missingDocs": True},
+    worker = True,
+    deps = [
+        "//Batteries/Util:ProofWanted",
+        "//Batteries/Tactic:Unreachable",
+        "//Batteries/Tactic:SeqFocus",
+        "//Batteries/Tactic/Lint:Misc",
+        "//Batteries/Tactic/Lint:Basic",
+        "//Batteries/Tactic:Init",
+        "//Batteries/Tactic:Basic",
+        "//Batteries/Linter:UnreachableTactic",
+        "//Batteries/Linter:UnnecessarySeqFocus",
+        "//Batteries:Linter",
+        "//Batteries/Lean:TagAttribute",
+        "//Batteries/Lean:AttributeExtra",
+    ],
+)
+
+lean_module(
+    name = "RatCast",
+    src = "@ifrl_batteries_source//:Batteries/Classes/RatCast.lean",
+    module_name = "Batteries.Classes.RatCast",
+    package_name = "batteries",
+    flags = ["--json"],
+    options = {"linter.missingDocs": True},
+    worker = True,
+    deps = [
+    ],
+)
