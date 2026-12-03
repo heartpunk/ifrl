@@ -135,6 +135,21 @@ def _lean_repositories(ctx):
         patches = [Label("//bazel/lean/aesop:aesop.patch")],
         patch_strip = 1,
     )
+    http_archive(
+        name = "ifrl_lean_linux",
+        url = "https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst",
+        sha256 = "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb",
+        strip_prefix = "lean-4.36.0-linux",
+        type = "tar.zst",
+        build_file_content = """\
+package(default_visibility = ["//visibility:public"])
+exports_files(["bin/lean"])
+filegroup(
+    name = "runtime",
+    srcs = glob(["lib/lean/**", "lib/*.so*"], allow_empty = False),
+)
+""",
+    )
     _tools_repository(name = "ifrl_lean_tools")
     _artifact_repository(name = "ifrl_lean_artifacts")
 

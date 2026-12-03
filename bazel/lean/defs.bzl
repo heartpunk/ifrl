@@ -49,15 +49,17 @@ def _module(ctx):
     args.add("--setup", setup)
     args.add("-o", olean)
     args.add(source)
+    portable = ctx.file.portable_lean
     ctx.actions.run(
-        executable = LEAN,
+        executable = portable if portable else LEAN,
+        tools = depset(ctx.files.portable_runtime),
         arguments = [args],
         inputs = depset([source, setup] + partitions + external),
         outputs = outputs,
         env = {"LEAN_PATH": ":".join(sorted(roots))},
         mnemonic = "LeanModule",
         progress_message = "Compiling " + name,
-        execution_requirements = {"no-remote": "1"},
+        execution_requirements = {} if portable else {"no-remote": "1"},
     )
     return [
         DefaultInfo(files = depset(outputs)),
@@ -74,15 +76,19 @@ _module_rule = rule(
         "deps": attr.label_list(providers = [LeanModuleInfo]),
         "flags": attr.string_list(),
         "artifacts": attr.label(),
+        "portable_lean": attr.label(allow_single_file = True, cfg = "exec"),
+        "portable_runtime": attr.label(cfg = "exec"),
     },
 )
 
-def lean_module(name, options = {}, external = False, **kwargs):
+def lean_module(name, options = {}, external = False, portable = False, **kwargs):
     """Build one module with the imports and compiler options resolved by Lake."""
     _module_rule(
         name = name,
         options = json.encode(options),
         artifacts = Label("@ifrl_lean_artifacts//:artifacts") if external else None,
+        portable_lean = Label("@ifrl_lean_linux//:bin/lean") if portable else None,
+        portable_runtime = Label("@ifrl_lean_linux//:runtime") if portable else None,
         **kwargs
     )
 
