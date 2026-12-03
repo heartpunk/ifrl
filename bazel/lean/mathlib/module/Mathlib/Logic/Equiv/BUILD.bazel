@@ -1,0 +1,114 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Defs",
+    src = "@ifrl_mathlib_source//:Mathlib/Logic/Equiv/Defs.lean",
+    module_name = "Mathlib.Logic.Equiv.Defs",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Logic.Equiv.Defs"],
+)
+
+lean_module(
+    name = "Prod",
+    src = "@ifrl_mathlib_source//:Mathlib/Logic/Equiv/Prod.lean",
+    module_name = "Mathlib.Logic.Equiv.Prod",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Logic.Equiv.Prod"],
+)
+
+lean_module(
+    name = "Sum",
+    src = "@ifrl_mathlib_source//:Mathlib/Logic/Equiv/Sum.lean",
+    module_name = "Mathlib.Logic.Equiv.Sum",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Logic.Equiv.Sum"],
+)
+
+lean_module(
+    name = "Option",
+    src = "@ifrl_mathlib_source//:Mathlib/Logic/Equiv/Option.lean",
+    module_name = "Mathlib.Logic.Equiv.Option",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Logic.Equiv.Option"],
+)
+
+lean_module(
+    name = "Basic",
+    src = "@ifrl_mathlib_source//:Mathlib/Logic/Equiv/Basic.lean",
+    module_name = "Mathlib.Logic.Equiv.Basic",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Logic.Equiv.Basic"],
+)
+
+lean_module(
+    name = "Set",
+    src = "@ifrl_mathlib_source//:Mathlib/Logic/Equiv/Set.lean",
+    module_name = "Mathlib.Logic.Equiv.Set",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Logic.Equiv.Set"],
+)
+
+lean_module(
+    name = "PartialEquiv",
+    src = "@ifrl_mathlib_source//:Mathlib/Logic/Equiv/PartialEquiv.lean",
+    module_name = "Mathlib.Logic.Equiv.PartialEquiv",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Logic.Equiv.PartialEquiv"],
+)
+
+lean_module(
+    name = "Sigma",
+    src = "@ifrl_mathlib_source//:Mathlib/Logic/Equiv/Sigma.lean",
+    module_name = "Mathlib.Logic.Equiv.Sigma",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Logic.Equiv.Sigma"],
+)
+
+lean_module(
+    name = "Nat",
+    src = "@ifrl_mathlib_source//:Mathlib/Logic/Equiv/Nat.lean",
+    module_name = "Mathlib.Logic.Equiv.Nat",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Logic.Equiv.Nat"],
+)
+
+lean_module(
+    name = "List",
+    src = "@ifrl_mathlib_source//:Mathlib/Logic/Equiv/List.lean",
+    module_name = "Mathlib.Logic.Equiv.List",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Logic.Equiv.List"],
+)

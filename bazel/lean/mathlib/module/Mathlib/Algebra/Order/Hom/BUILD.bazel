@@ -1,0 +1,70 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Basic",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Order/Hom/Basic.lean",
+    module_name = "Mathlib.Algebra.Order.Hom.Basic",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Order.Hom.Basic"],
+)
+
+lean_module(
+    name = "Monoid",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Order/Hom/Monoid.lean",
+    module_name = "Mathlib.Algebra.Order.Hom.Monoid",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Order.Hom.Monoid"],
+)
+
+lean_module(
+    name = "GroupNorm",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Order/Hom/GroupNorm.lean",
+    module_name = "Mathlib.Algebra.Order.Hom.GroupNorm",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Order.Hom.GroupNorm"],
+)
+
+lean_module(
+    name = "RingNorm",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Order/Hom/RingNorm.lean",
+    module_name = "Mathlib.Algebra.Order.Hom.RingNorm",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Order.Hom.RingNorm"],
+)
+
+lean_module(
+    name = "MonoidWithZero",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Order/Hom/MonoidWithZero.lean",
+    module_name = "Mathlib.Algebra.Order.Hom.MonoidWithZero",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Order.Hom.MonoidWithZero"],
+)
+
+lean_module(
+    name = "Ring",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Order/Hom/Ring.lean",
+    module_name = "Mathlib.Algebra.Order.Hom.Ring",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Order.Hom.Ring"],
+)

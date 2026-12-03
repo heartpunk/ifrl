@@ -1,0 +1,59 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Basic",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Finset/Lattice/Basic.lean",
+    module_name = "Mathlib.Data.Finset.Lattice.Basic",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Finset.Lattice.Basic"],
+)
+
+lean_module(
+    name = "Lemmas",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Finset/Lattice/Lemmas.lean",
+    module_name = "Mathlib.Data.Finset.Lattice.Lemmas",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Finset.Lattice.Lemmas"],
+)
+
+lean_module(
+    name = "Fold",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Finset/Lattice/Fold.lean",
+    module_name = "Mathlib.Data.Finset.Lattice.Fold",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Finset.Lattice.Fold"],
+)
+
+lean_module(
+    name = "Union",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Finset/Lattice/Union.lean",
+    module_name = "Mathlib.Data.Finset.Lattice.Union",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Finset.Lattice.Union"],
+)
+
+lean_module(
+    name = "Prod",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Finset/Lattice/Prod.lean",
+    module_name = "Mathlib.Data.Finset.Lattice.Prod",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Finset.Lattice.Prod"],
+)

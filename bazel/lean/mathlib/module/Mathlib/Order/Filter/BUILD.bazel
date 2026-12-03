@@ -1,0 +1,213 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Defs",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/Filter/Defs.lean",
+    module_name = "Mathlib.Order.Filter.Defs",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.Filter.Defs"],
+)
+
+lean_module(
+    name = "Basic",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/Filter/Basic.lean",
+    module_name = "Mathlib.Order.Filter.Basic",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.Filter.Basic"],
+)
+
+lean_module(
+    name = "Map",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/Filter/Map.lean",
+    module_name = "Mathlib.Order.Filter.Map",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.Filter.Map"],
+)
+
+lean_module(
+    name = "Ker",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/Filter/Ker.lean",
+    module_name = "Mathlib.Order.Filter.Ker",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.Filter.Ker"],
+)
+
+lean_module(
+    name = "Tendsto",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/Filter/Tendsto.lean",
+    module_name = "Mathlib.Order.Filter.Tendsto",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.Filter.Tendsto"],
+)
+
+lean_module(
+    name = "Prod",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/Filter/Prod.lean",
+    module_name = "Mathlib.Order.Filter.Prod",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.Filter.Prod"],
+)
+
+lean_module(
+    name = "Curry",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/Filter/Curry.lean",
+    module_name = "Mathlib.Order.Filter.Curry",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.Filter.Curry"],
+)
+
+lean_module(
+    name = "NAry",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/Filter/NAry.lean",
+    module_name = "Mathlib.Order.Filter.NAry",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.Filter.NAry"],
+)
+
+lean_module(
+    name = "Lift",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/Filter/Lift.lean",
+    module_name = "Mathlib.Order.Filter.Lift",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.Filter.Lift"],
+)
+
+lean_module(
+    name = "SmallSets",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/Filter/SmallSets.lean",
+    module_name = "Mathlib.Order.Filter.SmallSets",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.Filter.SmallSets"],
+)
+
+lean_module(
+    name = "Extr",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/Filter/Extr.lean",
+    module_name = "Mathlib.Order.Filter.Extr",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.Filter.Extr"],
+)
+
+lean_module(
+    name = "CountableInter",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/Filter/CountableInter.lean",
+    module_name = "Mathlib.Order.Filter.CountableInter",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.Filter.CountableInter"],
+)
+
+lean_module(
+    name = "Pointwise",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/Filter/Pointwise.lean",
+    module_name = "Mathlib.Order.Filter.Pointwise",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.Filter.Pointwise"],
+)
+
+lean_module(
+    name = "Finite",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/Filter/Finite.lean",
+    module_name = "Mathlib.Order.Filter.Finite",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.Filter.Finite"],
+)
+
+lean_module(
+    name = "Pi",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/Filter/Pi.lean",
+    module_name = "Mathlib.Order.Filter.Pi",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.Filter.Pi"],
+)
+
+lean_module(
+    name = "CountablyGenerated",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/Filter/CountablyGenerated.lean",
+    module_name = "Mathlib.Order.Filter.CountablyGenerated",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.Filter.CountablyGenerated"],
+)
+
+lean_module(
+    name = "Interval",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/Filter/Interval.lean",
+    module_name = "Mathlib.Order.Filter.Interval",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.Filter.Interval"],
+)
+
+lean_module(
+    name = "Cofinite",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/Filter/Cofinite.lean",
+    module_name = "Mathlib.Order.Filter.Cofinite",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.Filter.Cofinite"],
+)
+
+lean_module(
+    name = "IsBounded",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/Filter/IsBounded.lean",
+    module_name = "Mathlib.Order.Filter.IsBounded",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.Filter.IsBounded"],
+)

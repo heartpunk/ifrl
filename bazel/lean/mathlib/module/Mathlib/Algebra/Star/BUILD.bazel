@@ -1,0 +1,180 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Basic",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Star/Basic.lean",
+    module_name = "Mathlib.Algebra.Star.Basic",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Star.Basic"],
+)
+
+lean_module(
+    name = "MonoidHom",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Star/MonoidHom.lean",
+    module_name = "Mathlib.Algebra.Star.MonoidHom",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Star.MonoidHom"],
+)
+
+lean_module(
+    name = "StarRingHom",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Star/StarRingHom.lean",
+    module_name = "Mathlib.Algebra.Star.StarRingHom",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Star.StarRingHom"],
+)
+
+lean_module(
+    name = "Pi",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Star/Pi.lean",
+    module_name = "Mathlib.Algebra.Star.Pi",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Star.Pi"],
+)
+
+lean_module(
+    name = "Prod",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Star/Prod.lean",
+    module_name = "Mathlib.Algebra.Star.Prod",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Star.Prod"],
+)
+
+lean_module(
+    name = "Rat",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Star/Rat.lean",
+    module_name = "Mathlib.Algebra.Star.Rat",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Star.Rat"],
+)
+
+lean_module(
+    name = "SelfAdjoint",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Star/SelfAdjoint.lean",
+    module_name = "Mathlib.Algebra.Star.SelfAdjoint",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Star.SelfAdjoint"],
+)
+
+lean_module(
+    name = "StarProjection",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Star/StarProjection.lean",
+    module_name = "Mathlib.Algebra.Star.StarProjection",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Star.StarProjection"],
+)
+
+lean_module(
+    name = "Pointwise",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Star/Pointwise.lean",
+    module_name = "Mathlib.Algebra.Star.Pointwise",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Star.Pointwise"],
+)
+
+lean_module(
+    name = "Center",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Star/Center.lean",
+    module_name = "Mathlib.Algebra.Star.Center",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Star.Center"],
+)
+
+lean_module(
+    name = "BigOperators",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Star/BigOperators.lean",
+    module_name = "Mathlib.Algebra.Star.BigOperators",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Star.BigOperators"],
+)
+
+lean_module(
+    name = "StarAlgHom",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Star/StarAlgHom.lean",
+    module_name = "Mathlib.Algebra.Star.StarAlgHom",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Star.StarAlgHom"],
+)
+
+lean_module(
+    name = "Module",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Star/Module.lean",
+    module_name = "Mathlib.Algebra.Star.Module",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Star.Module"],
+)
+
+lean_module(
+    name = "NonUnitalSubalgebra",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Star/NonUnitalSubalgebra.lean",
+    module_name = "Mathlib.Algebra.Star.NonUnitalSubalgebra",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Star.NonUnitalSubalgebra"],
+)
+
+lean_module(
+    name = "Subalgebra",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Star/Subalgebra.lean",
+    module_name = "Mathlib.Algebra.Star.Subalgebra",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Star.Subalgebra"],
+)
+
+lean_module(
+    name = "Unitary",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Star/Unitary.lean",
+    module_name = "Mathlib.Algebra.Star.Unitary",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Star.Unitary"],
+)

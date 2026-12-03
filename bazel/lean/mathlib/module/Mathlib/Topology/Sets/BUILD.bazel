@@ -1,0 +1,26 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Opens",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/Sets/Opens.lean",
+    module_name = "Mathlib.Topology.Sets.Opens",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.Sets.Opens"],
+)
+
+lean_module(
+    name = "Closeds",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/Sets/Closeds.lean",
+    module_name = "Mathlib.Topology.Sets.Closeds",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.Sets.Closeds"],
+)

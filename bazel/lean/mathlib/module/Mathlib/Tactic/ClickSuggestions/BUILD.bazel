@@ -1,0 +1,103 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Util",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/ClickSuggestions/Util.lean",
+    module_name = "Mathlib.Tactic.ClickSuggestions.Util",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.ClickSuggestions.Util"],
+)
+
+lean_module(
+    name = "Unfold",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/ClickSuggestions/Unfold.lean",
+    module_name = "Mathlib.Tactic.ClickSuggestions.Unfold",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.ClickSuggestions.Unfold"],
+)
+
+lean_module(
+    name = "SectionState",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/ClickSuggestions/SectionState.lean",
+    module_name = "Mathlib.Tactic.ClickSuggestions.SectionState",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.ClickSuggestions.SectionState"],
+)
+
+lean_module(
+    name = "Apply",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/ClickSuggestions/Apply.lean",
+    module_name = "Mathlib.Tactic.ClickSuggestions.Apply",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.ClickSuggestions.Apply"],
+)
+
+lean_module(
+    name = "GRewrite",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/ClickSuggestions/GRewrite.lean",
+    module_name = "Mathlib.Tactic.ClickSuggestions.GRewrite",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.ClickSuggestions.GRewrite"],
+)
+
+lean_module(
+    name = "ApplyAt",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/ClickSuggestions/ApplyAt.lean",
+    module_name = "Mathlib.Tactic.ClickSuggestions.ApplyAt",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.ClickSuggestions.ApplyAt"],
+)
+
+lean_module(
+    name = "Rewrite",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/ClickSuggestions/Rewrite.lean",
+    module_name = "Mathlib.Tactic.ClickSuggestions.Rewrite",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.ClickSuggestions.Rewrite"],
+)
+
+lean_module(
+    name = "FindPremises",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/ClickSuggestions/FindPremises.lean",
+    module_name = "Mathlib.Tactic.ClickSuggestions.FindPremises",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.ClickSuggestions.FindPremises"],
+)
+
+lean_module(
+    name = "TryPremises",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/ClickSuggestions/TryPremises.lean",
+    module_name = "Mathlib.Tactic.ClickSuggestions.TryPremises",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.ClickSuggestions.TryPremises"],
+)

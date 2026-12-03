@@ -1,0 +1,124 @@
+load("@ifrl//bazel/lean:defs.bzl", "lean_prebuilt_modules")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_prebuilt_modules(
+    "batteries",
+    [
+        "Batteries.Data.List.Count",
+        "Batteries.Data.Nat.Bitwise",
+        "Batteries.Data.Nat.Bitwise.Lemmas",
+    ],
+)
+
+lean_prebuilt_modules(
+    "importGraph",
+    [
+        "ImportGraph.Graph.TransitiveClosure",
+        "ImportGraph.Imports.FromSource",
+        "ImportGraph.Imports.ImportGraph",
+        "ImportGraph.Imports.Pretty",
+        "ImportGraph.Imports.Redundant",
+        "ImportGraph.Imports.RequiredModules",
+        "ImportGraph.Lean.EnvExtension",
+        "ImportGraph.Lean.Environment",
+        "ImportGraph.Lean.Json",
+        "ImportGraph.Lean.List",
+        "ImportGraph.Lean.MessageData",
+        "ImportGraph.Lean.PHashSet",
+        "ImportGraph.Lean.Syntax",
+        "ImportGraph.Shake.Algebra",
+        "ImportGraph.Shake.Basic",
+        "ImportGraph.Shake.Core",
+        "ImportGraph.Shake.DeclNeeds",
+        "ImportGraph.Shake.EnvExtension",
+        "ImportGraph.Shake.Environment",
+        "ImportGraph.Shake.Workspace",
+        "ImportGraph.Tools",
+        "ImportGraph.Tools.FindHome",
+        "ImportGraph.Tools.ImportDiff",
+        "ImportGraph.Tools.MinImports",
+        "ImportGraph.Tools.NormImports",
+        "ImportGraph.Tools.RedundantImports",
+        "ImportGraph.Tools.ShowImports",
+        "ImportGraph.Util.Modules",
+        "ImportGraph.Widget.Collapsible",
+        "ImportGraph.Widget.Copy",
+        "ImportGraph.Widget.GoToModule",
+        "ImportGraph.WorkspaceModel.Base",
+        "ImportGraph.WorkspaceModel.Build",
+        "ImportGraph.WorkspaceModel.Model",
+        "ImportGraph.WorkspaceModel.Summary",
+        "ImportGraph.WorkspaceModel.Summary.Cache",
+        "ImportGraph.WorkspaceModel.Summary.Core",
+        "ImportGraph.WorkspaceModel.Summary.Get",
+    ],
+)
+
+lean_prebuilt_modules(
+    "LeanSearchClient",
+    [
+        "LeanSearchClient",
+        "LeanSearchClient.Basic",
+        "LeanSearchClient.LoogleSyntax",
+        "LeanSearchClient.Syntax",
+    ],
+)
+
+lean_prebuilt_modules(
+    "plausible",
+    [
+        "Plausible",
+        "Plausible.Arbitrary",
+        "Plausible.ArbitraryFueled",
+        "Plausible.Attr",
+        "Plausible.DeriveArbitrary",
+        "Plausible.DeriveShrinkable",
+        "Plausible.Functions",
+        "Plausible.Gen",
+        "Plausible.Random",
+        "Plausible.Sampleable",
+        "Plausible.Shrinkable",
+        "Plausible.Tactic",
+        "Plausible.Testable",
+    ],
+)
+
+lean_prebuilt_modules(
+    "proofwidgets",
+    [
+        "ProofWidgets.Cancellable",
+        "ProofWidgets.Compat",
+        "ProofWidgets.Component.Basic",
+        "ProofWidgets.Component.FilterDetails",
+        "ProofWidgets.Component.MakeEditLink",
+        "ProofWidgets.Component.OfRpcMethod",
+        "ProofWidgets.Component.Panel.Basic",
+        "ProofWidgets.Component.RefreshComponent",
+        "ProofWidgets.Data.Html",
+        "ProofWidgets.Data.Html.Basic",
+        "ProofWidgets.Data.Html.Elab",
+        "ProofWidgets.Data.Html.Jsx",
+        "ProofWidgets.Util",
+    ],
+)
+
+lean_prebuilt_modules(
+    "Qq",
+    [
+        "Qq",
+        "Qq.AssertInstancesCommute",
+        "Qq.Commands",
+        "Qq.Delab",
+        "Qq.ForLean.Do",
+        "Qq.ForLean.ReduceEval",
+        "Qq.ForLean.ToExpr",
+        "Qq.Macro",
+        "Qq.Match",
+        "Qq.MatchImpl",
+        "Qq.MetaM",
+        "Qq.Simp",
+        "Qq.SortLocalDecls",
+        "Qq.Typ",
+    ],
+)

@@ -1,0 +1,81 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "DedekindFinite",
+    src = "@ifrl_mathlib_source//:Mathlib/GroupTheory/DedekindFinite.lean",
+    module_name = "Mathlib.GroupTheory.DedekindFinite",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.GroupTheory.DedekindFinite"],
+)
+
+lean_module(
+    name = "FreeAbelianGroup",
+    src = "@ifrl_mathlib_source//:Mathlib/GroupTheory/FreeAbelianGroup.lean",
+    module_name = "Mathlib.GroupTheory.FreeAbelianGroup",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.GroupTheory.FreeAbelianGroup"],
+)
+
+lean_module(
+    name = "Finiteness",
+    src = "@ifrl_mathlib_source//:Mathlib/GroupTheory/Finiteness.lean",
+    module_name = "Mathlib.GroupTheory.Finiteness",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.GroupTheory.Finiteness"],
+)
+
+lean_module(
+    name = "Archimedean",
+    src = "@ifrl_mathlib_source//:Mathlib/GroupTheory/Archimedean.lean",
+    module_name = "Mathlib.GroupTheory.Archimedean",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.GroupTheory.Archimedean"],
+)
+
+lean_module(
+    name = "Divisible",
+    src = "@ifrl_mathlib_source//:Mathlib/GroupTheory/Divisible.lean",
+    module_name = "Mathlib.GroupTheory.Divisible",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.GroupTheory.Divisible"],
+)
+
+lean_module(
+    name = "Index",
+    src = "@ifrl_mathlib_source//:Mathlib/GroupTheory/Index.lean",
+    module_name = "Mathlib.GroupTheory.Index",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.GroupTheory.Index"],
+)
+
+lean_module(
+    name = "OrderOfElement",
+    src = "@ifrl_mathlib_source//:Mathlib/GroupTheory/OrderOfElement.lean",
+    module_name = "Mathlib.GroupTheory.OrderOfElement",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.GroupTheory.OrderOfElement"],
+)

@@ -1,0 +1,81 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Basic",
+    src = "@ifrl_mathlib_source//:Mathlib/Basic/ENNReal/Basic.lean",
+    module_name = "Mathlib.Basic.ENNReal.Basic",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Basic.ENNReal.Basic"],
+)
+
+lean_module(
+    name = "Real",
+    src = "@ifrl_mathlib_source//:Mathlib/Basic/ENNReal/Real.lean",
+    module_name = "Mathlib.Basic.ENNReal.Real",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Basic.ENNReal.Real"],
+)
+
+lean_module(
+    name = "Operations",
+    src = "@ifrl_mathlib_source//:Mathlib/Basic/ENNReal/Operations.lean",
+    module_name = "Mathlib.Basic.ENNReal.Operations",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Basic.ENNReal.Operations"],
+)
+
+lean_module(
+    name = "Inv",
+    src = "@ifrl_mathlib_source//:Mathlib/Basic/ENNReal/Inv.lean",
+    module_name = "Mathlib.Basic.ENNReal.Inv",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Basic.ENNReal.Inv"],
+)
+
+lean_module(
+    name = "Action",
+    src = "@ifrl_mathlib_source//:Mathlib/Basic/ENNReal/Action.lean",
+    module_name = "Mathlib.Basic.ENNReal.Action",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Basic.ENNReal.Action"],
+)
+
+lean_module(
+    name = "Lemmas",
+    src = "@ifrl_mathlib_source//:Mathlib/Basic/ENNReal/Lemmas.lean",
+    module_name = "Mathlib.Basic.ENNReal.Lemmas",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Basic.ENNReal.Lemmas"],
+)
+
+lean_module(
+    name = "BigOperators",
+    src = "@ifrl_mathlib_source//:Mathlib/Basic/ENNReal/BigOperators.lean",
+    module_name = "Mathlib.Basic.ENNReal.BigOperators",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Basic.ENNReal.BigOperators"],
+)

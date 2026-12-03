@@ -1,0 +1,180 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Synonym",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Order/Group/Synonym.lean",
+    module_name = "Mathlib.Algebra.Order.Group.Synonym",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Order.Group.Synonym"],
+)
+
+lean_module(
+    name = "Int",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Order/Group/Int.lean",
+    module_name = "Mathlib.Algebra.Order.Group.Int",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Order.Group.Int"],
+)
+
+lean_module(
+    name = "Defs",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Order/Group/Defs.lean",
+    module_name = "Mathlib.Algebra.Order.Group.Defs",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Order.Group.Defs"],
+)
+
+lean_module(
+    name = "Basic",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Order/Group/Basic.lean",
+    module_name = "Mathlib.Algebra.Order.Group.Basic",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Order.Group.Basic"],
+)
+
+lean_module(
+    name = "Opposite",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Order/Group/Opposite.lean",
+    module_name = "Mathlib.Algebra.Order.Group.Opposite",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Order.Group.Opposite"],
+)
+
+lean_module(
+    name = "Nat",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Order/Group/Nat.lean",
+    module_name = "Mathlib.Algebra.Order.Group.Nat",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Order.Group.Nat"],
+)
+
+lean_module(
+    name = "Units",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Order/Group/Units.lean",
+    module_name = "Mathlib.Algebra.Order.Group.Units",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Order.Group.Units"],
+)
+
+lean_module(
+    name = "OrderIso",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Order/Group/OrderIso.lean",
+    module_name = "Mathlib.Algebra.Order.Group.OrderIso",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Order.Group.OrderIso"],
+)
+
+lean_module(
+    name = "Lattice",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Order/Group/Lattice.lean",
+    module_name = "Mathlib.Algebra.Order.Group.Lattice",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Order.Group.Lattice"],
+)
+
+lean_module(
+    name = "PosPart",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Order/Group/PosPart.lean",
+    module_name = "Mathlib.Algebra.Order.Group.PosPart",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Order.Group.PosPart"],
+)
+
+lean_module(
+    name = "Abs",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Order/Group/Abs.lean",
+    module_name = "Mathlib.Algebra.Order.Group.Abs",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Order.Group.Abs"],
+)
+
+lean_module(
+    name = "MinMax",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Order/Group/MinMax.lean",
+    module_name = "Mathlib.Algebra.Order.Group.MinMax",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Order.Group.MinMax"],
+)
+
+lean_module(
+    name = "Action",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Order/Group/Action.lean",
+    module_name = "Mathlib.Algebra.Order.Group.Action",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Order.Group.Action"],
+)
+
+lean_module(
+    name = "Indicator",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Order/Group/Indicator.lean",
+    module_name = "Mathlib.Algebra.Order.Group.Indicator",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Order.Group.Indicator"],
+)
+
+lean_module(
+    name = "Multiset",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Order/Group/Multiset.lean",
+    module_name = "Mathlib.Algebra.Order.Group.Multiset",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Order.Group.Multiset"],
+)
+
+lean_module(
+    name = "Finset",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Order/Group/Finset.lean",
+    module_name = "Mathlib.Algebra.Order.Group.Finset",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Order.Group.Finset"],
+)

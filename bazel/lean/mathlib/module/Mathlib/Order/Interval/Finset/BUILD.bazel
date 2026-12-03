@@ -1,0 +1,59 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Defs",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/Interval/Finset/Defs.lean",
+    module_name = "Mathlib.Order.Interval.Finset.Defs",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.Interval.Finset.Defs"],
+)
+
+lean_module(
+    name = "Basic",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/Interval/Finset/Basic.lean",
+    module_name = "Mathlib.Order.Interval.Finset.Basic",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.Interval.Finset.Basic"],
+)
+
+lean_module(
+    name = "Nat",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/Interval/Finset/Nat.lean",
+    module_name = "Mathlib.Order.Interval.Finset.Nat",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.Interval.Finset.Nat"],
+)
+
+lean_module(
+    name = "SuccPred",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/Interval/Finset/SuccPred.lean",
+    module_name = "Mathlib.Order.Interval.Finset.SuccPred",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.Interval.Finset.SuccPred"],
+)
+
+lean_module(
+    name = "Fin",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/Interval/Finset/Fin.lean",
+    module_name = "Mathlib.Order.Interval.Finset.Fin",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.Interval.Finset.Fin"],
+)

@@ -1,0 +1,70 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Lattice",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Order/Nonneg/Lattice.lean",
+    module_name = "Mathlib.Algebra.Order.Nonneg.Lattice",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Order.Nonneg.Lattice"],
+)
+
+lean_module(
+    name = "Basic",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Order/Nonneg/Basic.lean",
+    module_name = "Mathlib.Algebra.Order.Nonneg.Basic",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Order.Nonneg.Basic"],
+)
+
+lean_module(
+    name = "Module",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Order/Nonneg/Module.lean",
+    module_name = "Mathlib.Algebra.Order.Nonneg.Module",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Order.Nonneg.Module"],
+)
+
+lean_module(
+    name = "Floor",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Order/Nonneg/Floor.lean",
+    module_name = "Mathlib.Algebra.Order.Nonneg.Floor",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Order.Nonneg.Floor"],
+)
+
+lean_module(
+    name = "Ring",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Order/Nonneg/Ring.lean",
+    module_name = "Mathlib.Algebra.Order.Nonneg.Ring",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Order.Nonneg.Ring"],
+)
+
+lean_module(
+    name = "Field",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Order/Nonneg/Field.lean",
+    module_name = "Mathlib.Algebra.Order.Nonneg.Field",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Order.Nonneg.Field"],
+)

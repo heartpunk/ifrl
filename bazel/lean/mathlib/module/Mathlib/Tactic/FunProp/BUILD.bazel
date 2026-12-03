@@ -1,0 +1,103 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Decl",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/FunProp/Decl.lean",
+    module_name = "Mathlib.Tactic.FunProp.Decl",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.FunProp.Decl"],
+)
+
+lean_module(
+    name = "Mor",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/FunProp/Mor.lean",
+    module_name = "Mathlib.Tactic.FunProp.Mor",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.FunProp.Mor"],
+)
+
+lean_module(
+    name = "ToBatteries",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/FunProp/ToBatteries.lean",
+    module_name = "Mathlib.Tactic.FunProp.ToBatteries",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.FunProp.ToBatteries"],
+)
+
+lean_module(
+    name = "FunctionData",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/FunProp/FunctionData.lean",
+    module_name = "Mathlib.Tactic.FunProp.FunctionData",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.FunProp.FunctionData"],
+)
+
+lean_module(
+    name = "Types",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/FunProp/Types.lean",
+    module_name = "Mathlib.Tactic.FunProp.Types",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.FunProp.Types"],
+)
+
+lean_module(
+    name = "Theorems",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/FunProp/Theorems.lean",
+    module_name = "Mathlib.Tactic.FunProp.Theorems",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.FunProp.Theorems"],
+)
+
+lean_module(
+    name = "Attr",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/FunProp/Attr.lean",
+    module_name = "Mathlib.Tactic.FunProp.Attr",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.FunProp.Attr"],
+)
+
+lean_module(
+    name = "Core",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/FunProp/Core.lean",
+    module_name = "Mathlib.Tactic.FunProp.Core",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.FunProp.Core"],
+)
+
+lean_module(
+    name = "Elab",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/FunProp/Elab.lean",
+    module_name = "Mathlib.Tactic.FunProp.Elab",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.FunProp.Elab"],
+)

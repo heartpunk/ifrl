@@ -1,0 +1,81 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Environment",
+    src = "@ifrl_mathlib_source//:Mathlib/Lean/Environment.lean",
+    module_name = "Mathlib.Lean.Environment",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Lean.Environment"],
+)
+
+lean_module(
+    name = "Linter",
+    src = "@ifrl_mathlib_source//:Mathlib/Lean/Linter.lean",
+    module_name = "Mathlib.Lean.Linter",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Lean.Linter"],
+)
+
+lean_module(
+    name = "ContextInfo",
+    src = "@ifrl_mathlib_source//:Mathlib/Lean/ContextInfo.lean",
+    module_name = "Mathlib.Lean.ContextInfo",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Lean.ContextInfo"],
+)
+
+lean_module(
+    name = "FoldEnvironment",
+    src = "@ifrl_mathlib_source//:Mathlib/Lean/FoldEnvironment.lean",
+    module_name = "Mathlib.Lean.FoldEnvironment",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Lean.FoldEnvironment"],
+)
+
+lean_module(
+    name = "GoalsLocation",
+    src = "@ifrl_mathlib_source//:Mathlib/Lean/GoalsLocation.lean",
+    module_name = "Mathlib.Lean.GoalsLocation",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Lean.GoalsLocation"],
+)
+
+lean_module(
+    name = "Meta",
+    src = "@ifrl_mathlib_source//:Mathlib/Lean/Meta.lean",
+    module_name = "Mathlib.Lean.Meta",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Lean.Meta"],
+)
+
+lean_module(
+    name = "Name",
+    src = "@ifrl_mathlib_source//:Mathlib/Lean/Name.lean",
+    module_name = "Mathlib.Lean.Name",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Lean.Name"],
+)

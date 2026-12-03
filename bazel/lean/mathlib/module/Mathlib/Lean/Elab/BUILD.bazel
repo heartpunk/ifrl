@@ -1,0 +1,26 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "InfoTree",
+    src = "@ifrl_mathlib_source//:Mathlib/Lean/Elab/InfoTree.lean",
+    module_name = "Mathlib.Lean.Elab.InfoTree",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Lean.Elab.InfoTree"],
+)
+
+lean_module(
+    name = "Term",
+    src = "@ifrl_mathlib_source//:Mathlib/Lean/Elab/Term.lean",
+    module_name = "Mathlib.Lean.Elab.Term",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Lean.Elab.Term"],
+)

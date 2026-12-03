@@ -1,0 +1,26 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Register",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/Attr/Register.lean",
+    module_name = "Mathlib.Tactic.Attr.Register",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.Attr.Register"],
+)
+
+lean_module(
+    name = "Core",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/Attr/Core.lean",
+    module_name = "Mathlib.Tactic.Attr.Core",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.Attr.Core"],
+)

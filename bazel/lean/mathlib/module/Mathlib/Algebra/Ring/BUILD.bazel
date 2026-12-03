@@ -1,0 +1,367 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Defs",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Ring/Defs.lean",
+    module_name = "Mathlib.Algebra.Ring.Defs",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Ring.Defs"],
+)
+
+lean_module(
+    name = "PUnit",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Ring/PUnit.lean",
+    module_name = "Mathlib.Algebra.Ring.PUnit",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Ring.PUnit"],
+)
+
+lean_module(
+    name = "Semiconj",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Ring/Semiconj.lean",
+    module_name = "Mathlib.Algebra.Ring.Semiconj",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Ring.Semiconj"],
+)
+
+lean_module(
+    name = "Nat",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Ring/Nat.lean",
+    module_name = "Mathlib.Algebra.Ring.Nat",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Ring.Nat"],
+)
+
+lean_module(
+    name = "Regular",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Ring/Regular.lean",
+    module_name = "Mathlib.Algebra.Ring.Regular",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Ring.Regular"],
+)
+
+lean_module(
+    name = "GrindInstances",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Ring/GrindInstances.lean",
+    module_name = "Mathlib.Algebra.Ring.GrindInstances",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Ring.GrindInstances"],
+)
+
+lean_module(
+    name = "Idempotent",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Ring/Idempotent.lean",
+    module_name = "Mathlib.Algebra.Ring.Idempotent",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Ring.Idempotent"],
+)
+
+lean_module(
+    name = "InjSurj",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Ring/InjSurj.lean",
+    module_name = "Mathlib.Algebra.Ring.InjSurj",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Ring.InjSurj"],
+)
+
+lean_module(
+    name = "Basic",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Ring/Basic.lean",
+    module_name = "Mathlib.Algebra.Ring.Basic",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Ring.Basic"],
+)
+
+lean_module(
+    name = "Invertible",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Ring/Invertible.lean",
+    module_name = "Mathlib.Algebra.Ring.Invertible",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Ring.Invertible"],
+)
+
+lean_module(
+    name = "Units",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Ring/Units.lean",
+    module_name = "Mathlib.Algebra.Ring.Units",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Ring.Units"],
+)
+
+lean_module(
+    name = "Commute",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Ring/Commute.lean",
+    module_name = "Mathlib.Algebra.Ring.Commute",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Ring.Commute"],
+)
+
+lean_module(
+    name = "Torsion",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Ring/Torsion.lean",
+    module_name = "Mathlib.Algebra.Ring.Torsion",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Ring.Torsion"],
+)
+
+lean_module(
+    name = "Centralizer",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Ring/Centralizer.lean",
+    module_name = "Mathlib.Algebra.Ring.Centralizer",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Ring.Centralizer"],
+)
+
+lean_module(
+    name = "Opposite",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Ring/Opposite.lean",
+    module_name = "Mathlib.Algebra.Ring.Opposite",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Ring.Opposite"],
+)
+
+lean_module(
+    name = "CompTypeclasses",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Ring/CompTypeclasses.lean",
+    module_name = "Mathlib.Algebra.Ring.CompTypeclasses",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Ring.CompTypeclasses"],
+)
+
+lean_module(
+    name = "Equiv",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Ring/Equiv.lean",
+    module_name = "Mathlib.Algebra.Ring.Equiv",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Ring.Equiv"],
+)
+
+lean_module(
+    name = "ULift",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Ring/ULift.lean",
+    module_name = "Mathlib.Algebra.Ring.ULift",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Ring.ULift"],
+)
+
+lean_module(
+    name = "Pi",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Ring/Pi.lean",
+    module_name = "Mathlib.Algebra.Ring.Pi",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Ring.Pi"],
+)
+
+lean_module(
+    name = "Rat",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Ring/Rat.lean",
+    module_name = "Mathlib.Algebra.Ring.Rat",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Ring.Rat"],
+)
+
+lean_module(
+    name = "Associated",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Ring/Associated.lean",
+    module_name = "Mathlib.Algebra.Ring.Associated",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Ring.Associated"],
+)
+
+lean_module(
+    name = "Parity",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Ring/Parity.lean",
+    module_name = "Mathlib.Algebra.Ring.Parity",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Ring.Parity"],
+)
+
+lean_module(
+    name = "Aut",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Ring/Aut.lean",
+    module_name = "Mathlib.Algebra.Ring.Aut",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Ring.Aut"],
+)
+
+lean_module(
+    name = "CharZero",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Ring/CharZero.lean",
+    module_name = "Mathlib.Algebra.Ring.CharZero",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Ring.CharZero"],
+)
+
+lean_module(
+    name = "FunLike",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Ring/FunLike.lean",
+    module_name = "Mathlib.Algebra.Ring.FunLike",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Ring.FunLike"],
+)
+
+lean_module(
+    name = "Fin",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Ring/Fin.lean",
+    module_name = "Mathlib.Algebra.Ring.Fin",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Ring.Fin"],
+)
+
+lean_module(
+    name = "Prod",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Ring/Prod.lean",
+    module_name = "Mathlib.Algebra.Ring.Prod",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Ring.Prod"],
+)
+
+lean_module(
+    name = "Center",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Ring/Center.lean",
+    module_name = "Mathlib.Algebra.Ring.Center",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Ring.Center"],
+)
+
+lean_module(
+    name = "AddAut",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Ring/AddAut.lean",
+    module_name = "Mathlib.Algebra.Ring.AddAut",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Ring.AddAut"],
+)
+
+lean_module(
+    name = "NonZeroDivisors",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Ring/NonZeroDivisors.lean",
+    module_name = "Mathlib.Algebra.Ring.NonZeroDivisors",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Ring.NonZeroDivisors"],
+)
+
+lean_module(
+    name = "GeomSum",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Ring/GeomSum.lean",
+    module_name = "Mathlib.Algebra.Ring.GeomSum",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Ring.GeomSum"],
+)
+
+lean_module(
+    name = "NegOnePow",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Ring/NegOnePow.lean",
+    module_name = "Mathlib.Algebra.Ring.NegOnePow",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Ring.NegOnePow"],
+)
+
+lean_module(
+    name = "Periodic",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Ring/Periodic.lean",
+    module_name = "Mathlib.Algebra.Ring.Periodic",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Ring.Periodic"],
+)

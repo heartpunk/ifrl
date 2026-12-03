@@ -1,0 +1,48 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Defs",
+    src = "@ifrl_mathlib_source//:Mathlib/GroupTheory/Congruence/Defs.lean",
+    module_name = "Mathlib.GroupTheory.Congruence.Defs",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.GroupTheory.Congruence.Defs"],
+)
+
+lean_module(
+    name = "Opposite",
+    src = "@ifrl_mathlib_source//:Mathlib/GroupTheory/Congruence/Opposite.lean",
+    module_name = "Mathlib.GroupTheory.Congruence.Opposite",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.GroupTheory.Congruence.Opposite"],
+)
+
+lean_module(
+    name = "Hom",
+    src = "@ifrl_mathlib_source//:Mathlib/GroupTheory/Congruence/Hom.lean",
+    module_name = "Mathlib.GroupTheory.Congruence.Hom",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.GroupTheory.Congruence.Hom"],
+)
+
+lean_module(
+    name = "Basic",
+    src = "@ifrl_mathlib_source//:Mathlib/GroupTheory/Congruence/Basic.lean",
+    module_name = "Mathlib.GroupTheory.Congruence.Basic",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.GroupTheory.Congruence.Basic"],
+)

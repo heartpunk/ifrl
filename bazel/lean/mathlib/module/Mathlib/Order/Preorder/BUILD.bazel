@@ -1,0 +1,37 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Chain",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/Preorder/Chain.lean",
+    module_name = "Mathlib.Order.Preorder.Chain",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.Preorder.Chain"],
+)
+
+lean_module(
+    name = "Finite",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/Preorder/Finite.lean",
+    module_name = "Mathlib.Order.Preorder.Finite",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.Preorder.Finite"],
+)
+
+lean_module(
+    name = "Finsupp",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/Preorder/Finsupp.lean",
+    module_name = "Mathlib.Order.Preorder.Finsupp",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.Preorder.Finsupp"],
+)

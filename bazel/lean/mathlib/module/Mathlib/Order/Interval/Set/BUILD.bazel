@@ -1,0 +1,180 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Defs",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/Interval/Set/Defs.lean",
+    module_name = "Mathlib.Order.Interval.Set.Defs",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.Interval.Set.Defs"],
+)
+
+lean_module(
+    name = "Basic",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/Interval/Set/Basic.lean",
+    module_name = "Mathlib.Order.Interval.Set.Basic",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.Interval.Set.Basic"],
+)
+
+lean_module(
+    name = "LinearOrder",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/Interval/Set/LinearOrder.lean",
+    module_name = "Mathlib.Order.Interval.Set.LinearOrder",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.Interval.Set.LinearOrder"],
+)
+
+lean_module(
+    name = "WithBotTop",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/Interval/Set/WithBotTop.lean",
+    module_name = "Mathlib.Order.Interval.Set.WithBotTop",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.Interval.Set.WithBotTop"],
+)
+
+lean_module(
+    name = "Image",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/Interval/Set/Image.lean",
+    module_name = "Mathlib.Order.Interval.Set.Image",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.Interval.Set.Image"],
+)
+
+lean_module(
+    name = "OrderIso",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/Interval/Set/OrderIso.lean",
+    module_name = "Mathlib.Order.Interval.Set.OrderIso",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.Interval.Set.OrderIso"],
+)
+
+lean_module(
+    name = "Disjoint",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/Interval/Set/Disjoint.lean",
+    module_name = "Mathlib.Order.Interval.Set.Disjoint",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.Interval.Set.Disjoint"],
+)
+
+lean_module(
+    name = "UnorderedInterval",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/Interval/Set/UnorderedInterval.lean",
+    module_name = "Mathlib.Order.Interval.Set.UnorderedInterval",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.Interval.Set.UnorderedInterval"],
+)
+
+lean_module(
+    name = "OrderEmbedding",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/Interval/Set/OrderEmbedding.lean",
+    module_name = "Mathlib.Order.Interval.Set.OrderEmbedding",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.Interval.Set.OrderEmbedding"],
+)
+
+lean_module(
+    name = "Fin",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/Interval/Set/Fin.lean",
+    module_name = "Mathlib.Order.Interval.Set.Fin",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.Interval.Set.Fin"],
+)
+
+lean_module(
+    name = "OrdConnected",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/Interval/Set/OrdConnected.lean",
+    module_name = "Mathlib.Order.Interval.Set.OrdConnected",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.Interval.Set.OrdConnected"],
+)
+
+lean_module(
+    name = "ProjIcc",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/Interval/Set/ProjIcc.lean",
+    module_name = "Mathlib.Order.Interval.Set.ProjIcc",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.Interval.Set.ProjIcc"],
+)
+
+lean_module(
+    name = "Pi",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/Interval/Set/Pi.lean",
+    module_name = "Mathlib.Order.Interval.Set.Pi",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.Interval.Set.Pi"],
+)
+
+lean_module(
+    name = "OrdConnectedComponent",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/Interval/Set/OrdConnectedComponent.lean",
+    module_name = "Mathlib.Order.Interval.Set.OrdConnectedComponent",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.Interval.Set.OrdConnectedComponent"],
+)
+
+lean_module(
+    name = "SuccPred",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/Interval/Set/SuccPred.lean",
+    module_name = "Mathlib.Order.Interval.Set.SuccPred",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.Interval.Set.SuccPred"],
+)
+
+lean_module(
+    name = "Infinite",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/Interval/Set/Infinite.lean",
+    module_name = "Mathlib.Order.Interval.Set.Infinite",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.Interval.Set.Infinite"],
+)

@@ -1,0 +1,37 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Attr",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/FieldSimp/Attr.lean",
+    module_name = "Mathlib.Tactic.FieldSimp.Attr",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.FieldSimp.Attr"],
+)
+
+lean_module(
+    name = "Lemmas",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/FieldSimp/Lemmas.lean",
+    module_name = "Mathlib.Tactic.FieldSimp.Lemmas",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.FieldSimp.Lemmas"],
+)
+
+lean_module(
+    name = "Discharger",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/FieldSimp/Discharger.lean",
+    module_name = "Mathlib.Tactic.FieldSimp.Discharger",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.FieldSimp.Discharger"],
+)

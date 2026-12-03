@@ -1,0 +1,290 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Basic",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/Basic.lean",
+    module_name = "Mathlib.Topology.Basic",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.Basic"],
+)
+
+lean_module(
+    name = "WithTopology",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/WithTopology.lean",
+    module_name = "Mathlib.Topology.WithTopology",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.WithTopology"],
+)
+
+lean_module(
+    name = "Closure",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/Closure.lean",
+    module_name = "Mathlib.Topology.Closure",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.Closure"],
+)
+
+lean_module(
+    name = "Neighborhoods",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/Neighborhoods.lean",
+    module_name = "Mathlib.Topology.Neighborhoods",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.Neighborhoods"],
+)
+
+lean_module(
+    name = "ClusterPt",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/ClusterPt.lean",
+    module_name = "Mathlib.Topology.ClusterPt",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.ClusterPt"],
+)
+
+lean_module(
+    name = "Continuous",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/Continuous.lean",
+    module_name = "Mathlib.Topology.Continuous",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.Continuous"],
+)
+
+lean_module(
+    name = "NhdsSet",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/NhdsSet.lean",
+    module_name = "Mathlib.Topology.NhdsSet",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.NhdsSet"],
+)
+
+lean_module(
+    name = "Order",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/Order.lean",
+    module_name = "Mathlib.Topology.Order",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.Order"],
+)
+
+lean_module(
+    name = "Constructions",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/Constructions.lean",
+    module_name = "Mathlib.Topology.Constructions",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.Constructions"],
+)
+
+lean_module(
+    name = "NhdsWithin",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/NhdsWithin.lean",
+    module_name = "Mathlib.Topology.NhdsWithin",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.NhdsWithin"],
+)
+
+lean_module(
+    name = "ContinuousOn",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/ContinuousOn.lean",
+    module_name = "Mathlib.Topology.ContinuousOn",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.ContinuousOn"],
+)
+
+lean_module(
+    name = "Piecewise",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/Piecewise.lean",
+    module_name = "Mathlib.Topology.Piecewise",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.Piecewise"],
+)
+
+lean_module(
+    name = "Clopen",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/Clopen.lean",
+    module_name = "Mathlib.Topology.Clopen",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.Clopen"],
+)
+
+lean_module(
+    name = "Coherent",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/Coherent.lean",
+    module_name = "Mathlib.Topology.Coherent",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.Coherent"],
+)
+
+lean_module(
+    name = "LocallyClosed",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/LocallyClosed.lean",
+    module_name = "Mathlib.Topology.LocallyClosed",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.LocallyClosed"],
+)
+
+lean_module(
+    name = "LocallyFinite",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/LocallyFinite.lean",
+    module_name = "Mathlib.Topology.LocallyFinite",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.LocallyFinite"],
+)
+
+lean_module(
+    name = "Bases",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/Bases.lean",
+    module_name = "Mathlib.Topology.Bases",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.Bases"],
+)
+
+lean_module(
+    name = "Ultrafilter",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/Ultrafilter.lean",
+    module_name = "Mathlib.Topology.Ultrafilter",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.Ultrafilter"],
+)
+
+lean_module(
+    name = "Inseparable",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/Inseparable.lean",
+    module_name = "Mathlib.Topology.Inseparable",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.Inseparable"],
+)
+
+lean_module(
+    name = "DiscreteSubset",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/DiscreteSubset.lean",
+    module_name = "Mathlib.Topology.DiscreteSubset",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.DiscreteSubset"],
+)
+
+lean_module(
+    name = "Irreducible",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/Irreducible.lean",
+    module_name = "Mathlib.Topology.Irreducible",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.Irreducible"],
+)
+
+lean_module(
+    name = "DenseEmbedding",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/DenseEmbedding.lean",
+    module_name = "Mathlib.Topology.DenseEmbedding",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.DenseEmbedding"],
+)
+
+lean_module(
+    name = "CompactOpen",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/CompactOpen.lean",
+    module_name = "Mathlib.Topology.CompactOpen",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.CompactOpen"],
+)
+
+lean_module(
+    name = "Sequences",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/Sequences.lean",
+    module_name = "Mathlib.Topology.Sequences",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.Sequences"],
+)
+
+lean_module(
+    name = "UnitInterval",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/UnitInterval.lean",
+    module_name = "Mathlib.Topology.UnitInterval",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.UnitInterval"],
+)
+
+lean_module(
+    name = "Path",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/Path.lean",
+    module_name = "Mathlib.Topology.Path",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.Path"],
+)

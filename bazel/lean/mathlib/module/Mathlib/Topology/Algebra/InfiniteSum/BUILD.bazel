@@ -1,0 +1,125 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "SummationFilter",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/Algebra/InfiniteSum/SummationFilter.lean",
+    module_name = "Mathlib.Topology.Algebra.InfiniteSum.SummationFilter",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.Algebra.InfiniteSum.SummationFilter"],
+)
+
+lean_module(
+    name = "Defs",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/Algebra/InfiniteSum/Defs.lean",
+    module_name = "Mathlib.Topology.Algebra.InfiniteSum.Defs",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.Algebra.InfiniteSum.Defs"],
+)
+
+lean_module(
+    name = "Basic",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/Algebra/InfiniteSum/Basic.lean",
+    module_name = "Mathlib.Topology.Algebra.InfiniteSum.Basic",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.Algebra.InfiniteSum.Basic"],
+)
+
+lean_module(
+    name = "Group",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/Algebra/InfiniteSum/Group.lean",
+    module_name = "Mathlib.Topology.Algebra.InfiniteSum.Group",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.Algebra.InfiniteSum.Group"],
+)
+
+lean_module(
+    name = "NatInt",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/Algebra/InfiniteSum/NatInt.lean",
+    module_name = "Mathlib.Topology.Algebra.InfiniteSum.NatInt",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.Algebra.InfiniteSum.NatInt"],
+)
+
+lean_module(
+    name = "Constructions",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/Algebra/InfiniteSum/Constructions.lean",
+    module_name = "Mathlib.Topology.Algebra.InfiniteSum.Constructions",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.Algebra.InfiniteSum.Constructions"],
+)
+
+lean_module(
+    name = "Ring",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/Algebra/InfiniteSum/Ring.lean",
+    module_name = "Mathlib.Topology.Algebra.InfiniteSum.Ring",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.Algebra.InfiniteSum.Ring"],
+)
+
+lean_module(
+    name = "Order",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/Algebra/InfiniteSum/Order.lean",
+    module_name = "Mathlib.Topology.Algebra.InfiniteSum.Order",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.Algebra.InfiniteSum.Order"],
+)
+
+lean_module(
+    name = "Module",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/Algebra/InfiniteSum/Module.lean",
+    module_name = "Mathlib.Topology.Algebra.InfiniteSum.Module",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.Algebra.InfiniteSum.Module"],
+)
+
+lean_module(
+    name = "ENNReal",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/Algebra/InfiniteSum/ENNReal.lean",
+    module_name = "Mathlib.Topology.Algebra.InfiniteSum.ENNReal",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.Algebra.InfiniteSum.ENNReal"],
+)
+
+lean_module(
+    name = "Real",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/Algebra/InfiniteSum/Real.lean",
+    module_name = "Mathlib.Topology.Algebra.InfiniteSum.Real",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.Algebra.InfiniteSum.Real"],
+)

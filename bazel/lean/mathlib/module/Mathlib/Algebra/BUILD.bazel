@@ -1,0 +1,70 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Notation",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Notation.lean",
+    module_name = "Mathlib.Algebra.Notation",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Notation"],
+)
+
+lean_module(
+    name = "NeZero",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/NeZero.lean",
+    module_name = "Mathlib.Algebra.NeZero",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.NeZero"],
+)
+
+lean_module(
+    name = "Opposites",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Opposites.lean",
+    module_name = "Mathlib.Algebra.Opposites",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Opposites"],
+)
+
+lean_module(
+    name = "Quotient",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Quotient.lean",
+    module_name = "Mathlib.Algebra.Quotient",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Quotient"],
+)
+
+lean_module(
+    name = "IsPrimePow",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/IsPrimePow.lean",
+    module_name = "Mathlib.Algebra.IsPrimePow",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.IsPrimePow"],
+)
+
+lean_module(
+    name = "QuadraticDiscriminant",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/QuadraticDiscriminant.lean",
+    module_name = "Mathlib.Algebra.QuadraticDiscriminant",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.QuadraticDiscriminant"],
+)

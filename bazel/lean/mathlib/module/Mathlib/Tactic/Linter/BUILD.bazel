@@ -1,0 +1,279 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "DirectoryDependency",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/Linter/DirectoryDependency.lean",
+    module_name = "Mathlib.Tactic.Linter.DirectoryDependency",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.Linter.DirectoryDependency"],
+)
+
+lean_module(
+    name = "Header",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/Linter/Header.lean",
+    module_name = "Mathlib.Tactic.Linter.Header",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.Linter.Header"],
+)
+
+lean_module(
+    name = "DeprecatedSyntaxLinter",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/Linter/DeprecatedSyntaxLinter.lean",
+    module_name = "Mathlib.Tactic.Linter.DeprecatedSyntaxLinter",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.Linter.DeprecatedSyntaxLinter"],
+)
+
+lean_module(
+    name = "DocPrime",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/Linter/DocPrime.lean",
+    module_name = "Mathlib.Tactic.Linter.DocPrime",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.Linter.DocPrime"],
+)
+
+lean_module(
+    name = "DocString",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/Linter/DocString.lean",
+    module_name = "Mathlib.Tactic.Linter.DocString",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.Linter.DocString"],
+)
+
+lean_module(
+    name = "EmptyLine",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/Linter/EmptyLine.lean",
+    module_name = "Mathlib.Tactic.Linter.EmptyLine",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.Linter.EmptyLine"],
+)
+
+lean_module(
+    name = "FlexibleLinter",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/Linter/FlexibleLinter.lean",
+    module_name = "Mathlib.Tactic.Linter.FlexibleLinter",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.Linter.FlexibleLinter"],
+)
+
+lean_module(
+    name = "HashCommandLinter",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/Linter/HashCommandLinter.lean",
+    module_name = "Mathlib.Tactic.Linter.HashCommandLinter",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.Linter.HashCommandLinter"],
+)
+
+lean_module(
+    name = "HaveILetI",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/Linter/HaveILetI.lean",
+    module_name = "Mathlib.Tactic.Linter.HaveILetI",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.Linter.HaveILetI"],
+)
+
+lean_module(
+    name = "InternalConstructor",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/Linter/InternalConstructor.lean",
+    module_name = "Mathlib.Tactic.Linter.InternalConstructor",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.Linter.InternalConstructor"],
+)
+
+lean_module(
+    name = "Multigoal",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/Linter/Multigoal.lean",
+    module_name = "Mathlib.Tactic.Linter.Multigoal",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.Linter.Multigoal"],
+)
+
+lean_module(
+    name = "PrivateModule",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/Linter/PrivateModule.lean",
+    module_name = "Mathlib.Tactic.Linter.PrivateModule",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.Linter.PrivateModule"],
+)
+
+lean_module(
+    name = "Whitespace",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/Linter/Whitespace.lean",
+    module_name = "Mathlib.Tactic.Linter.Whitespace",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.Linter.Whitespace"],
+)
+
+lean_module(
+    name = "SyntaxBased",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/Linter/SyntaxBased.lean",
+    module_name = "Mathlib.Tactic.Linter.SyntaxBased",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.Linter.SyntaxBased"],
+)
+
+lean_module(
+    name = "TacticDocumentation",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/Linter/TacticDocumentation.lean",
+    module_name = "Mathlib.Tactic.Linter.TacticDocumentation",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.Linter.TacticDocumentation"],
+)
+
+lean_module(
+    name = "UnusedTactic",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/Linter/UnusedTactic.lean",
+    module_name = "Mathlib.Tactic.Linter.UnusedTactic",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.Linter.UnusedTactic"],
+)
+
+lean_module(
+    name = "Style",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/Linter/Style.lean",
+    module_name = "Mathlib.Tactic.Linter.Style",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.Linter.Style"],
+)
+
+lean_module(
+    name = "UnusedInstancesInType",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/Linter/UnusedInstancesInType.lean",
+    module_name = "Mathlib.Tactic.Linter.UnusedInstancesInType",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.Linter.UnusedInstancesInType"],
+)
+
+lean_module(
+    name = "OverlappingInstances",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/Linter/OverlappingInstances.lean",
+    module_name = "Mathlib.Tactic.Linter.OverlappingInstances",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.Linter.OverlappingInstances"],
+)
+
+lean_module(
+    name = "DeclType",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/Linter/DeclType.lean",
+    module_name = "Mathlib.Tactic.Linter.DeclType",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.Linter.DeclType"],
+)
+
+lean_module(
+    name = "MinImports",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/Linter/MinImports.lean",
+    module_name = "Mathlib.Tactic.Linter.MinImports",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.Linter.MinImports"],
+)
+
+lean_module(
+    name = "Lint",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/Linter/Lint.lean",
+    module_name = "Mathlib.Tactic.Linter.Lint",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.Linter.Lint"],
+)
+
+lean_module(
+    name = "HaveLetLinter",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/Linter/HaveLetLinter.lean",
+    module_name = "Mathlib.Tactic.Linter.HaveLetLinter",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.Linter.HaveLetLinter"],
+)
+
+lean_module(
+    name = "PPRoundtrip",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/Linter/PPRoundtrip.lean",
+    module_name = "Mathlib.Tactic.Linter.PPRoundtrip",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.Linter.PPRoundtrip"],
+)
+
+lean_module(
+    name = "UpstreamableDecl",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/Linter/UpstreamableDecl.lean",
+    module_name = "Mathlib.Tactic.Linter.UpstreamableDecl",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.Linter.UpstreamableDecl"],
+)

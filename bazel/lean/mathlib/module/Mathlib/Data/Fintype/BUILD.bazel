@@ -1,0 +1,224 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Defs",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Fintype/Defs.lean",
+    module_name = "Mathlib.Data.Fintype.Defs",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Fintype.Defs"],
+)
+
+lean_module(
+    name = "OfMap",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Fintype/OfMap.lean",
+    module_name = "Mathlib.Data.Fintype.OfMap",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Fintype.OfMap"],
+)
+
+lean_module(
+    name = "Sets",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Fintype/Sets.lean",
+    module_name = "Mathlib.Data.Fintype.Sets",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Fintype.Sets"],
+)
+
+lean_module(
+    name = "Basic",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Fintype/Basic.lean",
+    module_name = "Mathlib.Data.Fintype.Basic",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Fintype.Basic"],
+)
+
+lean_module(
+    name = "Card",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Fintype/Card.lean",
+    module_name = "Mathlib.Data.Fintype.Card",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Fintype.Card"],
+)
+
+lean_module(
+    name = "EquivFin",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Fintype/EquivFin.lean",
+    module_name = "Mathlib.Data.Fintype.EquivFin",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Fintype.EquivFin"],
+)
+
+lean_module(
+    name = "Quotient",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Fintype/Quotient.lean",
+    module_name = "Mathlib.Data.Fintype.Quotient",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Fintype.Quotient"],
+)
+
+lean_module(
+    name = "Sum",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Fintype/Sum.lean",
+    module_name = "Mathlib.Data.Fintype.Sum",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Fintype.Sum"],
+)
+
+lean_module(
+    name = "Lattice",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Fintype/Lattice.lean",
+    module_name = "Mathlib.Data.Fintype.Lattice",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Fintype.Lattice"],
+)
+
+lean_module(
+    name = "Pigeonhole",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Fintype/Pigeonhole.lean",
+    module_name = "Mathlib.Data.Fintype.Pigeonhole",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Fintype.Pigeonhole"],
+)
+
+lean_module(
+    name = "Option",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Fintype/Option.lean",
+    module_name = "Mathlib.Data.Fintype.Option",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Fintype.Option"],
+)
+
+lean_module(
+    name = "Prod",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Fintype/Prod.lean",
+    module_name = "Mathlib.Data.Fintype.Prod",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Fintype.Prod"],
+)
+
+lean_module(
+    name = "Pi",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Fintype/Pi.lean",
+    module_name = "Mathlib.Data.Fintype.Pi",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Fintype.Pi"],
+)
+
+lean_module(
+    name = "Sigma",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Fintype/Sigma.lean",
+    module_name = "Mathlib.Data.Fintype.Sigma",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Fintype.Sigma"],
+)
+
+lean_module(
+    name = "List",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Fintype/List.lean",
+    module_name = "Mathlib.Data.Fintype.List",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Fintype.List"],
+)
+
+lean_module(
+    name = "Vector",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Fintype/Vector.lean",
+    module_name = "Mathlib.Data.Fintype.Vector",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Fintype.Vector"],
+)
+
+lean_module(
+    name = "Powerset",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Fintype/Powerset.lean",
+    module_name = "Mathlib.Data.Fintype.Powerset",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Fintype.Powerset"],
+)
+
+lean_module(
+    name = "BigOperators",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Fintype/BigOperators.lean",
+    module_name = "Mathlib.Data.Fintype.BigOperators",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Fintype.BigOperators"],
+)
+
+lean_module(
+    name = "Fin",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Fintype/Fin.lean",
+    module_name = "Mathlib.Data.Fintype.Fin",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Fintype.Fin"],
+)
+
+lean_module(
+    name = "Order",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Fintype/Order.lean",
+    module_name = "Mathlib.Data.Fintype.Order",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Fintype.Order"],
+)

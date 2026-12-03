@@ -1,0 +1,37 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Monoid",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Order/Interval/Set/Monoid.lean",
+    module_name = "Mathlib.Algebra.Order.Interval.Set.Monoid",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Order.Interval.Set.Monoid"],
+)
+
+lean_module(
+    name = "Instances",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Order/Interval/Set/Instances.lean",
+    module_name = "Mathlib.Algebra.Order.Interval.Set.Instances",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Order.Interval.Set.Instances"],
+)
+
+lean_module(
+    name = "Group",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Order/Interval/Set/Group.lean",
+    module_name = "Mathlib.Algebra.Order.Interval.Set.Group",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Order.Interval.Set.Group"],
+)

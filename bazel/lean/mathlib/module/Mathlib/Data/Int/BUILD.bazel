@@ -1,0 +1,103 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "DivMod",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Int/DivMod.lean",
+    module_name = "Mathlib.Data.Int.DivMod",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Int.DivMod"],
+)
+
+lean_module(
+    name = "Notation",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Int/Notation.lean",
+    module_name = "Mathlib.Data.Int.Notation",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Int.Notation"],
+)
+
+lean_module(
+    name = "Init",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Int/Init.lean",
+    module_name = "Mathlib.Data.Int.Init",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Int.Init"],
+)
+
+lean_module(
+    name = "Basic",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Int/Basic.lean",
+    module_name = "Mathlib.Data.Int.Basic",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Int.Basic"],
+)
+
+lean_module(
+    name = "Sqrt",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Int/Sqrt.lean",
+    module_name = "Mathlib.Data.Int.Sqrt",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Int.Sqrt"],
+)
+
+lean_module(
+    name = "GCD",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Int/GCD.lean",
+    module_name = "Mathlib.Data.Int.GCD",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Int.GCD"],
+)
+
+lean_module(
+    name = "CharZero",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Int/CharZero.lean",
+    module_name = "Mathlib.Data.Int.CharZero",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Int.CharZero"],
+)
+
+lean_module(
+    name = "ModEq",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Int/ModEq.lean",
+    module_name = "Mathlib.Data.Int.ModEq",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Int.ModEq"],
+)
+
+lean_module(
+    name = "Interval",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Int/Interval.lean",
+    module_name = "Mathlib.Data.Int.Interval",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Int.Interval"],
+)

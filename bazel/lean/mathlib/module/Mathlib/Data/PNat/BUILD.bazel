@@ -1,0 +1,48 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Notation",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/PNat/Notation.lean",
+    module_name = "Mathlib.Data.PNat.Notation",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.PNat.Notation"],
+)
+
+lean_module(
+    name = "Defs",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/PNat/Defs.lean",
+    module_name = "Mathlib.Data.PNat.Defs",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.PNat.Defs"],
+)
+
+lean_module(
+    name = "Equiv",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/PNat/Equiv.lean",
+    module_name = "Mathlib.Data.PNat.Equiv",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.PNat.Equiv"],
+)
+
+lean_module(
+    name = "Basic",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/PNat/Basic.lean",
+    module_name = "Mathlib.Data.PNat.Basic",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.PNat.Basic"],
+)

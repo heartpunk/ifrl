@@ -1,0 +1,213 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Bornology",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/Order/Bornology.lean",
+    module_name = "Mathlib.Topology.Order.Bornology",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.Order.Bornology"],
+)
+
+lean_module(
+    name = "LeftRight",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/Order/LeftRight.lean",
+    module_name = "Mathlib.Topology.Order.LeftRight",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.Order.LeftRight"],
+)
+
+lean_module(
+    name = "LocalExtr",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/Order/LocalExtr.lean",
+    module_name = "Mathlib.Topology.Order.LocalExtr",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.Order.LocalExtr"],
+)
+
+lean_module(
+    name = "OrderClosed",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/Order/OrderClosed.lean",
+    module_name = "Mathlib.Topology.Order.OrderClosed",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.Order.OrderClosed"],
+)
+
+lean_module(
+    name = "Lattice",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/Order/Lattice.lean",
+    module_name = "Mathlib.Topology.Order.Lattice",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.Order.Lattice"],
+)
+
+lean_module(
+    name = "Basic",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/Order/Basic.lean",
+    module_name = "Mathlib.Topology.Order.Basic",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.Order.Basic"],
+)
+
+lean_module(
+    name = "MonotoneConvergence",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/Order/MonotoneConvergence.lean",
+    module_name = "Mathlib.Topology.Order.MonotoneConvergence",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.Order.MonotoneConvergence"],
+)
+
+lean_module(
+    name = "ProjIcc",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/Order/ProjIcc.lean",
+    module_name = "Mathlib.Topology.Order.ProjIcc",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.Order.ProjIcc"],
+)
+
+lean_module(
+    name = "T5",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/Order/T5.lean",
+    module_name = "Mathlib.Topology.Order.T5",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.Order.T5"],
+)
+
+lean_module(
+    name = "LeftRightNhds",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/Order/LeftRightNhds.lean",
+    module_name = "Mathlib.Topology.Order.LeftRightNhds",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.Order.LeftRightNhds"],
+)
+
+lean_module(
+    name = "MonotoneContinuity",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/Order/MonotoneContinuity.lean",
+    module_name = "Mathlib.Topology.Order.MonotoneContinuity",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.Order.MonotoneContinuity"],
+)
+
+lean_module(
+    name = "AtTopBotIxx",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/Order/AtTopBotIxx.lean",
+    module_name = "Mathlib.Topology.Order.AtTopBotIxx",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.Order.AtTopBotIxx"],
+)
+
+lean_module(
+    name = "DenselyOrdered",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/Order/DenselyOrdered.lean",
+    module_name = "Mathlib.Topology.Order.DenselyOrdered",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.Order.DenselyOrdered"],
+)
+
+lean_module(
+    name = "IsLUB",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/Order/IsLUB.lean",
+    module_name = "Mathlib.Topology.Order.IsLUB",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.Order.IsLUB"],
+)
+
+lean_module(
+    name = "Monotone",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/Order/Monotone.lean",
+    module_name = "Mathlib.Topology.Order.Monotone",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.Order.Monotone"],
+)
+
+lean_module(
+    name = "LiminfLimsup",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/Order/LiminfLimsup.lean",
+    module_name = "Mathlib.Topology.Order.LiminfLimsup",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.Order.LiminfLimsup"],
+)
+
+lean_module(
+    name = "IntermediateValue",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/Order/IntermediateValue.lean",
+    module_name = "Mathlib.Topology.Order.IntermediateValue",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.Order.IntermediateValue"],
+)
+
+lean_module(
+    name = "Compact",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/Order/Compact.lean",
+    module_name = "Mathlib.Topology.Order.Compact",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.Order.Compact"],
+)
+
+lean_module(
+    name = "Real",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/Order/Real.lean",
+    module_name = "Mathlib.Topology.Order.Real",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.Order.Real"],
+)

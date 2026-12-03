@@ -1,0 +1,81 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Synonym",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Order/GroupWithZero/Synonym.lean",
+    module_name = "Mathlib.Algebra.Order.GroupWithZero.Synonym",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Order.GroupWithZero.Synonym"],
+)
+
+lean_module(
+    name = "Defs",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Order/GroupWithZero/Defs.lean",
+    module_name = "Mathlib.Algebra.Order.GroupWithZero.Defs",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Order.GroupWithZero.Defs"],
+)
+
+lean_module(
+    name = "OrderIso",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Order/GroupWithZero/OrderIso.lean",
+    module_name = "Mathlib.Algebra.Order.GroupWithZero.OrderIso",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Order.GroupWithZero.OrderIso"],
+)
+
+lean_module(
+    name = "Basic",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Order/GroupWithZero/Basic.lean",
+    module_name = "Mathlib.Algebra.Order.GroupWithZero.Basic",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Order.GroupWithZero.Basic"],
+)
+
+lean_module(
+    name = "Associated",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Order/GroupWithZero/Associated.lean",
+    module_name = "Mathlib.Algebra.Order.GroupWithZero.Associated",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Order.GroupWithZero.Associated"],
+)
+
+lean_module(
+    name = "Canonical",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Order/GroupWithZero/Canonical.lean",
+    module_name = "Mathlib.Algebra.Order.GroupWithZero.Canonical",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Order.GroupWithZero.Canonical"],
+)
+
+lean_module(
+    name = "Finset",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Order/GroupWithZero/Finset.lean",
+    module_name = "Mathlib.Algebra.Order.GroupWithZero.Finset",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Order.GroupWithZero.Finset"],
+)

@@ -1,0 +1,136 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "ContinuousMonoidHom",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/Algebra/ContinuousMonoidHom.lean",
+    module_name = "Mathlib.Topology.Algebra.ContinuousMonoidHom",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.Algebra.ContinuousMonoidHom"],
+)
+
+lean_module(
+    name = "Constructions",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/Algebra/Constructions.lean",
+    module_name = "Mathlib.Topology.Algebra.Constructions",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.Algebra.Constructions"],
+)
+
+lean_module(
+    name = "Support",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/Algebra/Support.lean",
+    module_name = "Mathlib.Topology.Algebra.Support",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.Algebra.Support"],
+)
+
+lean_module(
+    name = "Star",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/Algebra/Star.lean",
+    module_name = "Mathlib.Topology.Algebra.Star",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.Algebra.Star"],
+)
+
+lean_module(
+    name = "ConstMulAction",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/Algebra/ConstMulAction.lean",
+    module_name = "Mathlib.Topology.Algebra.ConstMulAction",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.Algebra.ConstMulAction"],
+)
+
+lean_module(
+    name = "MulAction",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/Algebra/MulAction.lean",
+    module_name = "Mathlib.Topology.Algebra.MulAction",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.Algebra.MulAction"],
+)
+
+lean_module(
+    name = "Monoid",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/Algebra/Monoid.lean",
+    module_name = "Mathlib.Topology.Algebra.Monoid",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.Algebra.Monoid"],
+)
+
+lean_module(
+    name = "GroupWithZero",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/Algebra/GroupWithZero.lean",
+    module_name = "Mathlib.Topology.Algebra.GroupWithZero",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.Algebra.GroupWithZero"],
+)
+
+lean_module(
+    name = "UniformMulAction",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/Algebra/UniformMulAction.lean",
+    module_name = "Mathlib.Topology.Algebra.UniformMulAction",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.Algebra.UniformMulAction"],
+)
+
+lean_module(
+    name = "Field",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/Algebra/Field.lean",
+    module_name = "Mathlib.Topology.Algebra.Field",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.Algebra.Field"],
+)
+
+lean_module(
+    name = "OpenSubgroup",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/Algebra/OpenSubgroup.lean",
+    module_name = "Mathlib.Topology.Algebra.OpenSubgroup",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.Algebra.OpenSubgroup"],
+)
+
+lean_module(
+    name = "Algebra",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/Algebra/Algebra.lean",
+    module_name = "Mathlib.Topology.Algebra.Algebra",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.Algebra.Algebra"],
+)

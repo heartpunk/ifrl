@@ -1,0 +1,15 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Real",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/MetricSpace/ProperSpace/Real.lean",
+    module_name = "Mathlib.Topology.MetricSpace.ProperSpace.Real",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.MetricSpace.ProperSpace.Real"],
+)

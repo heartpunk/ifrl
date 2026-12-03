@@ -1,0 +1,48 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Defs",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/Bounds/Defs.lean",
+    module_name = "Mathlib.Order.Bounds.Defs",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.Bounds.Defs"],
+)
+
+lean_module(
+    name = "Basic",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/Bounds/Basic.lean",
+    module_name = "Mathlib.Order.Bounds.Basic",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.Bounds.Basic"],
+)
+
+lean_module(
+    name = "Image",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/Bounds/Image.lean",
+    module_name = "Mathlib.Order.Bounds.Image",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.Bounds.Image"],
+)
+
+lean_module(
+    name = "OrderIso",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/Bounds/OrderIso.lean",
+    module_name = "Mathlib.Order.Bounds.OrderIso",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.Bounds.OrderIso"],
+)

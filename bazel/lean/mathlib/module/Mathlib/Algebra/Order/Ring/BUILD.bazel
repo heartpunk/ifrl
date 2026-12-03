@@ -1,0 +1,158 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Synonym",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Order/Ring/Synonym.lean",
+    module_name = "Mathlib.Algebra.Order.Ring.Synonym",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Order.Ring.Synonym"],
+)
+
+lean_module(
+    name = "Defs",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Order/Ring/Defs.lean",
+    module_name = "Mathlib.Algebra.Order.Ring.Defs",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Order.Ring.Defs"],
+)
+
+lean_module(
+    name = "InjSurj",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Order/Ring/InjSurj.lean",
+    module_name = "Mathlib.Algebra.Order.Ring.InjSurj",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Order.Ring.InjSurj"],
+)
+
+lean_module(
+    name = "Rat",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Order/Ring/Rat.lean",
+    module_name = "Mathlib.Algebra.Order.Ring.Rat",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Order.Ring.Rat"],
+)
+
+lean_module(
+    name = "Basic",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Order/Ring/Basic.lean",
+    module_name = "Mathlib.Algebra.Order.Ring.Basic",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Order.Ring.Basic"],
+)
+
+lean_module(
+    name = "Canonical",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Order/Ring/Canonical.lean",
+    module_name = "Mathlib.Algebra.Order.Ring.Canonical",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Order.Ring.Canonical"],
+)
+
+lean_module(
+    name = "WithTop",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Order/Ring/WithTop.lean",
+    module_name = "Mathlib.Algebra.Order.Ring.WithTop",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Order.Ring.WithTop"],
+)
+
+lean_module(
+    name = "Int",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Order/Ring/Int.lean",
+    module_name = "Mathlib.Algebra.Order.Ring.Int",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Order.Ring.Int"],
+)
+
+lean_module(
+    name = "Nat",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Order/Ring/Nat.lean",
+    module_name = "Mathlib.Algebra.Order.Ring.Nat",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Order.Ring.Nat"],
+)
+
+lean_module(
+    name = "Cast",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Order/Ring/Cast.lean",
+    module_name = "Mathlib.Algebra.Order.Ring.Cast",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Order.Ring.Cast"],
+)
+
+lean_module(
+    name = "Abs",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Order/Ring/Abs.lean",
+    module_name = "Mathlib.Algebra.Order.Ring.Abs",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Order.Ring.Abs"],
+)
+
+lean_module(
+    name = "Pow",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Order/Ring/Pow.lean",
+    module_name = "Mathlib.Algebra.Order.Ring.Pow",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Order.Ring.Pow"],
+)
+
+lean_module(
+    name = "NNRat",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Order/Ring/NNRat.lean",
+    module_name = "Mathlib.Algebra.Order.Ring.NNRat",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Order.Ring.NNRat"],
+)
+
+lean_module(
+    name = "Interval",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Order/Ring/Interval.lean",
+    module_name = "Mathlib.Algebra.Order.Ring.Interval",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Order.Ring.Interval"],
+)

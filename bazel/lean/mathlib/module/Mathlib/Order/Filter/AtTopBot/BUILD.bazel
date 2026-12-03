@@ -1,0 +1,191 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Defs",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/Filter/AtTopBot/Defs.lean",
+    module_name = "Mathlib.Order.Filter.AtTopBot.Defs",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.Filter.AtTopBot.Defs"],
+)
+
+lean_module(
+    name = "Disjoint",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/Filter/AtTopBot/Disjoint.lean",
+    module_name = "Mathlib.Order.Filter.AtTopBot.Disjoint",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.Filter.AtTopBot.Disjoint"],
+)
+
+lean_module(
+    name = "Map",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/Filter/AtTopBot/Map.lean",
+    module_name = "Mathlib.Order.Filter.AtTopBot.Map",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.Filter.AtTopBot.Map"],
+)
+
+lean_module(
+    name = "Tendsto",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/Filter/AtTopBot/Tendsto.lean",
+    module_name = "Mathlib.Order.Filter.AtTopBot.Tendsto",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.Filter.AtTopBot.Tendsto"],
+)
+
+lean_module(
+    name = "CompleteLattice",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/Filter/AtTopBot/CompleteLattice.lean",
+    module_name = "Mathlib.Order.Filter.AtTopBot.CompleteLattice",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.Filter.AtTopBot.CompleteLattice"],
+)
+
+lean_module(
+    name = "Basic",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/Filter/AtTopBot/Basic.lean",
+    module_name = "Mathlib.Order.Filter.AtTopBot.Basic",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.Filter.AtTopBot.Basic"],
+)
+
+lean_module(
+    name = "Monoid",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/Filter/AtTopBot/Monoid.lean",
+    module_name = "Mathlib.Order.Filter.AtTopBot.Monoid",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.Filter.AtTopBot.Monoid"],
+)
+
+lean_module(
+    name = "Group",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/Filter/AtTopBot/Group.lean",
+    module_name = "Mathlib.Order.Filter.AtTopBot.Group",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.Filter.AtTopBot.Group"],
+)
+
+lean_module(
+    name = "Ring",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/Filter/AtTopBot/Ring.lean",
+    module_name = "Mathlib.Order.Filter.AtTopBot.Ring",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.Filter.AtTopBot.Ring"],
+)
+
+lean_module(
+    name = "Field",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/Filter/AtTopBot/Field.lean",
+    module_name = "Mathlib.Order.Filter.AtTopBot.Field",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.Filter.AtTopBot.Field"],
+)
+
+lean_module(
+    name = "Prod",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/Filter/AtTopBot/Prod.lean",
+    module_name = "Mathlib.Order.Filter.AtTopBot.Prod",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.Filter.AtTopBot.Prod"],
+)
+
+lean_module(
+    name = "ModEq",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/Filter/AtTopBot/ModEq.lean",
+    module_name = "Mathlib.Order.Filter.AtTopBot.ModEq",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.Filter.AtTopBot.ModEq"],
+)
+
+lean_module(
+    name = "BigOperators",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/Filter/AtTopBot/BigOperators.lean",
+    module_name = "Mathlib.Order.Filter.AtTopBot.BigOperators",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.Filter.AtTopBot.BigOperators"],
+)
+
+lean_module(
+    name = "Finite",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/Filter/AtTopBot/Finite.lean",
+    module_name = "Mathlib.Order.Filter.AtTopBot.Finite",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.Filter.AtTopBot.Finite"],
+)
+
+lean_module(
+    name = "Finset",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/Filter/AtTopBot/Finset.lean",
+    module_name = "Mathlib.Order.Filter.AtTopBot.Finset",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.Filter.AtTopBot.Finset"],
+)
+
+lean_module(
+    name = "CountablyGenerated",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/Filter/AtTopBot/CountablyGenerated.lean",
+    module_name = "Mathlib.Order.Filter.AtTopBot.CountablyGenerated",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.Filter.AtTopBot.CountablyGenerated"],
+)
+
+lean_module(
+    name = "Archimedean",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/Filter/AtTopBot/Archimedean.lean",
+    module_name = "Mathlib.Order.Filter.AtTopBot.Archimedean",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.Filter.AtTopBot.Archimedean"],
+)

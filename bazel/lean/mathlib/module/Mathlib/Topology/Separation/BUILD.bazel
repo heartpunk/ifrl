@@ -1,0 +1,48 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "SeparatedNhds",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/Separation/SeparatedNhds.lean",
+    module_name = "Mathlib.Topology.Separation.SeparatedNhds",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.Separation.SeparatedNhds"],
+)
+
+lean_module(
+    name = "Basic",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/Separation/Basic.lean",
+    module_name = "Mathlib.Topology.Separation.Basic",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.Separation.Basic"],
+)
+
+lean_module(
+    name = "Hausdorff",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/Separation/Hausdorff.lean",
+    module_name = "Mathlib.Topology.Separation.Hausdorff",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.Separation.Hausdorff"],
+)
+
+lean_module(
+    name = "Regular",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/Separation/Regular.lean",
+    module_name = "Mathlib.Topology.Separation.Regular",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.Separation.Regular"],
+)

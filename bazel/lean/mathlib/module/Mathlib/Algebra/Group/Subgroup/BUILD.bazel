@@ -1,0 +1,136 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Defs",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Group/Subgroup/Defs.lean",
+    module_name = "Mathlib.Algebra.Group.Subgroup.Defs",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Group.Subgroup.Defs"],
+)
+
+lean_module(
+    name = "MulOpposite",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Group/Subgroup/MulOpposite.lean",
+    module_name = "Mathlib.Algebra.Group.Subgroup.MulOpposite",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Group.Subgroup.MulOpposite"],
+)
+
+lean_module(
+    name = "Lattice",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Group/Subgroup/Lattice.lean",
+    module_name = "Mathlib.Algebra.Group.Subgroup.Lattice",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Group.Subgroup.Lattice"],
+)
+
+lean_module(
+    name = "Map",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Group/Subgroup/Map.lean",
+    module_name = "Mathlib.Algebra.Group.Subgroup.Map",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Group.Subgroup.Map"],
+)
+
+lean_module(
+    name = "Ker",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Group/Subgroup/Ker.lean",
+    module_name = "Mathlib.Algebra.Group.Subgroup.Ker",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Group.Subgroup.Ker"],
+)
+
+lean_module(
+    name = "Basic",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Group/Subgroup/Basic.lean",
+    module_name = "Mathlib.Algebra.Group.Subgroup.Basic",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Group.Subgroup.Basic"],
+)
+
+lean_module(
+    name = "Actions",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Group/Subgroup/Actions.lean",
+    module_name = "Mathlib.Algebra.Group.Subgroup.Actions",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Group.Subgroup.Actions"],
+)
+
+lean_module(
+    name = "MulOppositeLemmas",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Group/Subgroup/MulOppositeLemmas.lean",
+    module_name = "Mathlib.Algebra.Group.Subgroup.MulOppositeLemmas",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Group.Subgroup.MulOppositeLemmas"],
+)
+
+lean_module(
+    name = "Order",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Group/Subgroup/Order.lean",
+    module_name = "Mathlib.Algebra.Group.Subgroup.Order",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Group.Subgroup.Order"],
+)
+
+lean_module(
+    name = "Finsupp",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Group/Subgroup/Finsupp.lean",
+    module_name = "Mathlib.Algebra.Group.Subgroup.Finsupp",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Group.Subgroup.Finsupp"],
+)
+
+lean_module(
+    name = "Pointwise",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Group/Subgroup/Pointwise.lean",
+    module_name = "Mathlib.Algebra.Group.Subgroup.Pointwise",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Group.Subgroup.Pointwise"],
+)
+
+lean_module(
+    name = "Finite",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Group/Subgroup/Finite.lean",
+    module_name = "Mathlib.Algebra.Group.Subgroup.Finite",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Group.Subgroup.Finite"],
+)

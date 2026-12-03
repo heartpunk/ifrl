@@ -1,0 +1,202 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Seminorm",
+    src = "@ifrl_mathlib_source//:Mathlib/Analysis/Normed/Group/Seminorm.lean",
+    module_name = "Mathlib.Analysis.Normed.Group.Seminorm",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Analysis.Normed.Group.Seminorm"],
+)
+
+lean_module(
+    name = "Defs",
+    src = "@ifrl_mathlib_source//:Mathlib/Analysis/Normed/Group/Defs.lean",
+    module_name = "Mathlib.Analysis.Normed.Group.Defs",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Analysis.Normed.Group.Defs"],
+)
+
+lean_module(
+    name = "Basic",
+    src = "@ifrl_mathlib_source//:Mathlib/Analysis/Normed/Group/Basic.lean",
+    module_name = "Mathlib.Analysis.Normed.Group.Basic",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Analysis.Normed.Group.Basic"],
+)
+
+lean_module(
+    name = "Real",
+    src = "@ifrl_mathlib_source//:Mathlib/Analysis/Normed/Group/Real.lean",
+    module_name = "Mathlib.Analysis.Normed.Group.Real",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Analysis.Normed.Group.Real"],
+)
+
+lean_module(
+    name = "Subgroup",
+    src = "@ifrl_mathlib_source//:Mathlib/Analysis/Normed/Group/Subgroup.lean",
+    module_name = "Mathlib.Analysis.Normed.Group.Subgroup",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Analysis.Normed.Group.Subgroup"],
+)
+
+lean_module(
+    name = "Constructions",
+    src = "@ifrl_mathlib_source//:Mathlib/Analysis/Normed/Group/Constructions.lean",
+    module_name = "Mathlib.Analysis.Normed.Group.Constructions",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Analysis.Normed.Group.Constructions"],
+)
+
+lean_module(
+    name = "Int",
+    src = "@ifrl_mathlib_source//:Mathlib/Analysis/Normed/Group/Int.lean",
+    module_name = "Mathlib.Analysis.Normed.Group.Int",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Analysis.Normed.Group.Int"],
+)
+
+lean_module(
+    name = "Rat",
+    src = "@ifrl_mathlib_source//:Mathlib/Analysis/Normed/Group/Rat.lean",
+    module_name = "Mathlib.Analysis.Normed.Group.Rat",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Analysis.Normed.Group.Rat"],
+)
+
+lean_module(
+    name = "Submodule",
+    src = "@ifrl_mathlib_source//:Mathlib/Analysis/Normed/Group/Submodule.lean",
+    module_name = "Mathlib.Analysis.Normed.Group.Submodule",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Analysis.Normed.Group.Submodule"],
+)
+
+lean_module(
+    name = "Continuity",
+    src = "@ifrl_mathlib_source//:Mathlib/Analysis/Normed/Group/Continuity.lean",
+    module_name = "Mathlib.Analysis.Normed.Group.Continuity",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Analysis.Normed.Group.Continuity"],
+)
+
+lean_module(
+    name = "Bounded",
+    src = "@ifrl_mathlib_source//:Mathlib/Analysis/Normed/Group/Bounded.lean",
+    module_name = "Mathlib.Analysis.Normed.Group.Bounded",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Analysis.Normed.Group.Bounded"],
+)
+
+lean_module(
+    name = "Uniform",
+    src = "@ifrl_mathlib_source//:Mathlib/Analysis/Normed/Group/Uniform.lean",
+    module_name = "Mathlib.Analysis.Normed.Group.Uniform",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Analysis.Normed.Group.Uniform"],
+)
+
+lean_module(
+    name = "RadialFunction",
+    src = "@ifrl_mathlib_source//:Mathlib/Analysis/Normed/Group/RadialFunction.lean",
+    module_name = "Mathlib.Analysis.Normed.Group.RadialFunction",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Analysis.Normed.Group.RadialFunction"],
+)
+
+lean_module(
+    name = "Hom",
+    src = "@ifrl_mathlib_source//:Mathlib/Analysis/Normed/Group/Hom.lean",
+    module_name = "Mathlib.Analysis.Normed.Group.Hom",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Analysis.Normed.Group.Hom"],
+)
+
+lean_module(
+    name = "InfiniteSum",
+    src = "@ifrl_mathlib_source//:Mathlib/Analysis/Normed/Group/InfiniteSum.lean",
+    module_name = "Mathlib.Analysis.Normed.Group.InfiniteSum",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Analysis.Normed.Group.InfiniteSum"],
+)
+
+lean_module(
+    name = "Pointwise",
+    src = "@ifrl_mathlib_source//:Mathlib/Analysis/Normed/Group/Pointwise.lean",
+    module_name = "Mathlib.Analysis.Normed.Group.Pointwise",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Analysis.Normed.Group.Pointwise"],
+)
+
+lean_module(
+    name = "Quotient",
+    src = "@ifrl_mathlib_source//:Mathlib/Analysis/Normed/Group/Quotient.lean",
+    module_name = "Mathlib.Analysis.Normed.Group.Quotient",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Analysis.Normed.Group.Quotient"],
+)
+
+lean_module(
+    name = "AddCircle",
+    src = "@ifrl_mathlib_source//:Mathlib/Analysis/Normed/Group/AddCircle.lean",
+    module_name = "Mathlib.Analysis.Normed.Group.AddCircle",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Analysis.Normed.Group.AddCircle"],
+)

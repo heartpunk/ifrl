@@ -1,0 +1,59 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Basic",
+    src = "@ifrl_mathlib_source//:Mathlib/Lean/Meta/Basic.lean",
+    module_name = "Mathlib.Lean.Meta.Basic",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Lean.Meta.Basic"],
+)
+
+lean_module(
+    name = "KAbstractPositions",
+    src = "@ifrl_mathlib_source//:Mathlib/Lean/Meta/KAbstractPositions.lean",
+    module_name = "Mathlib.Lean.Meta.KAbstractPositions",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Lean.Meta.KAbstractPositions"],
+)
+
+lean_module(
+    name = "Simp",
+    src = "@ifrl_mathlib_source//:Mathlib/Lean/Meta/Simp.lean",
+    module_name = "Mathlib.Lean.Meta.Simp",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Lean.Meta.Simp"],
+)
+
+lean_module(
+    name = "CongrTheorems",
+    src = "@ifrl_mathlib_source//:Mathlib/Lean/Meta/CongrTheorems.lean",
+    module_name = "Mathlib.Lean.Meta.CongrTheorems",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Lean.Meta.CongrTheorems"],
+)
+
+lean_module(
+    name = "RefinedDiscrTree",
+    src = "@ifrl_mathlib_source//:Mathlib/Lean/Meta/RefinedDiscrTree.lean",
+    module_name = "Mathlib.Lean.Meta.RefinedDiscrTree",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Lean.Meta.RefinedDiscrTree"],
+)

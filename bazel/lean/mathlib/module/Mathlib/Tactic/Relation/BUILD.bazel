@@ -1,0 +1,15 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Rfl",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/Relation/Rfl.lean",
+    module_name = "Mathlib.Tactic.Relation.Rfl",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.Relation.Rfl"],
+)

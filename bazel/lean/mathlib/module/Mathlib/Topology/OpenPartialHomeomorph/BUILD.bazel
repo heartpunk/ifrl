@@ -1,0 +1,37 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Defs",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/OpenPartialHomeomorph/Defs.lean",
+    module_name = "Mathlib.Topology.OpenPartialHomeomorph.Defs",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.OpenPartialHomeomorph.Defs"],
+)
+
+lean_module(
+    name = "Basic",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/OpenPartialHomeomorph/Basic.lean",
+    module_name = "Mathlib.Topology.OpenPartialHomeomorph.Basic",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.OpenPartialHomeomorph.Basic"],
+)
+
+lean_module(
+    name = "Continuity",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/OpenPartialHomeomorph/Continuity.lean",
+    module_name = "Mathlib.Topology.OpenPartialHomeomorph.Continuity",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.OpenPartialHomeomorph.Continuity"],
+)

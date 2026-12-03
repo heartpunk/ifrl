@@ -1,0 +1,11 @@
+module(name = "ifrl_mathlib")
+
+bazel_dep(name = "ifrl", version = "0.1.0")
+bazel_dep(name = "rules_python", version = "2.5.1")
+local_path_override(module_name = "ifrl", path = "../../../..")
+
+lean = use_extension("@ifrl//bazel/lean:repositories.bzl", "lean_repositories")
+use_repo(lean, "ifrl_aesop", "ifrl_mathlib_source")
+
+batteries = use_extension("@ifrl//bazel/lean:repositories.bzl", "batteries_module")
+use_repo(batteries, "ifrl_batteries")

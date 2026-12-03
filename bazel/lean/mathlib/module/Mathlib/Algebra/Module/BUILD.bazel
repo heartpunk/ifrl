@@ -1,0 +1,191 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Defs",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Module/Defs.lean",
+    module_name = "Mathlib.Algebra.Module.Defs",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Module.Defs"],
+)
+
+lean_module(
+    name = "Prod",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Module/Prod.lean",
+    module_name = "Mathlib.Algebra.Module.Prod",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Module.Prod"],
+)
+
+lean_module(
+    name = "Opposite",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Module/Opposite.lean",
+    module_name = "Mathlib.Algebra.Module.Opposite",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Module.Opposite"],
+)
+
+lean_module(
+    name = "RingHom",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Module/RingHom.lean",
+    module_name = "Mathlib.Algebra.Module.RingHom",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Module.RingHom"],
+)
+
+lean_module(
+    name = "PUnit",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Module/PUnit.lean",
+    module_name = "Mathlib.Algebra.Module.PUnit",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Module.PUnit"],
+)
+
+lean_module(
+    name = "NatInt",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Module/NatInt.lean",
+    module_name = "Mathlib.Algebra.Module.NatInt",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Module.NatInt"],
+)
+
+lean_module(
+    name = "End",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Module/End.lean",
+    module_name = "Mathlib.Algebra.Module.End",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Module.End"],
+)
+
+lean_module(
+    name = "Basic",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Module/Basic.lean",
+    module_name = "Mathlib.Algebra.Module.Basic",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Module.Basic"],
+)
+
+lean_module(
+    name = "Hom",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Module/Hom.lean",
+    module_name = "Mathlib.Algebra.Module.Hom",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Module.Hom"],
+)
+
+lean_module(
+    name = "ULift",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Module/ULift.lean",
+    module_name = "Mathlib.Algebra.Module.ULift",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Module.ULift"],
+)
+
+lean_module(
+    name = "Pi",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Module/Pi.lean",
+    module_name = "Mathlib.Algebra.Module.Pi",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Module.Pi"],
+)
+
+lean_module(
+    name = "FunLike",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Module/FunLike.lean",
+    module_name = "Mathlib.Algebra.Module.FunLike",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Module.FunLike"],
+)
+
+lean_module(
+    name = "Rat",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Module/Rat.lean",
+    module_name = "Mathlib.Algebra.Module.Rat",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Module.Rat"],
+)
+
+lean_module(
+    name = "TransferInstance",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Module/TransferInstance.lean",
+    module_name = "Mathlib.Algebra.Module.TransferInstance",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Module.TransferInstance"],
+)
+
+lean_module(
+    name = "Shrink",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Module/Shrink.lean",
+    module_name = "Mathlib.Algebra.Module.Shrink",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Module.Shrink"],
+)
+
+lean_module(
+    name = "BigOperators",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Module/BigOperators.lean",
+    module_name = "Mathlib.Algebra.Module.BigOperators",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Module.BigOperators"],
+)
+
+lean_module(
+    name = "Projective",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Module/Projective.lean",
+    module_name = "Mathlib.Algebra.Module.Projective",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Module.Projective"],
+)

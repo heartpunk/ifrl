@@ -1,0 +1,92 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Defs",
+    src = "@ifrl_mathlib_source//:Mathlib/SetTheory/Cardinal/Defs.lean",
+    module_name = "Mathlib.SetTheory.Cardinal.Defs",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.SetTheory.Cardinal.Defs"],
+)
+
+lean_module(
+    name = "SchroederBernstein",
+    src = "@ifrl_mathlib_source//:Mathlib/SetTheory/Cardinal/SchroederBernstein.lean",
+    module_name = "Mathlib.SetTheory.Cardinal.SchroederBernstein",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.SetTheory.Cardinal.SchroederBernstein"],
+)
+
+lean_module(
+    name = "Order",
+    src = "@ifrl_mathlib_source//:Mathlib/SetTheory/Cardinal/Order.lean",
+    module_name = "Mathlib.SetTheory.Cardinal.Order",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.SetTheory.Cardinal.Order"],
+)
+
+lean_module(
+    name = "Basic",
+    src = "@ifrl_mathlib_source//:Mathlib/SetTheory/Cardinal/Basic.lean",
+    module_name = "Mathlib.SetTheory.Cardinal.Basic",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.SetTheory.Cardinal.Basic"],
+)
+
+lean_module(
+    name = "ENat",
+    src = "@ifrl_mathlib_source//:Mathlib/SetTheory/Cardinal/ENat.lean",
+    module_name = "Mathlib.SetTheory.Cardinal.ENat",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.SetTheory.Cardinal.ENat"],
+)
+
+lean_module(
+    name = "ToNat",
+    src = "@ifrl_mathlib_source//:Mathlib/SetTheory/Cardinal/ToNat.lean",
+    module_name = "Mathlib.SetTheory.Cardinal.ToNat",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.SetTheory.Cardinal.ToNat"],
+)
+
+lean_module(
+    name = "Finite",
+    src = "@ifrl_mathlib_source//:Mathlib/SetTheory/Cardinal/Finite.lean",
+    module_name = "Mathlib.SetTheory.Cardinal.Finite",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.SetTheory.Cardinal.Finite"],
+)
+
+lean_module(
+    name = "NatCard",
+    src = "@ifrl_mathlib_source//:Mathlib/SetTheory/Cardinal/NatCard.lean",
+    module_name = "Mathlib.SetTheory.Cardinal.NatCard",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.SetTheory.Cardinal.NatCard"],
+)

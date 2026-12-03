@@ -1,0 +1,37 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Basic",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/BoundedOrder/Basic.lean",
+    module_name = "Mathlib.Order.BoundedOrder.Basic",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.BoundedOrder.Basic"],
+)
+
+lean_module(
+    name = "Monotone",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/BoundedOrder/Monotone.lean",
+    module_name = "Mathlib.Order.BoundedOrder.Monotone",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.BoundedOrder.Monotone"],
+)
+
+lean_module(
+    name = "Lattice",
+    src = "@ifrl_mathlib_source//:Mathlib/Order/BoundedOrder/Lattice.lean",
+    module_name = "Mathlib.Order.BoundedOrder.Lattice",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Order.BoundedOrder.Lattice"],
+)

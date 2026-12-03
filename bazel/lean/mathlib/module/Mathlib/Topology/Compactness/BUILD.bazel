@@ -1,0 +1,70 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Compact",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/Compactness/Compact.lean",
+    module_name = "Mathlib.Topology.Compactness.Compact",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.Compactness.Compact"],
+)
+
+lean_module(
+    name = "LocallyCompact",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/Compactness/LocallyCompact.lean",
+    module_name = "Mathlib.Topology.Compactness.LocallyCompact",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.Compactness.LocallyCompact"],
+)
+
+lean_module(
+    name = "LocallyFinite",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/Compactness/LocallyFinite.lean",
+    module_name = "Mathlib.Topology.Compactness.LocallyFinite",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.Compactness.LocallyFinite"],
+)
+
+lean_module(
+    name = "Bases",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/Compactness/Bases.lean",
+    module_name = "Mathlib.Topology.Compactness.Bases",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.Compactness.Bases"],
+)
+
+lean_module(
+    name = "SigmaCompact",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/Compactness/SigmaCompact.lean",
+    module_name = "Mathlib.Topology.Compactness.SigmaCompact",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.Compactness.SigmaCompact"],
+)
+
+lean_module(
+    name = "Lindelof",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/Compactness/Lindelof.lean",
+    module_name = "Mathlib.Topology.Compactness.Lindelof",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.Compactness.Lindelof"],
+)

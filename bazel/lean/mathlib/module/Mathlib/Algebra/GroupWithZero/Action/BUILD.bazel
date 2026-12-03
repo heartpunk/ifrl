@@ -1,0 +1,125 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Defs",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/GroupWithZero/Action/Defs.lean",
+    module_name = "Mathlib.Algebra.GroupWithZero.Action.Defs",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.GroupWithZero.Action.Defs"],
+)
+
+lean_module(
+    name = "Opposite",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/GroupWithZero/Action/Opposite.lean",
+    module_name = "Mathlib.Algebra.GroupWithZero.Action.Opposite",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.GroupWithZero.Action.Opposite"],
+)
+
+lean_module(
+    name = "Hom",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/GroupWithZero/Action/Hom.lean",
+    module_name = "Mathlib.Algebra.GroupWithZero.Action.Hom",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.GroupWithZero.Action.Hom"],
+)
+
+lean_module(
+    name = "Regular",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/GroupWithZero/Action/Regular.lean",
+    module_name = "Mathlib.Algebra.GroupWithZero.Action.Regular",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.GroupWithZero.Action.Regular"],
+)
+
+lean_module(
+    name = "Units",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/GroupWithZero/Action/Units.lean",
+    module_name = "Mathlib.Algebra.GroupWithZero.Action.Units",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.GroupWithZero.Action.Units"],
+)
+
+lean_module(
+    name = "End",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/GroupWithZero/Action/End.lean",
+    module_name = "Mathlib.Algebra.GroupWithZero.Action.End",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.GroupWithZero.Action.End"],
+)
+
+lean_module(
+    name = "Prod",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/GroupWithZero/Action/Prod.lean",
+    module_name = "Mathlib.Algebra.GroupWithZero.Action.Prod",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.GroupWithZero.Action.Prod"],
+)
+
+lean_module(
+    name = "Pi",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/GroupWithZero/Action/Pi.lean",
+    module_name = "Mathlib.Algebra.GroupWithZero.Action.Pi",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.GroupWithZero.Action.Pi"],
+)
+
+lean_module(
+    name = "FunLike",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/GroupWithZero/Action/FunLike.lean",
+    module_name = "Mathlib.Algebra.GroupWithZero.Action.FunLike",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.GroupWithZero.Action.FunLike"],
+)
+
+lean_module(
+    name = "Basic",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/GroupWithZero/Action/Basic.lean",
+    module_name = "Mathlib.Algebra.GroupWithZero.Action.Basic",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.GroupWithZero.Action.Basic"],
+)
+
+lean_module(
+    name = "TransferInstance",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/GroupWithZero/Action/TransferInstance.lean",
+    module_name = "Mathlib.Algebra.GroupWithZero.Action.TransferInstance",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.GroupWithZero.Action.TransferInstance"],
+)

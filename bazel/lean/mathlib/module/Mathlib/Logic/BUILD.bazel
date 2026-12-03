@@ -1,0 +1,48 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "OpClass",
+    src = "@ifrl_mathlib_source//:Mathlib/Logic/OpClass.lean",
+    module_name = "Mathlib.Logic.OpClass",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Logic.OpClass"],
+)
+
+lean_module(
+    name = "Relator",
+    src = "@ifrl_mathlib_source//:Mathlib/Logic/Relator.lean",
+    module_name = "Mathlib.Logic.Relator",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Logic.Relator"],
+)
+
+lean_module(
+    name = "Relation",
+    src = "@ifrl_mathlib_source//:Mathlib/Logic/Relation.lean",
+    module_name = "Mathlib.Logic.Relation",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Logic.Relation"],
+)
+
+lean_module(
+    name = "Pairwise",
+    src = "@ifrl_mathlib_source//:Mathlib/Logic/Pairwise.lean",
+    module_name = "Mathlib.Logic.Pairwise",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Logic.Pairwise"],
+)

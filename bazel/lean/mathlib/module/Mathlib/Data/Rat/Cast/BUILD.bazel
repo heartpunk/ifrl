@@ -1,0 +1,48 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Defs",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Rat/Cast/Defs.lean",
+    module_name = "Mathlib.Data.Rat.Cast.Defs",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Rat.Cast.Defs"],
+)
+
+lean_module(
+    name = "CharZero",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Rat/Cast/CharZero.lean",
+    module_name = "Mathlib.Data.Rat.Cast.CharZero",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Rat.Cast.CharZero"],
+)
+
+lean_module(
+    name = "Order",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Rat/Cast/Order.lean",
+    module_name = "Mathlib.Data.Rat.Cast.Order",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Rat.Cast.Order"],
+)
+
+lean_module(
+    name = "Lemmas",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Rat/Cast/Lemmas.lean",
+    module_name = "Mathlib.Data.Rat.Cast.Lemmas",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Rat.Cast.Lemmas"],
+)

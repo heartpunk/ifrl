@@ -1,0 +1,136 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Option",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/BigOperators/Option.lean",
+    module_name = "Mathlib.Algebra.BigOperators.Option",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.BigOperators.Option"],
+)
+
+lean_module(
+    name = "RingEquiv",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/BigOperators/RingEquiv.lean",
+    module_name = "Mathlib.Algebra.BigOperators.RingEquiv",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.BigOperators.RingEquiv"],
+)
+
+lean_module(
+    name = "NatAntidiagonal",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/BigOperators/NatAntidiagonal.lean",
+    module_name = "Mathlib.Algebra.BigOperators.NatAntidiagonal",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.BigOperators.NatAntidiagonal"],
+)
+
+lean_module(
+    name = "Pi",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/BigOperators/Pi.lean",
+    module_name = "Mathlib.Algebra.BigOperators.Pi",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.BigOperators.Pi"],
+)
+
+lean_module(
+    name = "WithTop",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/BigOperators/WithTop.lean",
+    module_name = "Mathlib.Algebra.BigOperators.WithTop",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.BigOperators.WithTop"],
+)
+
+lean_module(
+    name = "Intervals",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/BigOperators/Intervals.lean",
+    module_name = "Mathlib.Algebra.BigOperators.Intervals",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.BigOperators.Intervals"],
+)
+
+lean_module(
+    name = "Fin",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/BigOperators/Fin.lean",
+    module_name = "Mathlib.Algebra.BigOperators.Fin",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.BigOperators.Fin"],
+)
+
+lean_module(
+    name = "Associated",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/BigOperators/Associated.lean",
+    module_name = "Mathlib.Algebra.BigOperators.Associated",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.BigOperators.Associated"],
+)
+
+lean_module(
+    name = "Module",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/BigOperators/Module.lean",
+    module_name = "Mathlib.Algebra.BigOperators.Module",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.BigOperators.Module"],
+)
+
+lean_module(
+    name = "Finprod",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/BigOperators/Finprod.lean",
+    module_name = "Mathlib.Algebra.BigOperators.Finprod",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.BigOperators.Finprod"],
+)
+
+lean_module(
+    name = "Balance",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/BigOperators/Balance.lean",
+    module_name = "Mathlib.Algebra.BigOperators.Balance",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.BigOperators.Balance"],
+)
+
+lean_module(
+    name = "Expect",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/BigOperators/Expect.lean",
+    module_name = "Mathlib.Algebra.BigOperators.Expect",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.BigOperators.Expect"],
+)

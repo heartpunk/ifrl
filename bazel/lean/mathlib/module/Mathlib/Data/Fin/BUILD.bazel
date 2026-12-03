@@ -1,0 +1,59 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Basic",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Fin/Basic.lean",
+    module_name = "Mathlib.Data.Fin.Basic",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Fin.Basic"],
+)
+
+lean_module(
+    name = "SuccPred",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Fin/SuccPred.lean",
+    module_name = "Mathlib.Data.Fin.SuccPred",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Fin.SuccPred"],
+)
+
+lean_module(
+    name = "Rev",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Fin/Rev.lean",
+    module_name = "Mathlib.Data.Fin.Rev",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Fin.Rev"],
+)
+
+lean_module(
+    name = "Embedding",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Fin/Embedding.lean",
+    module_name = "Mathlib.Data.Fin.Embedding",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Fin.Embedding"],
+)
+
+lean_module(
+    name = "VecNotation",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Fin/VecNotation.lean",
+    module_name = "Mathlib.Data.Fin.VecNotation",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Fin.VecNotation"],
+)

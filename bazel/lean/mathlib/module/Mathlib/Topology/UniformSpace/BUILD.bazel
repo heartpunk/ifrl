@@ -1,0 +1,224 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Defs",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/UniformSpace/Defs.lean",
+    module_name = "Mathlib.Topology.UniformSpace.Defs",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.UniformSpace.Defs"],
+)
+
+lean_module(
+    name = "OfFun",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/UniformSpace/OfFun.lean",
+    module_name = "Mathlib.Topology.UniformSpace.OfFun",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.UniformSpace.OfFun"],
+)
+
+lean_module(
+    name = "Basic",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/UniformSpace/Basic.lean",
+    module_name = "Mathlib.Topology.UniformSpace.Basic",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.UniformSpace.Basic"],
+)
+
+lean_module(
+    name = "DiscreteUniformity",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/UniformSpace/DiscreteUniformity.lean",
+    module_name = "Mathlib.Topology.UniformSpace.DiscreteUniformity",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.UniformSpace.DiscreteUniformity"],
+)
+
+lean_module(
+    name = "Compact",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/UniformSpace/Compact.lean",
+    module_name = "Mathlib.Topology.UniformSpace.Compact",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.UniformSpace.Compact"],
+)
+
+lean_module(
+    name = "Separation",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/UniformSpace/Separation.lean",
+    module_name = "Mathlib.Topology.UniformSpace.Separation",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.UniformSpace.Separation"],
+)
+
+lean_module(
+    name = "Cauchy",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/UniformSpace/Cauchy.lean",
+    module_name = "Mathlib.Topology.UniformSpace.Cauchy",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.UniformSpace.Cauchy"],
+)
+
+lean_module(
+    name = "UniformConvergence",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/UniformSpace/UniformConvergence.lean",
+    module_name = "Mathlib.Topology.UniformSpace.UniformConvergence",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.UniformSpace.UniformConvergence"],
+)
+
+lean_module(
+    name = "LocallyUniformConvergence",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/UniformSpace/LocallyUniformConvergence.lean",
+    module_name = "Mathlib.Topology.UniformSpace.LocallyUniformConvergence",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.UniformSpace.LocallyUniformConvergence"],
+)
+
+lean_module(
+    name = "UniformEmbedding",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/UniformSpace/UniformEmbedding.lean",
+    module_name = "Mathlib.Topology.UniformSpace.UniformEmbedding",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.UniformSpace.UniformEmbedding"],
+)
+
+lean_module(
+    name = "CompleteSeparated",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/UniformSpace/CompleteSeparated.lean",
+    module_name = "Mathlib.Topology.UniformSpace.CompleteSeparated",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.UniformSpace.CompleteSeparated"],
+)
+
+lean_module(
+    name = "Pi",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/UniformSpace/Pi.lean",
+    module_name = "Mathlib.Topology.UniformSpace.Pi",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.UniformSpace.Pi"],
+)
+
+lean_module(
+    name = "UniformApproximation",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/UniformSpace/UniformApproximation.lean",
+    module_name = "Mathlib.Topology.UniformSpace.UniformApproximation",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.UniformSpace.UniformApproximation"],
+)
+
+lean_module(
+    name = "Equiv",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/UniformSpace/Equiv.lean",
+    module_name = "Mathlib.Topology.UniformSpace.Equiv",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.UniformSpace.Equiv"],
+)
+
+lean_module(
+    name = "AbstractCompletion",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/UniformSpace/AbstractCompletion.lean",
+    module_name = "Mathlib.Topology.UniformSpace.AbstractCompletion",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.UniformSpace.AbstractCompletion"],
+)
+
+lean_module(
+    name = "Completion",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/UniformSpace/Completion.lean",
+    module_name = "Mathlib.Topology.UniformSpace.Completion",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.UniformSpace.Completion"],
+)
+
+lean_module(
+    name = "UniformConvergenceTopology",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/UniformSpace/UniformConvergenceTopology.lean",
+    module_name = "Mathlib.Topology.UniformSpace.UniformConvergenceTopology",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.UniformSpace.UniformConvergenceTopology"],
+)
+
+lean_module(
+    name = "Equicontinuity",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/UniformSpace/Equicontinuity.lean",
+    module_name = "Mathlib.Topology.UniformSpace.Equicontinuity",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.UniformSpace.Equicontinuity"],
+)
+
+lean_module(
+    name = "HeineCantor",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/UniformSpace/HeineCantor.lean",
+    module_name = "Mathlib.Topology.UniformSpace.HeineCantor",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.UniformSpace.HeineCantor"],
+)
+
+lean_module(
+    name = "Real",
+    src = "@ifrl_mathlib_source//:Mathlib/Topology/UniformSpace/Real.lean",
+    module_name = "Mathlib.Topology.UniformSpace.Real",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Topology.UniformSpace.Real"],
+)

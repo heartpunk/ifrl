@@ -1,0 +1,48 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Defs",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Nat/Prime/Defs.lean",
+    module_name = "Mathlib.Data.Nat.Prime.Defs",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Nat.Prime.Defs"],
+)
+
+lean_module(
+    name = "Infinite",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Nat/Prime/Infinite.lean",
+    module_name = "Mathlib.Data.Nat.Prime.Infinite",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Nat.Prime.Infinite"],
+)
+
+lean_module(
+    name = "Basic",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Nat/Prime/Basic.lean",
+    module_name = "Mathlib.Data.Nat.Prime.Basic",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Nat.Prime.Basic"],
+)
+
+lean_module(
+    name = "Pow",
+    src = "@ifrl_mathlib_source//:Mathlib/Data/Nat/Prime/Pow.lean",
+    module_name = "Mathlib.Data.Nat.Prime.Pow",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Data.Nat.Prime.Pow"],
+)

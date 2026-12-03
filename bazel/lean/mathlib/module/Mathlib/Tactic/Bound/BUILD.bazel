@@ -1,0 +1,26 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Init",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/Bound/Init.lean",
+    module_name = "Mathlib.Tactic.Bound.Init",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.Bound.Init"],
+)
+
+lean_module(
+    name = "Attribute",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/Bound/Attribute.lean",
+    module_name = "Mathlib.Tactic.Bound.Attribute",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Tactic.Bound.Attribute"],
+)

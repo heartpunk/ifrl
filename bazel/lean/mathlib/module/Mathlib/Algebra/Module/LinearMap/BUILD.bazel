@@ -1,0 +1,59 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Defs",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Module/LinearMap/Defs.lean",
+    module_name = "Mathlib.Algebra.Module.LinearMap.Defs",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Module.LinearMap.Defs"],
+)
+
+lean_module(
+    name = "End",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Module/LinearMap/End.lean",
+    module_name = "Mathlib.Algebra.Module.LinearMap.End",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Module.LinearMap.End"],
+)
+
+lean_module(
+    name = "Star",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Module/LinearMap/Star.lean",
+    module_name = "Mathlib.Algebra.Module.LinearMap.Star",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Module.LinearMap.Star"],
+)
+
+lean_module(
+    name = "Basic",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Module/LinearMap/Basic.lean",
+    module_name = "Mathlib.Algebra.Module.LinearMap.Basic",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Module.LinearMap.Basic"],
+)
+
+lean_module(
+    name = "DivisionRing",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Module/LinearMap/DivisionRing.lean",
+    module_name = "Mathlib.Algebra.Module.LinearMap.DivisionRing",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Module.LinearMap.DivisionRing"],
+)

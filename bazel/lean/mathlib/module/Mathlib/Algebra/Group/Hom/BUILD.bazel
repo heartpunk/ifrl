@@ -1,0 +1,59 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Defs",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Group/Hom/Defs.lean",
+    module_name = "Mathlib.Algebra.Group.Hom.Defs",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Group.Hom.Defs"],
+)
+
+lean_module(
+    name = "CompTypeclasses",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Group/Hom/CompTypeclasses.lean",
+    module_name = "Mathlib.Algebra.Group.Hom.CompTypeclasses",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Group.Hom.CompTypeclasses"],
+)
+
+lean_module(
+    name = "Basic",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Group/Hom/Basic.lean",
+    module_name = "Mathlib.Algebra.Group.Hom.Basic",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Group.Hom.Basic"],
+)
+
+lean_module(
+    name = "Instances",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Group/Hom/Instances.lean",
+    module_name = "Mathlib.Algebra.Group.Hom.Instances",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Group.Hom.Instances"],
+)
+
+lean_module(
+    name = "End",
+    src = "@ifrl_mathlib_source//:Mathlib/Algebra/Group/Hom/End.lean",
+    module_name = "Mathlib.Algebra.Group.Hom.End",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Algebra.Group.Hom.End"],
+)

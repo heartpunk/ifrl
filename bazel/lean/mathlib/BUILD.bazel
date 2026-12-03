@@ -1,0 +1,7 @@
+exports_files(["source.BUILD.bazel"])
+
+alias(
+    name = "mathlib",
+    actual = "@ifrl_mathlib//:recorded",
+    visibility = ["//visibility:public"],
+)

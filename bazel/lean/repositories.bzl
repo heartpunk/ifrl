@@ -158,6 +158,15 @@ def _lean_repositories(ctx):
         type = "tar.gz",
         build_file = Label("//bazel/lean/floatlib:source.BUILD.bazel"),
     )
+    mathlib = revisions["mathlib"]
+    http_archive(
+        name = "ifrl_mathlib_source",
+        url = "https://codeload.github.com/leanprover-community/mathlib4/tar.gz/" + mathlib,
+        sha256 = "0fe05bcc667f0b0dbcd7e7e10f4614a474eb6715bac250182d0281bb7c9c876f",
+        strip_prefix = "mathlib4-" + mathlib,
+        type = "tar.gz",
+        build_file = Label("//bazel/lean/mathlib:source.BUILD.bazel"),
+    )
     _tools_repository(name = "ifrl_lean_tools")
     _artifact_repository(name = "ifrl_lean_artifacts")
     return ctx.extension_metadata(reproducible = True)
@@ -177,3 +186,10 @@ def _batteries_module(ctx):
     return ctx.extension_metadata(reproducible = True)
 
 batteries_module = module_extension(implementation = _batteries_module)
+
+def _mathlib_module(ctx):
+    parent = ctx.path(Label("//bazel/lean/mathlib:source.BUILD.bazel")).dirname
+    local_repository(name = "ifrl_mathlib", path = str(parent.get_child("module")))
+    return ctx.extension_metadata(reproducible = True)
+
+mathlib_module = module_extension(implementation = _mathlib_module)

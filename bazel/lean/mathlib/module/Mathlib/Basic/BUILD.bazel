@@ -1,0 +1,81 @@
+load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "ExistsUnique",
+    src = "@ifrl_mathlib_source//:Mathlib/Basic/ExistsUnique.lean",
+    module_name = "Mathlib.Basic.ExistsUnique",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Basic.ExistsUnique"],
+)
+
+lean_module(
+    name = "Nonempty",
+    src = "@ifrl_mathlib_source//:Mathlib/Basic/Nonempty.lean",
+    module_name = "Mathlib.Basic.Nonempty",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Basic.Nonempty"],
+)
+
+lean_module(
+    name = "SProd",
+    src = "@ifrl_mathlib_source//:Mathlib/Basic/SProd.lean",
+    module_name = "Mathlib.Basic.SProd",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Basic.SProd"],
+)
+
+lean_module(
+    name = "Unique",
+    src = "@ifrl_mathlib_source//:Mathlib/Basic/Unique.lean",
+    module_name = "Mathlib.Basic.Unique",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Basic.Unique"],
+)
+
+lean_module(
+    name = "UnivLE",
+    src = "@ifrl_mathlib_source//:Mathlib/Basic/UnivLE.lean",
+    module_name = "Mathlib.Basic.UnivLE",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Basic.UnivLE"],
+)
+
+lean_module(
+    name = "Rel",
+    src = "@ifrl_mathlib_source//:Mathlib/Basic/Rel.lean",
+    module_name = "Mathlib.Basic.Rel",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Basic.Rel"],
+)
+
+lean_module(
+    name = "Denumerable",
+    src = "@ifrl_mathlib_source//:Mathlib/Basic/Denumerable.lean",
+    module_name = "Mathlib.Basic.Denumerable",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = MATHLIB_IMPORTS["Mathlib.Basic.Denumerable"],
+)
