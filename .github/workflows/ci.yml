@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: read
+  id-token: write
 
 concurrency:
   group: ci-${{ github.event.pull_request.number || github.ref }}
@@ -28,30 +29,27 @@ jobs:
       - uses: cachix/cachix-action@38b082610b782e7e93e209c35fd730d399dee866 # v17
         with:
           name: ifrl
-          authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
-      - name: Require Cachix write token for repository builds
-        if: >-
-          (github.event_name == 'push' && github.ref == 'refs/heads/main') ||
-          (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository)
-        env:
-          CACHIX_AUTH_TOKEN: ${{ secrets.CACHIX_AUTH_TOKEN }}
-        run: |
-          if [[ -z "$CACHIX_AUTH_TOKEN" ]]; then
-            echo '::error::CACHIX_AUTH_TOKEN is required to publish the IFRL cache.'
-            exit 1
-          fi
+          skipPush: true
+      - uses: ./.github/actions/fleet-cache-read
+        if: github.repository == 'heartpunk/ifrl' && github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.ATTIC_CI_ENABLED == 'true'
+        with:
+          client-id: ${{ vars.ATTIC_TS_CLIENT_ID }}
+          audience: ${{ vars.ATTIC_TS_AUDIENCE }}
+          public-key: ${{ vars.ATTIC_PUBLIC_KEY }}
       - name: Use HTTPS for public GitHub flake inputs
         run: |
           git config --global --add url.https://github.com/.insteadOf ssh://git@github.com/
           git config --global --add url.https://github.com/.insteadOf git@github.com:
       - name: Build the pinned development shell
-        run: nix develop .#default --no-write-lock-file --command true
+        run: |
+          mkdir -p "$RUNNER_TEMP/fleet-roots"
+          nix develop .#default --profile "$RUNNER_TEMP/fleet-roots/default" --no-write-lock-file --command true
       - name: Check Python source syntax
         run: nix develop .#default --no-write-lock-file --command python3 -m compileall -q python
 
       - name: Check the shared Angr runtime
         run: |
-          angr_python="$(nix build .#angr-python --no-link --print-out-paths --no-write-lock-file)"
+          angr_python="$(nix build .#angr-python --profile "$RUNNER_TEMP/fleet-roots/angr-python" --print-out-paths --no-write-lock-file)"
           "$angr_python/bin/python" tests/angr_pclmul.py
           "$angr_python/bin/python" tests/angr_cmpxchg.py
           "$angr_python/bin/python" tests/angr_rotate_through_carry.py
@@ -65,3 +63,11 @@ jobs:
 
       - name: Check the mutation Python environment
         run: nix develop .#default --no-write-lock-file --command bash ci/mutation-python-smoke.sh
+
+      - uses: ./.github/actions/fleet-cache-publish
+        if: github.repository == 'heartpunk/ifrl' && github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.ATTIC_CI_ENABLED == 'true'
+        with:
+          roots-directory: ${{ runner.temp }}/fleet-roots
+          attic-token: ${{ secrets.ATTIC_PUSH_TOKEN }}
+          cachix-name: ifrl
+          cachix-token: ${{ secrets.CACHIX_AUTH_TOKEN }}

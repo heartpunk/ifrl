@@ -53,6 +53,7 @@ jobs:
       - uses: cachix/cachix-action@38b082610b782e7e93e209c35fd730d399dee866 # v17
         with:
           name: ifrl
+          extraPullNames: ayxg,wruh,utem
           skipPush: true
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         if: inputs.check-comparator && (github.event.pull_request.base.sha || github.event.before)
