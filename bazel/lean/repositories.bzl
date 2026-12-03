@@ -21,10 +21,9 @@ def _check_lean(ctx, lean):
 
 def _tools(ctx):
     lean = _nix_tool(ctx, "lean")
-    python = _nix_tool(ctx, "python3")
     _check_lean(ctx, lean)
     ctx.file("BUILD.bazel", "")
-    ctx.file("tools.bzl", "LEAN = {}\nPYTHON = {}\n".format(repr(lean), repr(python)))
+    ctx.file("tools.bzl", "LEAN = {}\n".format(repr(lean)))
 
 _tools_repository = repository_rule(implementation = _tools, configure = True, local = True)
 
@@ -67,10 +66,8 @@ def _artifacts(ctx):
             if directory.exists:
                 ctx.symlink(directory, "lib/" + package)
 
-    ctx.file("roots", "\n".join(sorted([p.basename for p in ctx.path("lib").readdir()])) + "\n")
     ctx.file("BUILD.bazel", """\
 package(default_visibility = ["//visibility:public"])
-exports_files(["roots"])
 filegroup(
     name = "artifacts",
     srcs = glob(["lib/**/*.olean", "lib/**/*.olean.*", "lib/**/*.ir", "lib/**/*.ir.sig"], allow_empty = False),

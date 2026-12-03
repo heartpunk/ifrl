@@ -1,99 +1,87 @@
-"""Compile ordinary Lake module facets and run Lean audits."""
+"""Bazel actions for ordinary Lean module artifacts."""
 
-load("@ifrl_lean_tools//:tools.bzl", "LEAN", "PYTHON")
+load("@ifrl_lean_tools//:tools.bzl", "LEAN")
 
-LeanModuleInfo = provider(fields = ["name", "products"])
+LeanModuleInfo = provider(fields = ["name", "olean", "server", "ir_sig", "ir"])
 
-_PARTITIONS = [".olean", ".olean.server", ".olean.private", ".ir.sig", ".ir"]
+def _module(ctx):
+    name = ctx.attr.module_name
+    source = ctx.file.src
+    module_source = name.replace(".", "/") + ".lean"
+    if not source.path.endswith(module_source):
+        fail("Source path does not match Lean module " + name)
+    root = source.path[:-len(module_source)] or "."
 
-def _run(ctx, module, outputs):
-    args = ctx.actions.args()
-    args.use_param_file("@%s", use_always = True)
-    args.set_param_file_format("multiline")
-    args.add(LEAN)
-    args.add(ctx.file.src)
-    args.add(module)
-    args.add(ctx.attr.setup)
-    args.add(outputs[0])
-    args.add(ctx.file.roots.path if ctx.file.roots else "")
-    args.add_all(ctx.attr.flags, before_each = "--flag")
+    olean = ctx.actions.declare_file(ctx.label.name + ".olean")
+    server = ctx.actions.declare_file(ctx.label.name + ".olean.server")
+    private = ctx.actions.declare_file(ctx.label.name + ".olean.private")
+    ir_sig = ctx.actions.declare_file(ctx.label.name + ".ir.sig")
+    ir = ctx.actions.declare_file(ctx.label.name + ".ir")
+    outputs = [olean, server, private, ir_sig, ir]
 
+    imports = {}
     partitions = []
     for dep in ctx.attr.deps:
         info = dep[LeanModuleInfo]
-        args.add("--dep")
-        args.add(info.name)
-        args.add_all(info.products)
-        partitions.extend(info.products if not module else [info.products[index] for index in [0, 1, 3, 4]])
+        imports[info.name] = [[info.olean.path, info.server.path], [info.ir_sig.path, info.ir.path]]
+        partitions.extend([info.olean, info.server, info.ir_sig, info.ir])
 
+    external = ctx.files.artifacts
+    roots = {}
+    for artifact in external:
+        prefix, relative = artifact.path.split("/lib/", 1)
+        roots[prefix + "/lib/" + relative.split("/", 1)[0]] = True
+
+    setup = ctx.actions.declare_file(ctx.label.name + ".setup.json")
+    ctx.actions.write(setup, json.encode({
+        "name": name,
+        "package": ctx.attr.package_name,
+        "isModule": True,
+        "options": json.decode(ctx.attr.options),
+        "plugins": [],
+        "dynlibs": [],
+        "importArts": imports,
+    }))
+
+    args = ctx.actions.args()
+    args.add_all(ctx.attr.flags)
+    args.add("--root", root)
+    args.add("--setup", setup)
+    args.add("-o", olean)
+    args.add(source)
     ctx.actions.run(
-        executable = PYTHON,
-        arguments = [ctx.file._compiler.path, args],
-        inputs = depset(
-            direct = [ctx.file.src, ctx.file._compiler] + partitions + ([ctx.file.roots] if ctx.file.roots else []),
-            transitive = [ctx.attr.artifacts[DefaultInfo].files] if ctx.attr.artifacts else [],
-        ),
+        executable = LEAN,
+        arguments = [args],
+        inputs = depset([source, setup] + partitions + external),
         outputs = outputs,
-        mnemonic = "LeanModule" if module else "LeanAudit",
-        progress_message = "Compiling " + module if module else "Checking " + str(ctx.label),
+        env = {"LEAN_PATH": ":".join(sorted(roots))},
+        mnemonic = "LeanModule",
+        progress_message = "Compiling " + name,
         execution_requirements = {"no-remote": "1"},
     )
-
-def _module(ctx):
-    products = [ctx.actions.declare_file(ctx.label.name + suffix) for suffix in _PARTITIONS]
-    _run(ctx, ctx.attr.module_name, products)
     return [
-        DefaultInfo(files = depset(products)),
-        LeanModuleInfo(name = ctx.attr.module_name, products = products),
+        DefaultInfo(files = depset(outputs)),
+        LeanModuleInfo(name = name, olean = olean, server = server, ir_sig = ir_sig, ir = ir),
     ]
-
-def _audit(ctx):
-    output = ctx.actions.declare_file(ctx.label.name + ".stdout")
-    _run(ctx, "", [output])
-    return [DefaultInfo(files = depset([output]))]
-
-_attrs = {
-    "src": attr.label(mandatory = True, allow_single_file = [".lean"]),
-    "deps": attr.label_list(providers = [LeanModuleInfo]),
-    "flags": attr.string_list(),
-    "setup": attr.string(),
-    "roots": attr.label(allow_single_file = True),
-    "artifacts": attr.label(),
-    "_compiler": attr.label(default = "//bazel/lean:compile.py", allow_single_file = True),
-}
 
 _module_rule = rule(
     implementation = _module,
-    attrs = dict(_attrs, module_name = attr.string(mandatory = True)),
+    attrs = {
+        "src": attr.label(mandatory = True, allow_single_file = [".lean"]),
+        "module_name": attr.string(mandatory = True),
+        "package_name": attr.string(mandatory = True),
+        "options": attr.string(mandatory = True),
+        "deps": attr.label_list(providers = [LeanModuleInfo]),
+        "flags": attr.string_list(),
+        "artifacts": attr.label(),
+    },
 )
 
-_audit_rule = rule(implementation = _audit, attrs = _attrs)
-
-def _external(enabled):
-    if not enabled:
-        return {}
-    return {
-        "artifacts": Label("@ifrl_lean_artifacts//:artifacts"),
-        "roots": Label("@ifrl_lean_artifacts//:roots"),
-    }
-
-def lean_module(name, module_name, package_name, options = {}, external = False, **kwargs):
-    """Build the five imported partitions of a Lean module."""
-    setup = {
-        "name": module_name,
-        "package": package_name,
-        "isModule": True,
-        "options": options,
-        "plugins": [],
-        "dynlibs": [],
-    }
+def lean_module(name, options = {}, external = False, **kwargs):
+    """Build one module with the imports and compiler options resolved by Lake."""
     _module_rule(
         name = name,
-        module_name = module_name,
-        setup = json.encode(setup),
-        **dict(kwargs, **_external(external))
+        options = json.encode(options),
+        artifacts = Label("@ifrl_lean_artifacts//:artifacts") if external else None,
+        **kwargs
     )
-
-def lean_audit(name, external = False, **kwargs):
-    """Run Lean with the supplied modules on its search path and save stdout."""
-    _audit_rule(name = name, **dict(kwargs, **_external(external)))
