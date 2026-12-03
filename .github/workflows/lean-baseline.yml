@@ -61,9 +61,23 @@ jobs:
           ref: ${{ github.event.pull_request.base.sha || github.event.before }}
           path: .ifrl-comparator-reference
           persist-credentials: false
+      - name: Prepare Ubuntu Bubblewrap for Lean Comparator
+        if: inputs.check-comparator
+        run: |
+          if ! test -x /usr/bin/bwrap; then
+            sudo apt-get update
+            sudo apt-get install -y bubblewrap
+          fi
+          if ! /usr/bin/bwrap --unshare-user --uid 0 --gid 0 --ro-bind / / -- /bin/true; then
+            sudo apt-get update
+            sudo apt-get install -y apparmor-profiles
+            sudo apparmor_parser -r /usr/share/apparmor/extra-profiles/bwrap-userns-restrict
+            /usr/bin/bwrap --unshare-user --uid 0 --gid 0 --ro-bind / / -- /bin/true
+          fi
       - name: Check proofs with Lean Comparator
         if: inputs.check-comparator
         env:
+          COMPARATOR_BWRAP: /usr/bin/bwrap
           NIX_SHELL: ${{ inputs.nix-shell }}
           TRUSTED_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: |
