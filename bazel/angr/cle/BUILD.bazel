@@ -1,0 +1,7 @@
+exports_files(["source.BUILD.bazel"])
+
+alias(
+    name = "cle",
+    actual = "@ifrl_cle_source//:cle",
+    visibility = ["//visibility:public"],
+)

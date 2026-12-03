@@ -1,0 +1,56 @@
+load("@rules_cc//cc:cc_import.bzl", "cc_import")
+load("@rules_rust//rust:toolchain.bzl", "rust_stdlib_filegroup", "rust_toolchain")
+
+package(default_visibility = ["//visibility:public"])
+
+exports_files(["BUILD.bazel"])
+
+_TRIPLE = "x86_64-unknown-linux-gnu"
+_TARGET_LIBS = "lib/rustlib/" + _TRIPLE + "/lib/"
+_RLIBS = glob([_TARGET_LIBS + "*.rlib"])
+
+rust_stdlib_filegroup(
+    name = "stdlib",
+    srcs = _RLIBS + glob(
+        [_TARGET_LIBS + "libstd-*.so", _TARGET_LIBS + "self-contained/**"] +
+        [rlib[:-len(".rlib")] + ".rmeta" for rlib in _RLIBS],
+        allow_empty = True,
+    ),
+)
+
+filegroup(
+    name = "rustc_lib",
+    srcs = glob(["lib/librustc_driver-*.so"]),
+)
+
+rust_toolchain(
+    name = "rustc_toolchain",
+    binary_ext = "",
+    cargo = "bin/cargo",
+    default_edition = "2024",
+    dylib_ext = ".so",
+    exec_triple = _TRIPLE,
+    extra_exec_rustc_flags = ["-Cforce-frame-pointers=yes"],
+    extra_rustc_flags = ["-Cforce-frame-pointers=yes"],
+    rust_doc = "bin/rustdoc",
+    rust_objcopy = "lib/rustlib/" + _TRIPLE + "/bin/rust-objcopy",
+    rust_std = ":stdlib",
+    rustc = "bin/rustc",
+    rustc_lib = ":rustc_lib",
+    staticlib_ext = ".a",
+    stdlib_linkflags = ["-ldl", "-lm", "-lpthread", "-lrt", "-lutil"],
+    target_triple = _TRIPLE,
+)
+
+toolchain(
+    name = "toolchain",
+    exec_compatible_with = ["@platforms//cpu:x86_64", "@platforms//os:linux"],
+    target_compatible_with = ["@platforms//cpu:x86_64", "@platforms//os:linux"],
+    toolchain = ":rustc_toolchain",
+    toolchain_type = "@rules_rust//rust:toolchain_type",
+)
+
+cc_import(
+    name = "z3",
+    shared_library = "z3/libz3.so",
+)

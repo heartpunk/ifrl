@@ -28,7 +28,7 @@ jobs:
       github.repository == 'heartpunk/ifrl' &&
       (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-24.04
-    timeout-minutes: 35
+    timeout-minutes: 120
     permissions:
       contents: read
       packages: write
@@ -64,6 +64,16 @@ jobs:
             'import getpass; assert getpass.getuser() == "root"; import angr, pyvex, z3'
           docker run --rm --network=none --user 0:0 --entrypoint /bin/lean \
             ifrl-buildbuddy-worker:runtime --version
+          docker run --rm --network=none --user 0:0 --entrypoint /bin/sh \
+            ifrl-buildbuddy-worker:runtime -ec '
+              tools=/share/ifrl/angr
+              "$tools/cc/bin/gcc" --version
+              "$tools/rust/bin/rustc" --version
+              "$tools/cargo/bin/cargo" --version
+              "$tools/cffi/bin/python3.12" -c "import cffi"
+              "$tools/protobuf/bin/python3.12" -m grpc_tools.protoc --version
+              test -r "$tools/z3/lib/libz3.so"
+            '
       - name: Publish the flake-built worker to GHCR
         env:
           GHCR_USERNAME: ${{ github.actor }}

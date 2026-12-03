@@ -1,0 +1,7 @@
+exports_files(["source.BUILD.bazel"])
+
+alias(
+    name = "archinfo",
+    actual = "@ifrl_archinfo_source//:archinfo",
+    visibility = ["//visibility:public"],
+)

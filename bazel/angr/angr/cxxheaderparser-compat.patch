@@ -1,0 +1,8 @@
+--- a/angr/sim_type.py
++++ b/angr/sim_type.py
+@@ -4492 +4492 @@
+-    | cxxheaderparser.types.MemberPointer
++    | getattr(cxxheaderparser.types, "MemberPointer", cxxheaderparser.types.Pointer)
+@@ -4640 +4640 @@
+-    if isinstance(decl, cxxheaderparser.types.Pointer | cxxheaderparser.types.MemberPointer):
++    if isinstance(decl, cxxheaderparser.types.Pointer | getattr(cxxheaderparser.types, "MemberPointer", cxxheaderparser.types.Pointer)):

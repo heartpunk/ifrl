@@ -1,0 +1,123 @@
+load("@rules_cc//cc:cc_binary.bzl", "cc_binary")
+load("@rules_cc//cc:cc_import.bzl", "cc_import")
+load("@rules_cc//cc:cc_library.bzl", "cc_library")
+load("@rules_python//python:defs.bzl", "py_library")
+
+cc_library(
+    name = "headers",
+    hdrs = ["pyvex_c/pyvex.h", "@ifrl_vex_source//:pub/libvex_guest_offsets.h"],
+    includes = ["pyvex_c"],
+    visibility = ["//visibility:public"],
+    deps = ["@ifrl_vex_source//:public_headers"],
+)
+
+cc_import(
+    name = "shared",
+    shared_library = ":pyvex/lib/libpyvex.so",
+    visibility = ["//visibility:public"],
+)
+
+cc_binary(
+    name = "pyvex/lib/libpyvex.so",
+    srcs = [
+        "pyvex_c/pyvex.c",
+        "pyvex_c/analysis.c",
+        "pyvex_c/logging.c",
+        "pyvex_c/postprocess.c",
+    ] + glob(["pyvex_c/*.h"]),
+    copts = ["-O3", "-std=gnu99"],
+    local_defines = ["AVX_512", "NDEBUG"],
+    linkopts = ["-Wl,-soname,libpyvex.so"],
+    linkshared = True,
+    linkstatic = True,
+    visibility = ["//visibility:public"],
+    deps = ["@ifrl_vex_source//:vex"],
+)
+
+_FFI_HEADERS = [
+    "@ifrl_vex_source//:pub/libvex.h",
+    "@ifrl_vex_source//:pub/libvex_basictypes.h",
+    "@ifrl_vex_source//:pub/libvex_basictypes_AVX512.h",
+    "@ifrl_vex_source//:pub/libvex_guest_offsets.h",
+    "@ifrl_vex_source//:pub/libvex_ir.h",
+    "@ifrl_vex_source//:pub/libvex_ir_AVX512.h",
+]
+
+genrule(
+    name = "ffi",
+    srcs = ["make_ffi.py", "pyvex_c/pyvex.h"] + _FFI_HEADERS,
+    outs = ["pyvex/vex_ffi.py"],
+    cmd = """
+        set -eu
+        work=$$(mktemp -d)
+        trap 'rm -rf "$$work"' EXIT
+        mkdir "$$work/include" "$$work/pyvex_c" "$$work/pyvex"
+        cp $(location pyvex_c/pyvex.h) "$$work/pyvex_c/"
+        for header in $(SRCS); do
+            case "$$header" in */libvex*.h) cp "$$header" "$$work/include/" ;; esac
+        done
+        root=$$PWD
+        (
+            cd "$$work"
+            CPP="$$root/$(execpath @ifrl_angr_tools//:cpp)" PYVEX_FFI_DEFINES=AVX_512 \
+                "$$root/$(execpath @ifrl_angr_tools//:cffi_python)" \
+                "$$root/$(location make_ffi.py)" include
+        )
+        cp "$$work/pyvex/vex_ffi.py" "$@"
+    """,
+    tools = ["@ifrl_angr_tools//:cffi_python", "@ifrl_angr_tools//:cpp"],
+)
+
+genrule(
+    name = "package_headers",
+    srcs = ["pyvex_c/pyvex.h", "@ifrl_vex_source//:package_headers"],
+    outs = ["pyvex/include/" + header for header in [
+        "libvex.h",
+        "libvex_basictypes.h",
+        "libvex_basictypes_AVX512.h",
+        "libvex_emnote.h",
+        "libvex_guest_amd64.h",
+        "libvex_guest_amd_AVX512.h",
+        "libvex_guest_arm.h",
+        "libvex_guest_arm64.h",
+        "libvex_guest_mips32.h",
+        "libvex_guest_mips64.h",
+        "libvex_guest_offsets.h",
+        "libvex_guest_ppc32.h",
+        "libvex_guest_ppc64.h",
+        "libvex_guest_riscv64.h",
+        "libvex_guest_s390x.h",
+        "libvex_guest_x86.h",
+        "libvex_inner.h",
+        "libvex_ir.h",
+        "libvex_ir_AVX512.h",
+        "libvex_s390x_common.h",
+        "libvex_trc_values.h",
+        "pyvex.h",
+    ]],
+    cmd = "mkdir -p $(RULEDIR)/pyvex/include && cp $(SRCS) $(RULEDIR)/pyvex/include/",
+)
+
+py_library(
+    name = "pyvex",
+    srcs = glob(["pyvex/**/*.py"]) + [":ffi"],
+    data = [
+        ":package_headers",
+        ":pyvex/lib/libpyvex.so",
+        "pyvex/py.typed",
+    ],
+    imports = ["."],
+    precompile = "disabled",
+    visibility = ["//visibility:public"],
+)
+
+filegroup(
+    name = "products",
+    srcs = [
+        ":ffi",
+        ":package_headers",
+        ":pyvex/lib/libpyvex.so",
+        "@ifrl_vex_source//:guest_offsets",
+    ],
+    visibility = ["//visibility:public"],
+)

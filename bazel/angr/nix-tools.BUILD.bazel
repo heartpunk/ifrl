@@ -1,0 +1,23 @@
+load("@rules_cc//cc:cc_library.bzl", "cc_library")
+
+exports_files(["cffi_python", "cpp", "protobuf_python"])
+
+cc_library(
+    name = "python_headers",
+    hdrs = glob(["python_include/**/*.h"]),
+    includes = ["python_include"],
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "nanobind",
+    srcs = glob(
+        ["nanobind/src/*.cpp", "nanobind/src/*.h"],
+        exclude = ["nanobind/src/nb_combined.cpp", "nanobind/src/nb_ft.cpp"],
+    ),
+    hdrs = glob(["nanobind/include/**/*.h", "nanobind/ext/robin_map/include/**/*.h"]),
+    copts = ["-std=c++17", "-fno-strict-aliasing", "-fvisibility=hidden"],
+    includes = ["nanobind/include", "nanobind/ext/robin_map/include"],
+    visibility = ["//visibility:public"],
+    deps = [":python_headers"],
+)
