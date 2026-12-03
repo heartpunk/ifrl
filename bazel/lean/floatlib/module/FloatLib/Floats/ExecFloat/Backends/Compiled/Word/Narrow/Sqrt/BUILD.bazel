@@ -1,0 +1,48 @@
+# FloatLib compiler actions from RewindVM run e7319c83128ddf33.
+load("//:floatlib_imports.bzl", "FLOATLIB_EXTERNAL_IMPORTS", "FLOATLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Runtime",
+    src = "@ifrl_floatlib_source//:FloatLib/Floats/ExecFloat/Backends/Compiled/Word/Narrow/Sqrt/Runtime.lean",
+    module_name = "FloatLib.Floats.ExecFloat.Backends.Compiled.Word.Narrow.Sqrt.Runtime",
+    package_name = "floatlib",
+    flags = ["--json"],
+    options = FLOATLIB_OPTIONS,
+    worker = True,
+    deps = FLOATLIB_EXTERNAL_IMPORTS["FloatLib.Floats.ExecFloat.Backends.Compiled.Word.Narrow.Sqrt.Runtime"] + [
+        "//FloatLib/Floats/ExecFloat/Backends/Compiled/Word/Narrow/Base:Runtime",
+        "//FloatLib/Floats/ExecFloat/Backends/Compiled/Word/Narrow/Finite:Runtime",
+        "//FloatLib/Floats/Formats/BinaryInterchange/Dyadic:Core",
+        "//FloatLib/Floats/Formats/BinaryInterchange/Format:Catalog",
+        "//FloatLib/Floats/Formats/BinaryInterchange/Format:Definition",
+        "//FloatLib/Floats/Formats/BinaryInterchange/Format:Properties",
+        "//FloatLib/Floats/Formats/BinaryInterchange/Format:Runtime",
+        "//FloatLib/Floats/Formats/BinaryInterchange/Format:Storage",
+        "//FloatLib/Floats/Formats/BinaryInterchange/Model/Fields:Optimized",
+        "//FloatLib/Floats/Formats/BinaryInterchange/Model:Carrier",
+        "//FloatLib/Floats/Formats/BinaryInterchange/Model:Lean",
+        "//FloatLib/Kernels/FixedWord/Core:Runtime",
+        "//FloatLib/Kernels/FixedWord/IntegerSquareRoot:Compiler",
+        "//FloatLib/Kernels/FixedWord/IntegerSquareRoot:Runtime",
+        "//FloatLib/Numerics/Exact/Dyadic:Basic",
+        "//FloatLib/Numerics/Exact:RationalBinary",
+        "//FloatLib/Numerics/Kernel/Bits/Proof:Lanes",
+        "//FloatLib/Numerics/Kernel/Bits/Proof:Length",
+        "//FloatLib/Numerics/Kernel:Bits",
+        "//FloatLib/Numerics/Kernel:Log2",
+        "//FloatLib/Numerics/Kernel:Z",
+        "//FloatLib/Numerics/Packed/Proof:Digits",
+        "//FloatLib/Numerics/Packed:Basic",
+        "//FloatLib/Numerics/Quantization/Deterministic:MagnitudeRounding",
+        "//FloatLib/Numerics/Quantization/Deterministic:ModularPower",
+        "//FloatLib/Numerics/Quantization/Deterministic:Quotient",
+        "//FloatLib/Numerics/Quantization/Deterministic:Rational",
+        "//FloatLib/Numerics/Quantization/Deterministic:ShiftRight",
+        "//FloatLib/Numerics/Quantization:Deterministic",
+        "//FloatLib/Tactic:CompiledAs",
+        "//FloatLib/Util:Declaration",
+    ],
+)

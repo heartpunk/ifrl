@@ -1,6 +1,7 @@
 """Local Nix tools and pinned third-party Lake artifacts for Lean actions."""
 
 load("@bazel_tools//tools/build_defs/repo:http.bzl", "http_archive")
+load("@bazel_tools//tools/build_defs/repo:local.bzl", "local_repository")
 
 _LEAN_COMMIT = "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9"
 
@@ -102,7 +103,8 @@ def _artifacts(ctx):
             "MATHLIB_NO_CACHE_ON_UPDATE": "1",
         }
         _run(ctx, [lake, "exe", "cache", "get"] + _CACHE_MODULES, environment = env, timeout = 1800)
-        _run(ctx, [lake, "build"] + _BUILD_TARGETS, environment = env, timeout = 1800)
+        if ctx.getenv("IFRL_LEAN_ARTIFACTS_CACHE_ONLY") != "1":
+            _run(ctx, [lake, "build"] + _BUILD_TARGETS, environment = env, timeout = 1800)
         for package in sorted(packages):
             directory = ctx.path(".lake/packages/" + package + "/.lake/build/lib/lean")
             if directory.exists:
@@ -125,7 +127,8 @@ _artifact_repository = repository_rule(
 
 def _lean_repositories(ctx):
     packages = json.decode(ctx.read(Label("//bazel/lean:lake-manifest.json")))["packages"]
-    aesop = {pkg["name"]: pkg["rev"] for pkg in packages}["aesop"]
+    revisions = {pkg["name"]: pkg["rev"] for pkg in packages}
+    aesop = revisions["aesop"]
     http_archive(
         name = "ifrl_aesop",
         url = "https://codeload.github.com/leanprover-community/aesop/tar.gz/" + aesop,
@@ -135,7 +138,23 @@ def _lean_repositories(ctx):
         patches = [Label("//bazel/lean/aesop:aesop.patch")],
         patch_strip = 1,
     )
+    floatlib = revisions["floatlib"]
+    http_archive(
+        name = "ifrl_floatlib_source",
+        url = "https://codeload.github.com/lean-dojo/FloatLib/tar.gz/" + floatlib,
+        sha256 = "81e701fa0a1ded0250fa693ce0098248353fd4a2bb5ab3e8b3a462e265c6c839",
+        strip_prefix = "FloatLib-" + floatlib,
+        type = "tar.gz",
+        build_file = Label("//bazel/lean/floatlib:source.BUILD.bazel"),
+    )
     _tools_repository(name = "ifrl_lean_tools")
     _artifact_repository(name = "ifrl_lean_artifacts")
 
 lean_repositories = module_extension(implementation = _lean_repositories)
+
+def _floatlib_module(ctx):
+    parent = ctx.path(Label("//bazel/lean/floatlib:source.BUILD.bazel")).dirname
+    local_repository(name = "ifrl_floatlib", path = str(parent.get_child("module")))
+    return ctx.extension_metadata(reproducible = True)
+
+floatlib_module = module_extension(implementation = _floatlib_module)

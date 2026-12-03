@@ -1,0 +1,22 @@
+# FloatLib compiler actions from RewindVM run e7319c83128ddf33.
+load("//:floatlib_imports.bzl", "FLOATLIB_EXTERNAL_IMPORTS", "FLOATLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Optimized",
+    src = "@ifrl_floatlib_source//:FloatLib/Floats/Formats/BinaryInterchange/Model/Fields/Optimized.lean",
+    module_name = "FloatLib.Floats.Formats.BinaryInterchange.Model.Fields.Optimized",
+    package_name = "floatlib",
+    flags = ["--json"],
+    options = FLOATLIB_OPTIONS,
+    worker = True,
+    deps = FLOATLIB_EXTERNAL_IMPORTS["FloatLib.Floats.Formats.BinaryInterchange.Model.Fields.Optimized"] + [
+        "//FloatLib/Floats/Formats/BinaryInterchange/Format:Definition",
+        "//FloatLib/Floats/Formats/BinaryInterchange/Format:Properties",
+        "//FloatLib/Floats/Formats/BinaryInterchange/Format:Runtime",
+        "//FloatLib/Floats/Formats/BinaryInterchange/Format:Storage",
+        "//FloatLib/Floats/Formats/BinaryInterchange/Model:Carrier",
+    ],
+)

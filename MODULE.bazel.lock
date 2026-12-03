@@ -204,7 +204,7 @@
   "moduleExtensions": {
     "//bazel/lean:repositories.bzl%lean_repositories": {
       "general": {
-        "bzlTransitiveDigest": "lbE2KpeAUlifbgmndTVS5MIlze1v7FlqlCeZ+RTwD3w=",
+        "bzlTransitiveDigest": "tFCEz+lNHSOJsUC+heKkGb0MoK1kbkMWudC8mAJ5P00=",
         "usagesDigest": "hkS8PSduwnABSZTC2MljA8d60lmtX2X5Vu4l8BaQn28=",
         "recordedInputs": [
           "REPO_MAPPING:,bazel_tools bazel_tools",
@@ -222,6 +222,16 @@
                 "@@//bazel/lean/aesop:aesop.patch"
               ],
               "patch_strip": 1
+            }
+          },
+          "ifrl_floatlib_source": {
+            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
+            "attributes": {
+              "url": "https://codeload.github.com/lean-dojo/FloatLib/tar.gz/7835e85cafd3cc9af7ebfe194fa36c51f5e7a97c",
+              "sha256": "81e701fa0a1ded0250fa693ce0098248353fd4a2bb5ab3e8b3a462e265c6c839",
+              "strip_prefix": "FloatLib-7835e85cafd3cc9af7ebfe194fa36c51f5e7a97c",
+              "type": "tar.gz",
+              "build_file": "@@//bazel/lean/floatlib:source.BUILD.bazel"
             }
           },
           "ifrl_lean_tools": {

@@ -1,0 +1,73 @@
+# FloatLib compiler actions from RewindVM run e7319c83128ddf33.
+load("//:floatlib_imports.bzl", "FLOATLIB_EXTERNAL_IMPORTS", "FLOATLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Catalog",
+    src = "@ifrl_floatlib_source//:FloatLib/Floats/Formats/BinaryInterchange/Format/Catalog.lean",
+    module_name = "FloatLib.Floats.Formats.BinaryInterchange.Format.Catalog",
+    package_name = "floatlib",
+    flags = ["--json"],
+    options = FLOATLIB_OPTIONS,
+    worker = True,
+    deps = FLOATLIB_EXTERNAL_IMPORTS["FloatLib.Floats.Formats.BinaryInterchange.Format.Catalog"] + [
+        ":Definition",
+        ":Properties",
+        ":Runtime",
+        ":Storage",
+    ],
+)
+
+lean_module(
+    name = "Definition",
+    src = "@ifrl_floatlib_source//:FloatLib/Floats/Formats/BinaryInterchange/Format/Definition.lean",
+    module_name = "FloatLib.Floats.Formats.BinaryInterchange.Format.Definition",
+    package_name = "floatlib",
+    flags = ["--json"],
+    options = FLOATLIB_OPTIONS,
+    worker = True,
+    deps = FLOATLIB_EXTERNAL_IMPORTS["FloatLib.Floats.Formats.BinaryInterchange.Format.Definition"],
+)
+
+lean_module(
+    name = "Properties",
+    src = "@ifrl_floatlib_source//:FloatLib/Floats/Formats/BinaryInterchange/Format/Properties.lean",
+    module_name = "FloatLib.Floats.Formats.BinaryInterchange.Format.Properties",
+    package_name = "floatlib",
+    flags = ["--json"],
+    options = FLOATLIB_OPTIONS,
+    worker = True,
+    deps = FLOATLIB_EXTERNAL_IMPORTS["FloatLib.Floats.Formats.BinaryInterchange.Format.Properties"] + [
+        ":Definition",
+    ],
+)
+
+lean_module(
+    name = "Runtime",
+    src = "@ifrl_floatlib_source//:FloatLib/Floats/Formats/BinaryInterchange/Format/Runtime.lean",
+    module_name = "FloatLib.Floats.Formats.BinaryInterchange.Format.Runtime",
+    package_name = "floatlib",
+    flags = ["--json"],
+    options = FLOATLIB_OPTIONS,
+    worker = True,
+    deps = FLOATLIB_EXTERNAL_IMPORTS["FloatLib.Floats.Formats.BinaryInterchange.Format.Runtime"] + [
+        ":Definition",
+        ":Properties",
+    ],
+)
+
+lean_module(
+    name = "Storage",
+    src = "@ifrl_floatlib_source//:FloatLib/Floats/Formats/BinaryInterchange/Format/Storage.lean",
+    module_name = "FloatLib.Floats.Formats.BinaryInterchange.Format.Storage",
+    package_name = "floatlib",
+    flags = ["--json"],
+    options = FLOATLIB_OPTIONS,
+    worker = True,
+    deps = FLOATLIB_EXTERNAL_IMPORTS["FloatLib.Floats.Formats.BinaryInterchange.Format.Storage"] + [
+        ":Definition",
+        ":Properties",
+    ],
+)

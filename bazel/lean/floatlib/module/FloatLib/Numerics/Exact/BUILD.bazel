@@ -1,0 +1,27 @@
+# FloatLib compiler actions from RewindVM run e7319c83128ddf33.
+load("//:floatlib_imports.bzl", "FLOATLIB_EXTERNAL_IMPORTS", "FLOATLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "RationalBinary",
+    src = "@ifrl_floatlib_source//:FloatLib/Numerics/Exact/RationalBinary.lean",
+    module_name = "FloatLib.Numerics.Exact.RationalBinary",
+    package_name = "floatlib",
+    flags = ["--json"],
+    options = FLOATLIB_OPTIONS,
+    worker = True,
+    deps = FLOATLIB_EXTERNAL_IMPORTS["FloatLib.Numerics.Exact.RationalBinary"] + [
+        "//FloatLib/Numerics/Exact/Dyadic:Basic",
+        "//FloatLib/Numerics/Kernel/Bits/Proof:Lanes",
+        "//FloatLib/Numerics/Kernel/Bits/Proof:Length",
+        "//FloatLib/Numerics/Kernel:Bits",
+        "//FloatLib/Numerics/Kernel:Log2",
+        "//FloatLib/Numerics/Kernel:Z",
+        "//FloatLib/Numerics/Packed/Proof:Digits",
+        "//FloatLib/Numerics/Packed:Basic",
+        "//FloatLib/Tactic:CompiledAs",
+        "//FloatLib/Util:Declaration",
+    ],
+)
