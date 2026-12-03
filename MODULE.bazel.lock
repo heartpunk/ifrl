@@ -202,39 +202,6 @@
   },
   "selectedYankedVersions": {},
   "moduleExtensions": {
-    "//bazel/lean:repositories.bzl%lean_repositories": {
-      "general": {
-        "bzlTransitiveDigest": "lbE2KpeAUlifbgmndTVS5MIlze1v7FlqlCeZ+RTwD3w=",
-        "usagesDigest": "hkS8PSduwnABSZTC2MljA8d60lmtX2X5Vu4l8BaQn28=",
-        "recordedInputs": [
-          "REPO_MAPPING:,bazel_tools bazel_tools",
-          "FILE:@@//bazel/lean/lake-manifest.json 518c2e9ca3538944a35699a3f2f46d6c36bd634165da2c774aac228d8e1de5cd"
-        ],
-        "generatedRepoSpecs": {
-          "ifrl_aesop": {
-            "repoRuleId": "@@bazel_tools//tools/build_defs/repo:http.bzl%http_archive",
-            "attributes": {
-              "url": "https://codeload.github.com/leanprover-community/aesop/tar.gz/66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
-              "sha256": "124d88dd049f354e09ccee1e99cf7488f42e986f1c00a40ca39e46647d26c3dd",
-              "strip_prefix": "aesop-66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
-              "type": "tar.gz",
-              "patches": [
-                "@@//bazel/lean/aesop:aesop.patch"
-              ],
-              "patch_strip": 1
-            }
-          },
-          "ifrl_lean_tools": {
-            "repoRuleId": "@@//bazel/lean:repositories.bzl%_tools_repository",
-            "attributes": {}
-          },
-          "ifrl_lean_artifacts": {
-            "repoRuleId": "@@//bazel/lean:repositories.bzl%_artifact_repository",
-            "attributes": {}
-          }
-        }
-      }
-    },
     "@@pybind11_bazel+//:internal_configure.bzl%internal_configure_extension": {
       "general": {
         "bzlTransitiveDigest": "NRXra7941UfmNUyIxnLt82V5hULluVGL2nBsijTl4j4=",
