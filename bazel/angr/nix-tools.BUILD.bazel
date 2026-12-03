@@ -1,7 +1,5 @@
 load("@rules_cc//cc:cc_library.bzl", "cc_library")
 
-exports_files(["cffi_python", "cpp", "protobuf_python"])
-
 cc_library(
     name = "python_headers",
     hdrs = glob(["python_include/**/*.h"]),

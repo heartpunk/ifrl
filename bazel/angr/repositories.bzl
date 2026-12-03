@@ -8,15 +8,19 @@ _VEX = "fd41c675d50845b0aadd0b42ac7490038e2f3d82"
 
 def _nix_tools(ctx):
     tools = {
-        "cffi_python": "IFRL_ANGR_BAZEL_CFFI_PYTHON",
-        "cpp": "IFRL_ANGR_BAZEL_CPP",
-        "protobuf_python": "IFRL_ANGR_BAZEL_PROTOBUF_PYTHON",
+        "CFFI_PYTHON": "IFRL_ANGR_BAZEL_CFFI_PYTHON",
+        "CPP": "IFRL_ANGR_BAZEL_CPP",
+        "PROTOBUF_PYTHON": "IFRL_ANGR_BAZEL_PROTOBUF_PYTHON",
     }
+    paths = []
     for name, variable in tools.items():
         path = ctx.getenv(variable)
         if not path or not path.startswith("/nix/store/"):
             fail("Run Bazel in the IFRL angr Nix development shell to supply " + variable)
-        ctx.symlink(path, name)
+        paths.append("{} = {}".format(name, repr(path)))
+    # The worker image includes these exact Nix tools. Python uses its store
+    # prefix to find site-packages, which is lost when REAPI stages only the executable.
+    ctx.file("paths.bzl", "\n".join(paths) + "\n")
     for name, variable in {
         "nanobind": "IFRL_ANGR_BAZEL_NANOBIND",
         "python_include": "IFRL_ANGR_BAZEL_PYTHON_INCLUDE",

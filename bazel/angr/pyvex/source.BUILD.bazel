@@ -1,3 +1,4 @@
+load("@ifrl_angr_tools//:paths.bzl", "CFFI_PYTHON", "CPP")
 load("@rules_cc//cc:cc_binary.bzl", "cc_binary")
 load("@rules_cc//cc:cc_import.bzl", "cc_import")
 load("@rules_cc//cc:cc_library.bzl", "cc_library")
@@ -59,13 +60,12 @@ genrule(
         root=$$PWD
         (
             cd "$$work"
-            CPP="$$root/$(execpath @ifrl_angr_tools//:cpp)" PYVEX_FFI_DEFINES=AVX_512 \
-                "$$root/$(execpath @ifrl_angr_tools//:cffi_python)" \
+            CPP="{cpp}" PYVEX_FFI_DEFINES=AVX_512 \
+                "{python}" \
                 "$$root/$(location make_ffi.py)" include
         )
         cp "$$work/pyvex/vex_ffi.py" "$@"
-    """,
-    tools = ["@ifrl_angr_tools//:cffi_python", "@ifrl_angr_tools//:cpp"],
+    """.format(cpp = CPP, python = CFFI_PYTHON),
 )
 
 genrule(
