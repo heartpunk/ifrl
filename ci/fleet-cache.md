@@ -2,11 +2,10 @@
 
 IFRL configures the signed Attic substituter before Nix runs in required
 CI, Python and Lean baselines, the Actions audit, and the BuildBuddy image
-workflow. Hosted jobs use the fixed IFRL release URL in the
-`fleet-cache-read` action. That release serves an export of the locked IFRL
-dependency paths from Abraxas Attic, with the original fleet signatures.
-The hosted path needs no tailnet access, OIDC credential, or repository
-variable for its URL. Other repositories can opt in with
+workflow. Hosted jobs read their credential-free HTTPS endpoint from the
+repository's `ATTIC_READ_URL` variable. IFRL sets it to the signed export of
+its locked dependency paths from Abraxas Attic. The hosted path needs no
+tailnet access or OIDC credential. Other repositories can opt in with
 `ATTIC_CI_ENABLED=true`, `ATTIC_PUBLIC_KEY`, and their own `ATTIC_READ_URL`.
 
 Required CI on pushes to IFRL main reads directly from Abraxas over the
