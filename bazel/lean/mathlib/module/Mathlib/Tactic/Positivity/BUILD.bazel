@@ -1,3 +1,4 @@
+load("//:hand_modeled_imports.bzl", "HAND_MODELED_IMPORTS")
 load("//:imports.bzl", "MATHLIB_IMPORTS", "MATHLIB_OPTIONS")
 load("@ifrl//bazel/lean:defs.bzl", "lean_module")
 
@@ -23,4 +24,15 @@ lean_module(
     options = MATHLIB_OPTIONS,
     worker = True,
     deps = MATHLIB_IMPORTS["Mathlib.Tactic.Positivity.Basic"],
+)
+
+lean_module(
+    name = "Finset",
+    src = "@ifrl_mathlib_source//:Mathlib/Tactic/Positivity/Finset.lean",
+    module_name = "Mathlib.Tactic.Positivity.Finset",
+    package_name = "mathlib",
+    flags = ["--json"],
+    options = MATHLIB_OPTIONS,
+    worker = True,
+    deps = HAND_MODELED_IMPORTS["Mathlib.Tactic.Positivity.Finset"],
 )
