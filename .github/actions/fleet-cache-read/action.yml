@@ -35,9 +35,6 @@ runs:
           echo '::error::Configure the verified Attic signing key for CI.'
           exit 1
         fi
-        if [[ -z "$READ_URL" && "$GITHUB_REPOSITORY" == heartpunk/ifrl ]]; then
-          READ_URL=https://github.com/heartpunk/ifrl/releases/download/attic-ci-ffplvyv4
-        fi
         if [[ -n "$CLIENT_ID" || -n "$AUDIENCE" ]]; then
           if [[ "$GITHUB_REPOSITORY" != heartpunk/ifrl || -z "$CLIENT_ID" || -z "$AUDIENCE" ]]; then
             echo '::error::Configure both fields for the IFRL Tailscale federated identity.'
