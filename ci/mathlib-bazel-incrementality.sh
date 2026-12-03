@@ -72,8 +72,14 @@ assert_modules() {
     fi
     if [[ -s "$execution_log" ]]; then
         mapfile -t actual < <(
-            jq -r 'select(.mnemonic == "LeanModule") | .progressMessage' "$execution_log" \
-                | sed 's/^Compiling //' \
+            jq -r '
+                select(.mnemonic == "LeanModule")
+                | (.listedOutputs // .listed_outputs // [])[]
+                | select(test("/Mathlib/.*\\.olean$"))
+                | sub("^.*Mathlib/"; "Mathlib/")
+                | sub("\\.olean$"; "")
+                | gsub("/"; ".")
+            ' "$execution_log" \
                 | sort -u
         )
     fi
