@@ -1,4 +1,4 @@
-exports_files(["aesop.patch"])
+exports_files(["source.BUILD.bazel"])
 
 alias(
     name = "aesop",

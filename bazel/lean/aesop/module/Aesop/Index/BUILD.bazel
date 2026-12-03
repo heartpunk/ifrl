@@ -1,0 +1,97 @@
+# Lean actions from RewindVM run 475cfeefcdeef229.
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Basic",
+    src = "@ifrl_aesop_source//:Aesop/Index/Basic.lean",
+    module_name = "Aesop.Index.Basic",
+    package_name = "aesop",
+    flags = ["--json"],
+    worker = True,
+    deps = [
+        "//Aesop/Forward:LevelIndex",
+        "//Aesop/Forward:PremiseIndex",
+        "//Aesop/Forward:Substitution",
+        "//Aesop/Util:Basic",
+        "//Aesop/Util:UnorderedArraySet",
+        "//Aesop:Nanos",
+        ":DiscrTreeConfig",
+        "@ifrl//bazel/lean/aesop/batteries:Batteries.Data.Array.Merge",
+    ],
+)
+
+lean_module(
+    name = "DiscrTreeConfig",
+    src = "@ifrl_aesop_source//:Aesop/Index/DiscrTreeConfig.lean",
+    module_name = "Aesop.Index.DiscrTreeConfig",
+    package_name = "aesop",
+    flags = ["--json"],
+    worker = True,
+)
+
+lean_module(
+    name = "Forward",
+    src = "@ifrl_aesop_source//:Aesop/Index/Forward.lean",
+    module_name = "Aesop.Index.Forward",
+    package_name = "aesop",
+    flags = ["--json"],
+    worker = True,
+    deps = [
+        "//Aesop/Forward/Match:Types",
+        "//Aesop/Forward:LevelIndex",
+        "//Aesop/Forward:PremiseIndex",
+        "//Aesop/Forward:RuleInfo",
+        "//Aesop/Forward:SlotIndex",
+        "//Aesop/Forward:Substitution",
+        "//Aesop/Options:Public",
+        "//Aesop/Rule:Forward",
+        "//Aesop/Rule:Name",
+        "//Aesop/RulePattern:Cache",
+        "//Aesop/RuleTac:RuleTerm",
+        "//Aesop/Stats:Basic",
+        "//Aesop/Util:Basic",
+        "//Aesop/Util:UnorderedArraySet",
+        "//Aesop:BaseM",
+        "//Aesop:Nanos",
+        "//Aesop:Percent",
+        "//Aesop:RulePattern",
+        "//Aesop:Tracing",
+        ":DiscrTreeConfig",
+        "@ifrl//bazel/lean/aesop/batteries:Batteries.Data.Array.Merge",
+        "@ifrl//bazel/lean/aesop/batteries:Batteries.Lean.Meta.DiscrTree",
+        "@ifrl//bazel/lean/aesop/batteries:Batteries.Lean.Meta.Expr",
+        "@ifrl//bazel/lean/aesop/batteries:Batteries.Lean.PersistentHashMap",
+    ],
+)
+
+lean_module(
+    name = "RulePattern",
+    src = "@ifrl_aesop_source//:Aesop/Index/RulePattern.lean",
+    module_name = "Aesop.Index.RulePattern",
+    package_name = "aesop",
+    flags = ["--json"],
+    worker = True,
+    deps = [
+        "//Aesop/Forward:LevelIndex",
+        "//Aesop/Forward:PremiseIndex",
+        "//Aesop/Forward:Substitution",
+        "//Aesop/Options:Public",
+        "//Aesop/Rule:Name",
+        "//Aesop/RulePattern:Cache",
+        "//Aesop/Stats:Basic",
+        "//Aesop/Util:Basic",
+        "//Aesop/Util:OrderedHashSet",
+        "//Aesop/Util:UnorderedArraySet",
+        "//Aesop:BaseM",
+        "//Aesop:Nanos",
+        "//Aesop:RulePattern",
+        "//Aesop:Tracing",
+        ":DiscrTreeConfig",
+        "@ifrl//bazel/lean/aesop/batteries:Batteries.Data.Array.Merge",
+        "@ifrl//bazel/lean/aesop/batteries:Batteries.Lean.Meta.DiscrTree",
+        "@ifrl//bazel/lean/aesop/batteries:Batteries.Lean.Meta.Expr",
+        "@ifrl//bazel/lean/aesop/batteries:Batteries.Lean.PersistentHashMap",
+    ],
+)
