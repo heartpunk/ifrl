@@ -1,0 +1,51 @@
+name: Read from the fleet Nix cache
+description: Connect a trusted runner and configure the signed Attic substituter.
+inputs:
+  client-id:
+    description: Repository-specific Tailscale federated identity client ID
+    required: true
+  audience:
+    description: Audience of that federated identity
+    required: true
+  public-key:
+    description: Independently verified public signing key for the fleet cache
+    required: true
+runs:
+  using: composite
+  steps:
+    - name: Verify cache access prerequisites
+      shell: bash
+      env:
+        CLIENT_ID: ${{ inputs.client-id }}
+        AUDIENCE: ${{ inputs.audience }}
+        PUBLIC_KEY: ${{ inputs.public-key }}
+      run: |
+        if [[ "$GITHUB_EVENT_NAME" != push || "$GITHUB_REF" != refs/heads/main ]]; then
+          echo '::error::Fleet cache access requires a push to main.'
+          exit 1
+        fi
+        if [[ -z "$CLIENT_ID" || -z "$AUDIENCE" ||
+              ! "$PUBLIC_KEY" =~ ^[A-Za-z0-9._-]+:[A-Za-z0-9+/]{43}=$ ]]; then
+          echo '::error::Configure the Tailscale federated identity and verified fleet signing key.'
+          exit 1
+        fi
+    - name: Connect to the tailnet
+      uses: tailscale/github-action@064b10558093f38325e838ddea35486bdc6b1d5c # v4
+      with:
+        oauth-client-id: ${{ inputs.client-id }}
+        audience: ${{ inputs.audience }}
+        tags: tag:github-attic-ci
+    - name: Configure the signed Attic substituter
+      shell: bash
+      env:
+        PUBLIC_KEY: ${{ inputs.public-key }}
+      run: |
+        cache_url=http://abraxas.quetzal-celsius.ts.net:8080/fleet
+        curl --fail --silent --show-error --max-time 15 "$cache_url/nix-cache-info" > /dev/null
+        {
+          printf '%s\n' 'NIX_CONFIG<<FLEET_NIX_CONFIG'
+          printf '%s\n' "${NIX_CONFIG:-}"
+          printf 'extra-substituters = %s?priority=10\n' "$cache_url"
+          printf 'extra-trusted-public-keys = %s\n' "$PUBLIC_KEY"
+          printf '%s\n' FLEET_NIX_CONFIG
+        } >> "$GITHUB_ENV"
