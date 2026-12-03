@@ -99,7 +99,7 @@ assert_modules() {
         mapfile -t actual < <(
             jq -r '
                 select(.mnemonic == "LeanModule")
-                | select((.cacheHit // .cache_hit) == false)
+                | select((.cacheHit // .cache_hit // false) != true)
                 | (.listedOutputs // .listed_outputs // [])[]
                 | select(test("/Mathlib/.*\\.olean$"))
                 | sub("^.*Mathlib/"; "Mathlib/")
