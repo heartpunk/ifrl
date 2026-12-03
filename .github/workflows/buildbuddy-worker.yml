@@ -1,81 +1,65 @@
-name: Publish BuildBuddy worker image
+name: Publish approved IFRL angr Nix outputs
 
 on:
-  pull_request:
-    paths: &inputs
-      - .github/workflows/buildbuddy-worker.yml
-      - flake.nix
-      - flake.lock
-      - lean-toolchain
-      - nix/buildbuddy-worker.nix
-      - nix/angr/**
-  push:
-    branches: [main]
-    paths: *inputs
   workflow_dispatch:
 
 permissions:
   contents: read
 
-concurrency:
-  group: buildbuddy-worker-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
-
 jobs:
-  image:
-    # Never publish images built from fork PRs or execute them with repository credentials.
+  publish:
     if: >-
       github.repository == 'heartpunk/ifrl' &&
-      (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+      github.actor == 'heartpunk' &&
+      github.ref == 'refs/heads/codex/ifrl-angr-cache-54-publish'
     runs-on: ubuntu-24.04
     timeout-minutes: 120
-    permissions:
-      contents: read
-      packages: write
+    env:
+      ANGR_PUBLIC_FLAKE: github:heartpunk/ifrl/a1130fa1ec62d4d7b724d16febe8a636aba4da75
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - uses: cachix/install-nix-action@3dc140bfc76c49fbd4dd958429132e3746bcb086 # v31
         with:
-          github_access_token: ${{ github.token }}
           extra_nix_config: accept-flake-config = true
       - uses: cachix/cachix-action@38b082610b782e7e93e209c35fd730d399dee866 # v17
         with:
           name: ifrl
           skipPush: true
-      - name: Validate image startup without host environment or network
+      - name: Realize and verify the approved public store paths
+        shell: bash
         run: |
           set -euo pipefail
-          archive=$(nix build --no-link --no-write-lock-file --print-out-paths .#buildbuddyWorkerImage)
-          docker load --input "$archive"
-          docker run --rm --network=none --user 0:0 --entrypoint /usr/bin/env \
-            ifrl-buildbuddy-worker:runtime -i PATH=/bin:/usr/bin python3 -c \
-            'import getpass; assert getpass.getuser() == "root"; import angr, pyvex, z3'
-          docker run --rm --network=none --user 0:0 --entrypoint /bin/lean \
-            ifrl-buildbuddy-worker:runtime --version
-          docker run --rm --network=none --user 0:0 --entrypoint /bin/sh \
-            ifrl-buildbuddy-worker:runtime -ec '
-              tools=/share/ifrl/angr
-              "$tools/cc/bin/gcc" --version
-              "$tools/rust/bin/rustc" --version
-              "$tools/cargo/bin/cargo" --version
-              "$tools/cffi/bin/python3.12" -c "import cffi"
-              "$tools/protobuf/bin/python3.12" -m grpc_tools.protoc --version
-              test -r "$tools/z3/lib/libz3.so"
-            '
-      - name: Publish the flake-built worker to GHCR
+          roots="$RUNNER_TEMP/angr-cache-roots"
+          mkdir "$roots"
+          nix build "$ANGR_PUBLIC_FLAKE#angr-python" --no-write-lock-file --profile "$roots/runtime"
+          nix build "$ANGR_PUBLIC_FLAKE#angr-bazel-protobuf-python" --no-write-lock-file --profile "$roots/protobuf"
+          nix build "$ANGR_PUBLIC_FLAKE#angr-bazel-cffi-python" --no-write-lock-file --profile "$roots/cffi"
+          nix develop "$ANGR_PUBLIC_FLAKE#default" --no-write-lock-file --profile "$roots/default" --command true
+          nix develop "$ANGR_PUBLIC_FLAKE#angr" --no-write-lock-file --profile "$roots/angr" --command true
+          expect() {
+            local actual
+            actual=$(readlink -f "$roots/$1")
+            if [[ "$actual" != "/nix/store/$2" ]]; then
+              echo "::error::Unexpected store identity for $1: $actual"
+              return 1
+            fi
+            printf '%s\n' "$actual"
+          }
+          {
+            expect runtime ffplvyv4rsig4cr5mcwmkm5r79a2j3gl-python3-3.12.16-env
+            expect default bkba7bw7vkg85gzfgiv5813rwxfgm3wj-nix-shell-env
+            expect angr m49vapnfy51a7kpw1p4sfi03qsqxm3j4-nix-shell-env
+            expect protobuf 5fby5c8m987yk7kasfdpmsy9b91zwa4j-python3-3.12.16-env
+            expect cffi ysj718ymnkah46ivr8g3ncn3ahz6b6bf-python3-3.12.16-env
+            printf '%s\n' /nix/store/sxsqpd4pali6jsijv686ypw0309v1ify-python3.12-grpcio-1.84.1
+            printf '%s\n' /nix/store/nclhsa9s644bl881k17fl83rj3gfknwv-python3.12-grpcio-tools-1.84.1
+          } > "$RUNNER_TEMP/angr-cache-paths"
+          mapfile -t paths < "$RUNNER_TEMP/angr-cache-paths"
+          nix path-info --json "${paths[@]}" | jq -r 'to_entries[] | [.key, .value.deriver, .value.narHash] | @tsv'
+      - name: Publish the verified paths to IFRL Cachix
+        shell: bash
         env:
-          GHCR_USERNAME: ${{ github.actor }}
-          GHCR_TOKEN: ${{ github.token }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
+          CACHIX_AUTH_TOKEN: ${{ secrets.CACHIX_AUTH_TOKEN }}
         run: |
           set -euo pipefail
-          source_sha=$(git rev-parse HEAD)
-          tag="buildbuddy-$source_sha"
-          if [[ -n "$PR_NUMBER" ]]; then
-            tag="buildbuddy-pr-$PR_NUMBER-$source_sha"
-          fi
-          image=$(nix run --no-write-lock-file .#publishBuildbuddyWorker -- ghcr.io/heartpunk/ifrl-buildbuddy-worker "$tag")
-          printf 'Worker image: %s\n' "$image" >> "$GITHUB_STEP_SUMMARY"
+          test -n "$CACHIX_AUTH_TOKEN"
+          cachix push ifrl < "$RUNNER_TEMP/angr-cache-paths"
