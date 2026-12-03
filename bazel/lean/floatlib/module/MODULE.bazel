@@ -1,6 +1,8 @@
 module(name = "ifrl_floatlib")
 
 bazel_dep(name = "ifrl", version = "0.1.0")
+# The shared BuildBuddy profile sets a rules_python build option.
+bazel_dep(name = "rules_python", version = "2.5.1")
 local_path_override(module_name = "ifrl", path = "../../../..")
 
 lean = use_extension("@ifrl//bazel/lean:repositories.bzl", "lean_repositories")
