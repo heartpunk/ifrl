@@ -61,7 +61,7 @@ jobs:
       - name: Test Lean import checking
         run: nix develop .#default --no-write-lock-file --command bash ci/lean-imports-smoke.sh
 
-      - name: Build the FloatLib, Aesop and Batteries Bazel graphs
+      - name: Build vendored Lean Bazel targets
         env:
           BUILDBUDDY_API_KEY: ${{ secrets.BUILDBUDDY_API_KEY }}
           IFRL_BUILDBUDDY_IMAGE: ghcr.io/heartpunk/ifrl-buildbuddy-worker@sha256:5e8c35447874a7736ac3d60631fd9ec8a207df471e734f90d7035112f7c76176
@@ -81,7 +81,7 @@ jobs:
           unset BUILDBUDDY_API_KEY
           nix develop .#default --no-write-lock-file --command \
             bazel "${startup_flags[@]}" build "${build_flags[@]}" \
-            --repo_env=IFRL_LEAN_ARTIFACTS_CACHE_ONLY=1 //bazel/lean/floatlib:floatlib //bazel/lean/aesop:aesop //bazel/lean/batteries:batteries
+            --repo_env=IFRL_LEAN_ARTIFACTS_CACHE_ONLY=1 //bazel/lean/...
 
       - name: Check the mutation Python environment
         run: nix develop .#default --no-write-lock-file --command bash ci/mutation-python-smoke.sh
