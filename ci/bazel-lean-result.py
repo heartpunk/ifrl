@@ -2,8 +2,8 @@
 
 import json
 import os
-from pathlib import Path
 import time
+from pathlib import Path
 from urllib.error import URLError
 from urllib.parse import urlencode
 from urllib.request import urlopen

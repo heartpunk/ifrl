@@ -68,7 +68,7 @@ def _module(ctx):
         oleans = [imported_olean]
         if imported_server != None:
             oleans.append(imported_server)
-        if ctx.attr.legacy and imported_private != None:
+        if (ctx.attr.legacy or import_name in ctx.attr.private_imports) and imported_private != None:
             oleans.append(imported_private)
         ir_files = [imported_sig, imported_ir] if imported_ir != None else []
         artifact_groups = [oleans, ir_files] if ir_files else [oleans]
@@ -123,6 +123,7 @@ _module_rule = rule(
         "deps": attr.label_list(providers = [LeanModuleInfo]),
         "transitive_deps": attr.label_list(aspects = [_transitive_imports], providers = [LeanModuleInfo]),
         "legacy": attr.bool(),
+        "private_imports": attr.string_list(),
         "flags": attr.string_list(),
         "artifacts": attr.label(),
         "worker": attr.bool(),
