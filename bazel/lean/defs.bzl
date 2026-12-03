@@ -48,12 +48,12 @@ def _module(ctx):
     root = source.path[:-len(module_source)] or "."
 
     olean = ctx.actions.declare_file(ctx.label.name + ".olean")
-    server = ctx.actions.declare_file(ctx.label.name + ".olean.server")
-    private = ctx.actions.declare_file(ctx.label.name + ".olean.private")
-    ir_sig = ctx.actions.declare_file(ctx.label.name + ".ir.sig")
-    ir = ctx.actions.declare_file(ctx.label.name + ".ir")
-    if ctx.attr.legacy:
-        server, private, ir_sig, ir = (None, None, None, None)
+    server, private, ir_sig, ir = (None, None, None, None)
+    if not ctx.attr.legacy:
+        server = ctx.actions.declare_file(ctx.label.name + ".olean.server")
+        private = ctx.actions.declare_file(ctx.label.name + ".olean.private")
+        ir_sig = ctx.actions.declare_file(ctx.label.name + ".ir.sig")
+        ir = ctx.actions.declare_file(ctx.label.name + ".ir")
     outputs = [file for file in [olean, server, private, ir_sig, ir] if file != None]
 
     imports = {}
