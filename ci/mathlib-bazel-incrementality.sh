@@ -68,19 +68,19 @@ assert_modules() {
     shift
     local -a expected=() actual=()
     if (( $# > 0 )); then
-        mapfile -t expected < <(printf '%s\\n' "$@" | sort -u)
+        mapfile -t expected < <(printf '%s\n' "$@" | sort -u)
     fi
     if [[ -s "$execution_log" ]]; then
         mapfile -t actual < <(
-            jq -r 'select(.mnemonic == "LeanModule") | .progressMessage' "$execution_log" \\
-                | sed 's/^Compiling //' \\
+            jq -r 'select(.mnemonic == "LeanModule") | .progressMessage' "$execution_log" \
+                | sed 's/^Compiling //' \
                 | sort -u
         )
     fi
     if [[ "${actual[*]}" != "${expected[*]}" ]]; then
-        printf 'Unexpected Mathlib compiler actions in %s\\n' "$execution_log" >&2
-        printf 'expected: %s\\n' "${expected[*]}" >&2
-        printf 'actual:   %s\\n' "${actual[*]}" >&2
+        printf 'Unexpected Mathlib compiler actions in %s\n' "$execution_log" >&2
+        printf 'expected: %s\n' "${expected[*]}" >&2
+        printf 'actual:   %s\n' "${actual[*]}" >&2
         return 1
     fi
 }
@@ -88,16 +88,16 @@ assert_modules() {
 assert_stock_outputs() {
     local manifest="$probe_dir/bazel-stock-manifest"
     local count digest
-    find "$execution_root/bazel-out" -type f \\
-        \\( -path '*/Mathlib/*.olean' -o -path '*/Mathlib/*.olean.server' \\
-        -o -path '*/Mathlib/*.olean.private' -o -path '*/Mathlib/*.ir.sig' \\
-        -o -path '*/Mathlib/*.ir' \\) -print0 \\
-        | sort -z \\
+    find "$execution_root/bazel-out" -type f \
+        \( -path '*/Mathlib/*.olean' -o -path '*/Mathlib/*.olean.server' \
+        -o -path '*/Mathlib/*.olean.private' -o -path '*/Mathlib/*.ir.sig' \
+        -o -path '*/Mathlib/*.ir' \) -print0 \
+        | sort -z \
         | while IFS= read -r -d '' file; do
             relative="Mathlib/${file#*/Mathlib/}"
             file_hash="$(sha256sum "$file" | cut -d ' ' -f1)"
-            printf '%s  %s\\n' "$file_hash" "$relative"
-        done \\
+            printf '%s  %s\n' "$file_hash" "$relative"
+        done \
         | LC_ALL=C sort -k2 > "$manifest"
     count="$(wc -l < "$manifest")"
     if [[ "$count" != 8925 ]]; then
@@ -166,6 +166,5 @@ restore_edit
 
 echo "Mathlib incremental compiler action sets matched the captured import graph."
 
-run_probe stock-output --remote_download_regex='.*Mathlib/.*\\.(olean|olean\\.server|olean\\.private|ir\\.sig|ir)
-
+run_probe stock-output --remote_download_regex='.*Mathlib/.*\.(olean|olean\.server|olean\.private|ir\.sig|ir)$'
 assert_stock_outputs
