@@ -152,8 +152,8 @@ def _lean_repositories(ctx):
 lean_repositories = module_extension(implementation = _lean_repositories)
 
 def _floatlib_module(ctx):
-    module_file = ctx.path(Label("//bazel/lean/floatlib/module:MODULE.bazel"))
-    local_repository(name = "ifrl_floatlib", path = str(module_file.dirname))
+    parent = ctx.path(Label("//bazel/lean/floatlib:source.BUILD.bazel")).dirname
+    local_repository(name = "ifrl_floatlib", path = str(parent.get_child("module")))
     return ctx.extension_metadata(reproducible = True)
 
 floatlib_module = module_extension(implementation = _floatlib_module)
