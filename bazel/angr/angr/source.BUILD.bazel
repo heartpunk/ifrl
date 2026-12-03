@@ -1,0 +1,95 @@
+load("@ifrl_angr_tools//:paths.bzl", "PROTOBUF_PYTHON")
+load("@rules_cc//cc:cc_binary.bzl", "cc_binary")
+load("@rules_cc//cc:cc_library.bzl", "cc_library")
+load("@rules_python//python:defs.bzl", "py_library")
+
+exports_files(["Cargo.lock", "Cargo.toml"])
+
+cc_library(
+    name = "unicornlib_c",
+    srcs = [
+        "native/unicornlib/log.c",
+        "native/unicornlib/unicorn_dynamic.c",
+    ],
+    hdrs = glob([
+        "native/unicornlib/*.h",
+        "native/unicornlib/vendor/unicorn/*.h",
+    ]),
+    copts = ["-O3"],
+    includes = ["native/unicornlib/vendor"],
+    visibility = ["//visibility:private"],
+)
+
+cc_binary(
+    name = "angr/unicornlib.so",
+    srcs = [
+        "native/unicornlib/procedures.cpp",
+        "native/unicornlib/sim_unicorn.cpp",
+        "native/unicornlib/sim_unicorn.hpp",
+    ],
+    copts = ["-O3", "-std=c++11"],
+    linkopts = ["-ldl"],
+    linkshared = True,
+    linkstatic = True,
+    visibility = ["//visibility:public"],
+    deps = [
+        ":unicornlib_c",
+        "@ifrl_pyvex_source//:headers",
+        "@ifrl_pyvex_source//:shared",
+    ],
+)
+
+_PROTOS = glob(["angr/protos/*.proto"])
+
+genrule(
+    name = "protobufs",
+    srcs = _PROTOS,
+    outs = [p[:-len(".proto")] + suffix for p in _PROTOS for suffix in ["_pb2.py", "_pb2.pyi"]],
+    cmd = """
+        set -eu
+        output="$$PWD/$(RULEDIR)"
+        cd "$$(dirname "$(location angr/protos/cfg.proto)")/../.."
+        "{python}" -m grpc_tools.protoc -I. --python_out="$$output" --pyi_out="$$output" {protos}
+    """.format(python = PROTOBUF_PYTHON, protos = " ".join(_PROTOS)),
+    visibility = ["//visibility:private"],
+)
+
+genrule(
+    name = "rust_extension",
+    srcs = ["//native/angr:rustylib"],
+    outs = ["angr/rustylib.abi3.so"],
+    cmd = "cp $(location //native/angr:rustylib) $@",
+    visibility = ["//visibility:private"],
+)
+
+py_library(
+    name = "angr",
+    srcs = glob(["angr/**/*.py"]) + [p[:-len(".proto")] + "_pb2.py" for p in _PROTOS],
+    data = glob(["angr/**/*"], exclude = ["angr/**/*.py"]) + [
+        ":angr/unicornlib.so",
+        ":rust_extension",
+    ] + [p[:-len(".proto")] + "_pb2.pyi" for p in _PROTOS],
+    imports = ["."],
+    precompile = "disabled",
+    visibility = ["//visibility:public"],
+    deps = [
+        "@ifrl_angr_data_source//:angr_data",
+        "@ifrl_archinfo_source//:archinfo",
+        "@ifrl_cle_source//:cle",
+        "@ifrl_pypcode_source//:pypcode",
+        "@ifrl_pyvex_source//:pyvex",
+    ],
+)
+
+filegroup(
+    name = "products",
+    srcs = [
+        ":angr",
+        ":angr/unicornlib.so",
+        ":protobufs",
+        ":rust_extension",
+        "@ifrl_pypcode_source//:products",
+        "@ifrl_pyvex_source//:products",
+    ],
+    visibility = ["//visibility:public"],
+)

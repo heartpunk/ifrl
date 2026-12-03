@@ -1,1 +1,16 @@
 exports_files(["repository.bzl"], visibility = ["//visibility:public"])
+exports_files(["nix-tools.BUILD.bazel"])
+
+alias(
+    name = "angr",
+    actual = "@ifrl_angr_source//:products",
+    target_compatible_with = ["@platforms//cpu:x86_64", "@platforms//os:linux"],
+    visibility = ["//visibility:public"],
+)
+
+alias(
+    name = "python",
+    actual = "@ifrl_angr_source//:angr",
+    target_compatible_with = ["@platforms//cpu:x86_64", "@platforms//os:linux"],
+    visibility = ["//visibility:public"],
+)

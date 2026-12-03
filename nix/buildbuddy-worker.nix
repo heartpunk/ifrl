@@ -1,4 +1,17 @@
 { pkgs, python }:
+let
+  angrBazel = import ./angr/bazel.nix { inherit pkgs; };
+  angrTools = pkgs.runCommand "ifrl-angr-buildbuddy-tools" { } ''
+    tools="$out/share/ifrl/angr"
+    mkdir -p "$tools"
+    ln -s ${pkgs.stdenv.cc} "$tools/cc"
+    ln -s ${pkgs.rustc} "$tools/rust"
+    ln -s ${pkgs.cargo} "$tools/cargo"
+    ln -s ${pkgs.lib.getLib pkgs.z3} "$tools/z3"
+    ln -s ${angrBazel.cffiPython} "$tools/cffi"
+    ln -s ${angrBazel.protobufPython} "$tools/protobuf"
+  '';
+in
 rec {
   buildbuddyWorkerImage = pkgs.dockerTools.buildLayeredImage {
     name = "ifrl-buildbuddy-worker";
@@ -10,6 +23,8 @@ rec {
       pkgs.stdenv.cc.cc.lib
       pkgs.bash
       pkgs.coreutils
+      # Native Bazel actions use the same pinned Nix store paths as the client.
+      angrTools
       # The executor runs as UID 0 without USER or LOGNAME.
       pkgs.dockerTools.fakeNss
     ];

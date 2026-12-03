@@ -1,0 +1,7 @@
+exports_files(["source.BUILD.bazel"])
+
+alias(
+    name = "vex",
+    actual = "@ifrl_vex_source//:vex",
+    visibility = ["//visibility:public"],
+)
