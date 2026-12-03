@@ -63,7 +63,10 @@
           angr-python = pythonFor system;
           cosmic-ray = pkgs.python312Packages.cosmic-ray;
           exit-codes = pkgs.python312Packages.exit-codes;
-        });
+        } // nixpkgs.lib.optionalAttrs (system == "x86_64-linux") (import ./nix/buildbuddy-worker.nix {
+          inherit pkgs;
+          python = pythonFor system;
+        }));
 
       devShells = forAllSystems (system:
         let
