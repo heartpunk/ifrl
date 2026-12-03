@@ -1,6 +1,6 @@
 diff --git a/Aesop/BUILD.bazel b/Aesop/BUILD.bazel
 new file mode 100644
-index 0000000..62742ad
+index 0000000..a1f77c1
 --- /dev/null
 +++ b/Aesop/BUILD.bazel
 @@ -0,0 +1,858 @@
@@ -864,7 +864,7 @@ index 0000000..62742ad
 +)
 diff --git a/Aesop/Builder/BUILD.bazel b/Aesop/Builder/BUILD.bazel
 new file mode 100644
-index 0000000..f59bf79
+index 0000000..1859c0c
 --- /dev/null
 +++ b/Aesop/Builder/BUILD.bazel
 @@ -0,0 +1,455 @@
@@ -1325,7 +1325,7 @@ index 0000000..f59bf79
 +)
 diff --git a/Aesop/BuiltinRules/BUILD.bazel b/Aesop/BuiltinRules/BUILD.bazel
 new file mode 100644
-index 0000000..f5f0cb7
+index 0000000..1434d0b
 --- /dev/null
 +++ b/Aesop/BuiltinRules/BUILD.bazel
 @@ -0,0 +1,900 @@
@@ -2231,7 +2231,7 @@ index 0000000..f5f0cb7
 +)
 diff --git a/Aesop/Forward/BUILD.bazel b/Aesop/Forward/BUILD.bazel
 new file mode 100644
-index 0000000..d0b217a
+index 0000000..a021a33
 --- /dev/null
 +++ b/Aesop/Forward/BUILD.bazel
 @@ -0,0 +1,182 @@
@@ -2419,7 +2419,7 @@ index 0000000..d0b217a
 +)
 diff --git a/Aesop/Forward/Match/BUILD.bazel b/Aesop/Forward/Match/BUILD.bazel
 new file mode 100644
-index 0000000..d051f9f
+index 0000000..74f2c85
 --- /dev/null
 +++ b/Aesop/Forward/Match/BUILD.bazel
 @@ -0,0 +1,35 @@
@@ -2460,7 +2460,7 @@ index 0000000..d051f9f
 +)
 diff --git a/Aesop/Forward/State/BUILD.bazel b/Aesop/Forward/State/BUILD.bazel
 new file mode 100644
-index 0000000..57cbf30
+index 0000000..6caffcd
 --- /dev/null
 +++ b/Aesop/Forward/State/BUILD.bazel
 @@ -0,0 +1,203 @@
@@ -2669,7 +2669,7 @@ index 0000000..57cbf30
 +)
 diff --git a/Aesop/Frontend/BUILD.bazel b/Aesop/Frontend/BUILD.bazel
 new file mode 100644
-index 0000000..b137171
+index 0000000..150a43c
 --- /dev/null
 +++ b/Aesop/Frontend/BUILD.bazel
 @@ -0,0 +1,555 @@
@@ -3230,7 +3230,7 @@ index 0000000..b137171
 +)
 diff --git a/Aesop/Frontend/Extension/BUILD.bazel b/Aesop/Frontend/Extension/BUILD.bazel
 new file mode 100644
-index 0000000..d8f3c96
+index 0000000..722a53e
 --- /dev/null
 +++ b/Aesop/Frontend/Extension/BUILD.bazel
 @@ -0,0 +1,61 @@
@@ -3297,7 +3297,7 @@ index 0000000..d8f3c96
 +)
 diff --git a/Aesop/Index/BUILD.bazel b/Aesop/Index/BUILD.bazel
 new file mode 100644
-index 0000000..ffebb1f
+index 0000000..63a9860
 --- /dev/null
 +++ b/Aesop/Index/BUILD.bazel
 @@ -0,0 +1,97 @@
@@ -3400,7 +3400,7 @@ index 0000000..ffebb1f
 +)
 diff --git a/Aesop/Options/BUILD.bazel b/Aesop/Options/BUILD.bazel
 new file mode 100644
-index 0000000..0af47de
+index 0000000..848d589
 --- /dev/null
 +++ b/Aesop/Options/BUILD.bazel
 @@ -0,0 +1,26 @@
@@ -3432,7 +3432,7 @@ index 0000000..0af47de
 +)
 diff --git a/Aesop/Rule/BUILD.bazel b/Aesop/Rule/BUILD.bazel
 new file mode 100644
-index 0000000..a21ae76
+index 0000000..2ba292a
 --- /dev/null
 +++ b/Aesop/Rule/BUILD.bazel
 @@ -0,0 +1,86 @@
@@ -3524,7 +3524,7 @@ index 0000000..a21ae76
 +)
 diff --git a/Aesop/RulePattern/BUILD.bazel b/Aesop/RulePattern/BUILD.bazel
 new file mode 100644
-index 0000000..33e9c5b
+index 0000000..8fd3a88
 --- /dev/null
 +++ b/Aesop/RulePattern/BUILD.bazel
 @@ -0,0 +1,24 @@
@@ -3554,7 +3554,7 @@ index 0000000..33e9c5b
 +)
 diff --git a/Aesop/RuleSet/BUILD.bazel b/Aesop/RuleSet/BUILD.bazel
 new file mode 100644
-index 0000000..92d529c
+index 0000000..a1dacbc
 --- /dev/null
 +++ b/Aesop/RuleSet/BUILD.bazel
 @@ -0,0 +1,71 @@
@@ -3631,7 +3631,7 @@ index 0000000..92d529c
 +)
 diff --git a/Aesop/RuleTac/BUILD.bazel b/Aesop/RuleTac/BUILD.bazel
 new file mode 100644
-index 0000000..b581119
+index 0000000..ec8f1de
 --- /dev/null
 +++ b/Aesop/RuleTac/BUILD.bazel
 @@ -0,0 +1,337 @@
@@ -3974,7 +3974,7 @@ index 0000000..b581119
 +)
 diff --git a/Aesop/RuleTac/Forward/BUILD.bazel b/Aesop/RuleTac/Forward/BUILD.bazel
 new file mode 100644
-index 0000000..a9e0c4b
+index 0000000..c4bafa4
 --- /dev/null
 +++ b/Aesop/RuleTac/Forward/BUILD.bazel
 @@ -0,0 +1,20 @@
@@ -4000,7 +4000,7 @@ index 0000000..a9e0c4b
 +)
 diff --git a/Aesop/Script/BUILD.bazel b/Aesop/Script/BUILD.bazel
 new file mode 100644
-index 0000000..b68ec98
+index 0000000..d2ed9a8
 --- /dev/null
 +++ b/Aesop/Script/BUILD.bazel
 @@ -0,0 +1,359 @@
@@ -4365,7 +4365,7 @@ index 0000000..b68ec98
 +)
 diff --git a/Aesop/Search/BUILD.bazel b/Aesop/Search/BUILD.bazel
 new file mode 100644
-index 0000000..7190d5a
+index 0000000..60cbd8d
 --- /dev/null
 +++ b/Aesop/Search/BUILD.bazel
 @@ -0,0 +1,509 @@
@@ -4880,7 +4880,7 @@ index 0000000..7190d5a
 +)
 diff --git a/Aesop/Search/Expansion/BUILD.bazel b/Aesop/Search/Expansion/BUILD.bazel
 new file mode 100644
-index 0000000..6b1c2e2
+index 0000000..ba78a5e
 --- /dev/null
 +++ b/Aesop/Search/Expansion/BUILD.bazel
 @@ -0,0 +1,135 @@
@@ -5021,7 +5021,7 @@ index 0000000..6b1c2e2
 +)
 diff --git a/Aesop/Search/Queue/BUILD.bazel b/Aesop/Search/Queue/BUILD.bazel
 new file mode 100644
-index 0000000..dbfdfb9
+index 0000000..fce910f
 --- /dev/null
 +++ b/Aesop/Search/Queue/BUILD.bazel
 @@ -0,0 +1,60 @@
@@ -5087,7 +5087,7 @@ index 0000000..dbfdfb9
 +)
 diff --git a/Aesop/Stats/BUILD.bazel b/Aesop/Stats/BUILD.bazel
 new file mode 100644
-index 0000000..6e09562
+index 0000000..8752295
 --- /dev/null
 +++ b/Aesop/Stats/BUILD.bazel
 @@ -0,0 +1,85 @@
@@ -5178,7 +5178,7 @@ index 0000000..6e09562
 +)
 diff --git a/Aesop/Tree/BUILD.bazel b/Aesop/Tree/BUILD.bazel
 new file mode 100644
-index 0000000..5a00ab5
+index 0000000..d4f5ee1
 --- /dev/null
 +++ b/Aesop/Tree/BUILD.bazel
 @@ -0,0 +1,830 @@
@@ -6014,7 +6014,7 @@ index 0000000..5a00ab5
 +)
 diff --git a/Aesop/Tree/Data/BUILD.bazel b/Aesop/Tree/Data/BUILD.bazel
 new file mode 100644
-index 0000000..c7a89ab
+index 0000000..43458b5
 --- /dev/null
 +++ b/Aesop/Tree/Data/BUILD.bazel
 @@ -0,0 +1,55 @@
@@ -6075,7 +6075,7 @@ index 0000000..c7a89ab
 +)
 diff --git a/Aesop/Util/BUILD.bazel b/Aesop/Util/BUILD.bazel
 new file mode 100644
-index 0000000..47e3e9b
+index 0000000..ca8137c
 --- /dev/null
 +++ b/Aesop/Util/BUILD.bazel
 @@ -0,0 +1,79 @@
@@ -6160,7 +6160,7 @@ index 0000000..47e3e9b
 +)
 diff --git a/Aesop/Util/Tactic/BUILD.bazel b/Aesop/Util/Tactic/BUILD.bazel
 new file mode 100644
-index 0000000..dc7c6d1
+index 0000000..f11d77e
 --- /dev/null
 +++ b/Aesop/Util/Tactic/BUILD.bazel
 @@ -0,0 +1,33 @@
@@ -6199,7 +6199,7 @@ index 0000000..dc7c6d1
 +)
 diff --git a/BUILD.bazel b/BUILD.bazel
 new file mode 100644
-index 0000000..f46449e
+index 0000000..3ceb53d
 --- /dev/null
 +++ b/BUILD.bazel
 @@ -0,0 +1,319 @@
