@@ -1,0 +1,67 @@
+# FloatLib compiler actions from RewindVM run e7319c83128ddf33.
+load("//:floatlib_imports.bzl", "FLOATLIB_EXTERNAL_IMPORTS", "FLOATLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "MagnitudeRounding",
+    src = "@ifrl_floatlib_source//:FloatLib/Numerics/Quantization/Deterministic/MagnitudeRounding.lean",
+    module_name = "FloatLib.Numerics.Quantization.Deterministic.MagnitudeRounding",
+    package_name = "floatlib",
+    flags = ["--json"],
+    options = FLOATLIB_OPTIONS,
+    worker = True,
+    deps = FLOATLIB_EXTERNAL_IMPORTS["FloatLib.Numerics.Quantization.Deterministic.MagnitudeRounding"] + [
+        ":Quotient",
+        ":ShiftRight",
+    ],
+)
+
+lean_module(
+    name = "ModularPower",
+    src = "@ifrl_floatlib_source//:FloatLib/Numerics/Quantization/Deterministic/ModularPower.lean",
+    module_name = "FloatLib.Numerics.Quantization.Deterministic.ModularPower",
+    package_name = "floatlib",
+    flags = ["--json"],
+    options = FLOATLIB_OPTIONS,
+    worker = True,
+    deps = FLOATLIB_EXTERNAL_IMPORTS["FloatLib.Numerics.Quantization.Deterministic.ModularPower"],
+)
+
+lean_module(
+    name = "Quotient",
+    src = "@ifrl_floatlib_source//:FloatLib/Numerics/Quantization/Deterministic/Quotient.lean",
+    module_name = "FloatLib.Numerics.Quantization.Deterministic.Quotient",
+    package_name = "floatlib",
+    flags = ["--json"],
+    options = FLOATLIB_OPTIONS,
+    worker = True,
+    deps = FLOATLIB_EXTERNAL_IMPORTS["FloatLib.Numerics.Quantization.Deterministic.Quotient"],
+)
+
+lean_module(
+    name = "Rational",
+    src = "@ifrl_floatlib_source//:FloatLib/Numerics/Quantization/Deterministic/Rational.lean",
+    module_name = "FloatLib.Numerics.Quantization.Deterministic.Rational",
+    package_name = "floatlib",
+    flags = ["--json"],
+    options = FLOATLIB_OPTIONS,
+    worker = True,
+    deps = FLOATLIB_EXTERNAL_IMPORTS["FloatLib.Numerics.Quantization.Deterministic.Rational"] + [
+        ":Quotient",
+    ],
+)
+
+lean_module(
+    name = "ShiftRight",
+    src = "@ifrl_floatlib_source//:FloatLib/Numerics/Quantization/Deterministic/ShiftRight.lean",
+    module_name = "FloatLib.Numerics.Quantization.Deterministic.ShiftRight",
+    package_name = "floatlib",
+    flags = ["--json"],
+    options = FLOATLIB_OPTIONS,
+    worker = True,
+    deps = FLOATLIB_EXTERNAL_IMPORTS["FloatLib.Numerics.Quantization.Deterministic.ShiftRight"] + [
+        ":Quotient",
+    ],
+)

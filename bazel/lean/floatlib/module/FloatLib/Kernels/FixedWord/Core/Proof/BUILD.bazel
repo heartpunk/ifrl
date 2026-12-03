@@ -1,0 +1,66 @@
+# FloatLib compiler actions from RewindVM run e7319c83128ddf33.
+load("//:floatlib_imports.bzl", "FLOATLIB_EXTERNAL_IMPORTS", "FLOATLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Rounding",
+    src = "@ifrl_floatlib_source//:FloatLib/Kernels/FixedWord/Core/Proof/Rounding.lean",
+    module_name = "FloatLib.Kernels.FixedWord.Core.Proof.Rounding",
+    package_name = "floatlib",
+    flags = ["--json"],
+    options = FLOATLIB_OPTIONS,
+    worker = True,
+    deps = FLOATLIB_EXTERNAL_IMPORTS["FloatLib.Kernels.FixedWord.Core.Proof.Rounding"] + [
+        ":Word",
+        "//FloatLib/Kernels/FixedWord/Core:Runtime",
+        "//FloatLib/Numerics/Quantization/Deterministic:MagnitudeRounding",
+        "//FloatLib/Numerics/Quantization/Deterministic:ModularPower",
+        "//FloatLib/Numerics/Quantization/Deterministic:Quotient",
+        "//FloatLib/Numerics/Quantization/Deterministic:Rational",
+        "//FloatLib/Numerics/Quantization/Deterministic:ShiftRight",
+        "//FloatLib/Numerics/Quantization:Deterministic",
+        "//FloatLib/Numerics/ShiftRightJam:Proof",
+        "//FloatLib/Numerics:ShiftRightJam",
+    ],
+)
+
+lean_module(
+    name = "UInt128",
+    src = "@ifrl_floatlib_source//:FloatLib/Kernels/FixedWord/Core/Proof/UInt128.lean",
+    module_name = "FloatLib.Kernels.FixedWord.Core.Proof.UInt128",
+    package_name = "floatlib",
+    flags = ["--json"],
+    options = FLOATLIB_OPTIONS,
+    worker = True,
+    deps = FLOATLIB_EXTERNAL_IMPORTS["FloatLib.Kernels.FixedWord.Core.Proof.UInt128"] + [
+        ":Word",
+        "//FloatLib/Kernels/FixedWord/Core:Runtime",
+        "//FloatLib/Numerics/Quantization/Deterministic:MagnitudeRounding",
+        "//FloatLib/Numerics/Quantization/Deterministic:ModularPower",
+        "//FloatLib/Numerics/Quantization/Deterministic:Quotient",
+        "//FloatLib/Numerics/Quantization/Deterministic:Rational",
+        "//FloatLib/Numerics/Quantization/Deterministic:ShiftRight",
+        "//FloatLib/Numerics/Quantization:Deterministic",
+    ],
+)
+
+lean_module(
+    name = "Word",
+    src = "@ifrl_floatlib_source//:FloatLib/Kernels/FixedWord/Core/Proof/Word.lean",
+    module_name = "FloatLib.Kernels.FixedWord.Core.Proof.Word",
+    package_name = "floatlib",
+    flags = ["--json"],
+    options = FLOATLIB_OPTIONS,
+    worker = True,
+    deps = FLOATLIB_EXTERNAL_IMPORTS["FloatLib.Kernels.FixedWord.Core.Proof.Word"] + [
+        "//FloatLib/Kernels/FixedWord/Core:Runtime",
+        "//FloatLib/Numerics/Quantization/Deterministic:MagnitudeRounding",
+        "//FloatLib/Numerics/Quantization/Deterministic:ModularPower",
+        "//FloatLib/Numerics/Quantization/Deterministic:Quotient",
+        "//FloatLib/Numerics/Quantization/Deterministic:Rational",
+        "//FloatLib/Numerics/Quantization/Deterministic:ShiftRight",
+        "//FloatLib/Numerics/Quantization:Deterministic",
+    ],
+)

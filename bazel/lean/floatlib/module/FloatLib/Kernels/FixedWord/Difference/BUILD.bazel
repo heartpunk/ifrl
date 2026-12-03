@@ -1,0 +1,49 @@
+# FloatLib compiler actions from RewindVM run e7319c83128ddf33.
+load("//:floatlib_imports.bzl", "FLOATLIB_EXTERNAL_IMPORTS", "FLOATLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Proof",
+    src = "@ifrl_floatlib_source//:FloatLib/Kernels/FixedWord/Difference/Proof.lean",
+    module_name = "FloatLib.Kernels.FixedWord.Difference.Proof",
+    package_name = "floatlib",
+    flags = ["--json"],
+    options = FLOATLIB_OPTIONS,
+    worker = True,
+    deps = FLOATLIB_EXTERNAL_IMPORTS["FloatLib.Kernels.FixedWord.Difference.Proof"] + [
+        "//FloatLib/Kernels/FixedWord/Core/Proof:Rounding",
+        "//FloatLib/Kernels/FixedWord/Core/Proof:UInt128",
+        "//FloatLib/Kernels/FixedWord/Core/Proof:Word",
+        "//FloatLib/Kernels/FixedWord/Core:Proof",
+        "//FloatLib/Kernels/FixedWord/Core:Runtime",
+        ":Runtime",
+        "//FloatLib/Numerics/Quantization/Deterministic:MagnitudeRounding",
+        "//FloatLib/Numerics/Quantization/Deterministic:ModularPower",
+        "//FloatLib/Numerics/Quantization/Deterministic:Quotient",
+        "//FloatLib/Numerics/Quantization/Deterministic:Rational",
+        "//FloatLib/Numerics/Quantization/Deterministic:ShiftRight",
+        "//FloatLib/Numerics/Quantization:Deterministic",
+        "//FloatLib/Numerics:ShiftRightJam",
+    ],
+)
+
+lean_module(
+    name = "Runtime",
+    src = "@ifrl_floatlib_source//:FloatLib/Kernels/FixedWord/Difference/Runtime.lean",
+    module_name = "FloatLib.Kernels.FixedWord.Difference.Runtime",
+    package_name = "floatlib",
+    flags = ["--json"],
+    options = FLOATLIB_OPTIONS,
+    worker = True,
+    deps = FLOATLIB_EXTERNAL_IMPORTS["FloatLib.Kernels.FixedWord.Difference.Runtime"] + [
+        "//FloatLib/Kernels/FixedWord/Core:Runtime",
+        "//FloatLib/Numerics/Quantization/Deterministic:MagnitudeRounding",
+        "//FloatLib/Numerics/Quantization/Deterministic:ModularPower",
+        "//FloatLib/Numerics/Quantization/Deterministic:Quotient",
+        "//FloatLib/Numerics/Quantization/Deterministic:Rational",
+        "//FloatLib/Numerics/Quantization/Deterministic:ShiftRight",
+        "//FloatLib/Numerics/Quantization:Deterministic",
+    ],
+)

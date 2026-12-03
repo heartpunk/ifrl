@@ -1,0 +1,32 @@
+# FloatLib compiler actions from RewindVM run e7319c83128ddf33.
+load("//:floatlib_imports.bzl", "FLOATLIB_EXTERNAL_IMPORTS", "FLOATLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Proof",
+    src = "@ifrl_floatlib_source//:FloatLib/Numerics/Exact/Dyadic/Comparison/Proof.lean",
+    module_name = "FloatLib.Numerics.Exact.Dyadic.Comparison.Proof",
+    package_name = "floatlib",
+    flags = ["--json"],
+    options = FLOATLIB_OPTIONS,
+    worker = True,
+    deps = FLOATLIB_EXTERNAL_IMPORTS["FloatLib.Numerics.Exact.Dyadic.Comparison.Proof"] + [
+        ":Runtime",
+        "//FloatLib/Numerics/Exact/Dyadic:Basic",
+    ],
+)
+
+lean_module(
+    name = "Runtime",
+    src = "@ifrl_floatlib_source//:FloatLib/Numerics/Exact/Dyadic/Comparison/Runtime.lean",
+    module_name = "FloatLib.Numerics.Exact.Dyadic.Comparison.Runtime",
+    package_name = "floatlib",
+    flags = ["--json"],
+    options = FLOATLIB_OPTIONS,
+    worker = True,
+    deps = FLOATLIB_EXTERNAL_IMPORTS["FloatLib.Numerics.Exact.Dyadic.Comparison.Runtime"] + [
+        "//FloatLib/Numerics/Exact/Dyadic:Basic",
+    ],
+)

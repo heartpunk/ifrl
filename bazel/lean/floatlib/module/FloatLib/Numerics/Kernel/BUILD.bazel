@@ -1,0 +1,48 @@
+# FloatLib compiler actions from RewindVM run e7319c83128ddf33.
+load("//:floatlib_imports.bzl", "FLOATLIB_EXTERNAL_IMPORTS", "FLOATLIB_OPTIONS")
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Bits",
+    src = "@ifrl_floatlib_source//:FloatLib/Numerics/Kernel/Bits.lean",
+    module_name = "FloatLib.Numerics.Kernel.Bits",
+    package_name = "floatlib",
+    flags = ["--json"],
+    options = FLOATLIB_OPTIONS,
+    worker = True,
+)
+
+lean_module(
+    name = "Log2",
+    src = "@ifrl_floatlib_source//:FloatLib/Numerics/Kernel/Log2.lean",
+    module_name = "FloatLib.Numerics.Kernel.Log2",
+    package_name = "floatlib",
+    flags = ["--json"],
+    options = FLOATLIB_OPTIONS,
+    worker = True,
+    deps = FLOATLIB_EXTERNAL_IMPORTS["FloatLib.Numerics.Kernel.Log2"] + [
+        "//FloatLib/Numerics/Kernel/Bits/Proof:Lanes",
+        "//FloatLib/Numerics/Kernel/Bits/Proof:Length",
+        ":Bits",
+        ":Z",
+        "//FloatLib/Numerics/Packed/Proof:Digits",
+        "//FloatLib/Numerics/Packed:Basic",
+        "//FloatLib/Tactic:CompiledAs",
+        "//FloatLib/Util:Declaration",
+    ],
+)
+
+lean_module(
+    name = "Z",
+    src = "@ifrl_floatlib_source//:FloatLib/Numerics/Kernel/Z.lean",
+    module_name = "FloatLib.Numerics.Kernel.Z",
+    package_name = "floatlib",
+    flags = ["--json"],
+    options = FLOATLIB_OPTIONS,
+    worker = True,
+    deps = [
+        ":Bits",
+    ],
+)
