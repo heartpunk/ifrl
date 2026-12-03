@@ -1,4 +1,4 @@
-# Load this file with --bazelrc, then select --config=buildbuddy.
+# Select this profile with --config=buildbuddy and pass the worker image digest.
 # Credentials belong in the user's local Bazel RC.
 build:buildbuddy --bes_results_url=https://app.buildbuddy.io/invocation/
 build:buildbuddy --bes_backend=grpcs://remote.buildbuddy.io
@@ -11,4 +11,3 @@ build:buildbuddy --remote_download_outputs=toplevel
 build:buildbuddy --remote_timeout=20m
 build:buildbuddy --jobs=80
 build:buildbuddy --noannounce_rc
-build:buildbuddy --remote_default_exec_properties=container-image=docker://ghcr.io/heartpunk/wruh-dev@sha256:df095016c8496abfa0b205377bce9dff44717ea8c4b2191a4c64faf1e449efc1

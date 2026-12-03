@@ -25,6 +25,23 @@ worker/REAPI execution machinery.
 The profile copies are an extraction draft. They preserve current differences
 so the suite can perform a later, focused unification and validation pass.
 
+## BuildBuddy
+
+IFRL publishes a shared Nix worker image with the pinned Lean and Angr
+toolchains. The [image workflow](.github/workflows/buildbuddy-worker.yml)
+reports the immutable GHCR digest. Put BuildBuddy credentials in your local
+`~/.bazelrc`. IFRL loads the shared profile automatically. Other repositories
+can import `bazel/buildbuddy.bazelrc` and use the same image digest.
+
+```sh
+bazel build --config=buildbuddy \
+  --remote_default_exec_properties="container-image=docker://$IFRL_BUILDBUDDY_IMAGE" \
+  //bazel/lean/aesop:aesop
+```
+
+Set `IFRL_BUILDBUDDY_IMAGE` to the `ghcr.io/heartpunk/ifrl-buildbuddy-worker@sha256:…`
+value reported by the workflow.
+
 ## Shared Angr runtime
 
 `overlays.angr` applies IFRL's Angr and PyVEX fixes to a Nixpkgs import.
