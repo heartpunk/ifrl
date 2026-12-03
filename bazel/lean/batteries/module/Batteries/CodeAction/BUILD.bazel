@@ -1,0 +1,70 @@
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Attr",
+    src = "@ifrl_batteries_source//:Batteries/CodeAction/Attr.lean",
+    module_name = "Batteries.CodeAction.Attr",
+    package_name = "batteries",
+    flags = ["--json"],
+    options = {"linter.missingDocs": True},
+    worker = True,
+    deps = [
+    ],
+)
+
+lean_module(
+    name = "Basic",
+    src = "@ifrl_batteries_source//:Batteries/CodeAction/Basic.lean",
+    module_name = "Batteries.CodeAction.Basic",
+    package_name = "batteries",
+    flags = ["--json"],
+    options = {"linter.missingDocs": True},
+    worker = True,
+    deps = [
+        "//Batteries/CodeAction:Attr",
+    ],
+)
+
+lean_module(
+    name = "Deprecated",
+    src = "@ifrl_batteries_source//:Batteries/CodeAction/Deprecated.lean",
+    module_name = "Batteries.CodeAction.Deprecated",
+    package_name = "batteries",
+    flags = ["--json"],
+    options = {"linter.missingDocs": True},
+    worker = True,
+    deps = [
+    ],
+)
+
+lean_module(
+    name = "Match",
+    src = "@ifrl_batteries_source//:Batteries/CodeAction/Match.lean",
+    module_name = "Batteries.CodeAction.Match",
+    package_name = "batteries",
+    flags = ["--json"],
+    options = {"linter.missingDocs": True},
+    worker = True,
+    deps = [
+        "//Batteries/Lean:Position",
+        "//Batteries/Data/List:Basic",
+        "//Batteries/CodeAction:Misc",
+        "//Batteries/CodeAction:Attr",
+    ],
+)
+
+lean_module(
+    name = "Misc",
+    src = "@ifrl_batteries_source//:Batteries/CodeAction/Misc.lean",
+    module_name = "Batteries.CodeAction.Misc",
+    package_name = "batteries",
+    flags = ["--json"],
+    options = {"linter.missingDocs": True},
+    worker = True,
+    deps = [
+        "//Batteries/Lean:Position",
+        "//Batteries/CodeAction:Attr",
+    ],
+)

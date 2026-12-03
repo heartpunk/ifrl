@@ -138,6 +138,14 @@ def _lean_repositories(ctx):
         patches = [Label("//bazel/lean/aesop:aesop.patch")],
         patch_strip = 1,
     )
+    batteries = revisions["batteries"]
+    http_archive(
+        name = "ifrl_batteries_source",
+        url = "https://codeload.github.com/leanprover-community/batteries/tar.gz/" + batteries,
+        sha256 = "dfb91e30d8a0f7665d3b7c1ca7ffcae70e973d35a6a6cea09a913589a64fd016",
+        strip_prefix = "batteries-" + batteries,
+        build_file = Label("//bazel/lean/batteries:source.BUILD.bazel"),
+    )
     floatlib = revisions["floatlib"]
     http_archive(
         name = "ifrl_floatlib_source",
@@ -158,3 +166,10 @@ def _floatlib_module(ctx):
     return ctx.extension_metadata(reproducible = True)
 
 floatlib_module = module_extension(implementation = _floatlib_module)
+
+def _batteries_module(ctx):
+    parent = ctx.path(Label("//bazel/lean/batteries:source.BUILD.bazel")).dirname
+    local_repository(name = "ifrl_batteries", path = str(parent.get_child("module")))
+    return ctx.extension_metadata(reproducible = True)
+
+batteries_module = module_extension(implementation = _batteries_module)

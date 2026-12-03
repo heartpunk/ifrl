@@ -1,0 +1,28 @@
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "AlternativeMonad",
+    src = "@ifrl_batteries_source//:Batteries/Control/AlternativeMonad.lean",
+    module_name = "Batteries.Control.AlternativeMonad",
+    package_name = "batteries",
+    flags = ["--json"],
+    options = {"linter.missingDocs": True},
+    worker = True,
+    deps = [
+        "//Batteries/Control:Lemmas",
+    ],
+)
+
+lean_module(
+    name = "Lemmas",
+    src = "@ifrl_batteries_source//:Batteries/Control/Lemmas.lean",
+    module_name = "Batteries.Control.Lemmas",
+    package_name = "batteries",
+    flags = ["--json"],
+    options = {"linter.missingDocs": True},
+    worker = True,
+    deps = [
+    ],
+)

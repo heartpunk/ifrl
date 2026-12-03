@@ -1,0 +1,19 @@
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Basic",
+    src = "@ifrl_batteries_source//:Batteries/Control/Nondet/Basic.lean",
+    module_name = "Batteries.Control.Nondet.Basic",
+    package_name = "batteries",
+    flags = ["--json"],
+    options = {"linter.missingDocs": True},
+    worker = True,
+    deps = [
+        "//Batteries/Tactic/Lint:Misc",
+        "//Batteries/Tactic/Lint:Basic",
+        "//Batteries/Data/MLList:Basic",
+        "//Batteries/Control:AlternativeMonad",
+    ],
+)

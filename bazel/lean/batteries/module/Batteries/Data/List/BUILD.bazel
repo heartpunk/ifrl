@@ -1,0 +1,60 @@
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Basic",
+    src = "@ifrl_batteries_source//:Batteries/Data/List/Basic.lean",
+    module_name = "Batteries.Data.List.Basic",
+    package_name = "batteries",
+    flags = ["--json"],
+    options = {"linter.missingDocs": True},
+    worker = True,
+    deps = [
+    ],
+)
+
+lean_module(
+    name = "Lemmas",
+    src = "@ifrl_batteries_source//:Batteries/Data/List/Lemmas.lean",
+    module_name = "Batteries.Data.List.Lemmas",
+    package_name = "batteries",
+    flags = ["--json"],
+    options = {"linter.missingDocs": True},
+    worker = True,
+    deps = [
+        "//Batteries/Tactic:Alias",
+        "//Batteries/Data/List:Basic",
+        "//Batteries/Control/ForInStep:Lemmas",
+        "//Batteries/Control/ForInStep:Basic",
+        "//Batteries/CodeAction:Deprecated",
+    ],
+)
+
+lean_module(
+    name = "Pairwise",
+    src = "@ifrl_batteries_source//:Batteries/Data/List/Pairwise.lean",
+    module_name = "Batteries.Data.List.Pairwise",
+    package_name = "batteries",
+    flags = ["--json"],
+    options = {"linter.missingDocs": True},
+    worker = True,
+    deps = [
+        "//Batteries/Data/List:Basic",
+    ],
+)
+
+lean_module(
+    name = "Perm",
+    src = "@ifrl_batteries_source//:Batteries/Data/List/Perm.lean",
+    module_name = "Batteries.Data.List.Perm",
+    package_name = "batteries",
+    flags = ["--json"],
+    options = {"linter.missingDocs": True},
+    worker = True,
+    deps = [
+        "//Batteries/Data/List:Lemmas",
+        "//Batteries/Data/List:Basic",
+        "//Batteries/Control/ForInStep:Basic",
+    ],
+)

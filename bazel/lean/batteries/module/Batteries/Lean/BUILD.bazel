@@ -1,0 +1,137 @@
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "AttributeExtra",
+    src = "@ifrl_batteries_source//:Batteries/Lean/AttributeExtra.lean",
+    module_name = "Batteries.Lean.AttributeExtra",
+    package_name = "batteries",
+    flags = ["--json"],
+    options = {"linter.missingDocs": True},
+    worker = True,
+    deps = [
+        "//Batteries/Lean:TagAttribute",
+    ],
+)
+
+lean_module(
+    name = "Except",
+    src = "@ifrl_batteries_source//:Batteries/Lean/Except.lean",
+    module_name = "Batteries.Lean.Except",
+    package_name = "batteries",
+    flags = ["--json"],
+    options = {"linter.missingDocs": True},
+    worker = True,
+    deps = [
+        "//Batteries/Data:Except",
+    ],
+)
+
+lean_module(
+    name = "Expr",
+    src = "@ifrl_batteries_source//:Batteries/Lean/Expr.lean",
+    module_name = "Batteries.Lean.Expr",
+    package_name = "batteries",
+    flags = ["--json"],
+    options = {"linter.missingDocs": True},
+    worker = True,
+    deps = [
+    ],
+)
+
+lean_module(
+    name = "HashSet",
+    src = "@ifrl_batteries_source//:Batteries/Lean/HashSet.lean",
+    module_name = "Batteries.Lean.HashSet",
+    package_name = "batteries",
+    flags = ["--json"],
+    options = {"linter.missingDocs": True},
+    worker = True,
+    deps = [
+    ],
+)
+
+lean_module(
+    name = "MonadBacktrack",
+    src = "@ifrl_batteries_source//:Batteries/Lean/MonadBacktrack.lean",
+    module_name = "Batteries.Lean.MonadBacktrack",
+    package_name = "batteries",
+    flags = ["--json"],
+    options = {"linter.missingDocs": True},
+    worker = True,
+    deps = [
+    ],
+)
+
+lean_module(
+    name = "NameMapAttribute",
+    src = "@ifrl_batteries_source//:Batteries/Lean/NameMapAttribute.lean",
+    module_name = "Batteries.Lean.NameMapAttribute",
+    package_name = "batteries",
+    flags = ["--json"],
+    options = {"linter.missingDocs": True},
+    worker = True,
+    deps = [
+    ],
+)
+
+lean_module(
+    name = "PersistentHashMap",
+    src = "@ifrl_batteries_source//:Batteries/Lean/PersistentHashMap.lean",
+    module_name = "Batteries.Lean.PersistentHashMap",
+    package_name = "batteries",
+    flags = ["--json"],
+    options = {"linter.missingDocs": True},
+    worker = True,
+    deps = [
+    ],
+)
+
+lean_module(
+    name = "PersistentHashSet",
+    src = "@ifrl_batteries_source//:Batteries/Lean/PersistentHashSet.lean",
+    module_name = "Batteries.Lean.PersistentHashSet",
+    package_name = "batteries",
+    flags = ["--json"],
+    options = {"linter.missingDocs": True},
+    worker = True,
+    deps = [
+    ],
+)
+
+lean_module(
+    name = "Position",
+    src = "@ifrl_batteries_source//:Batteries/Lean/Position.lean",
+    module_name = "Batteries.Lean.Position",
+    package_name = "batteries",
+    flags = ["--json"],
+    options = {"linter.missingDocs": True},
+    worker = True,
+    deps = [
+    ],
+)
+
+lean_module(
+    name = "Syntax",
+    src = "@ifrl_batteries_source//:Batteries/Lean/Syntax.lean",
+    module_name = "Batteries.Lean.Syntax",
+    package_name = "batteries",
+    flags = ["--json"],
+    options = {"linter.missingDocs": True},
+    worker = True,
+    deps = [
+    ],
+)
+
+lean_module(
+    name = "TagAttribute",
+    src = "@ifrl_batteries_source//:Batteries/Lean/TagAttribute.lean",
+    module_name = "Batteries.Lean.TagAttribute",
+    package_name = "batteries",
+    flags = ["--json"],
+    options = {"linter.missingDocs": True},
+    worker = True,
+    deps = [
+    ],
+)

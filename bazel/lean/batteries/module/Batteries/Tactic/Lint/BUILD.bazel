@@ -1,0 +1,68 @@
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Basic",
+    src = "@ifrl_batteries_source//:Batteries/Tactic/Lint/Basic.lean",
+    module_name = "Batteries.Tactic.Lint.Basic",
+    package_name = "batteries",
+    flags = ["--json"],
+    options = {"linter.missingDocs": True},
+    worker = True,
+    deps = [
+    ],
+)
+
+lean_module(
+    name = "Frontend",
+    src = "@ifrl_batteries_source//:Batteries/Tactic/Lint/Frontend.lean",
+    module_name = "Batteries.Tactic.Lint.Frontend",
+    package_name = "batteries",
+    flags = ["--json"],
+    options = {"linter.missingDocs": True},
+    worker = True,
+    deps = [
+        "//Batteries/Tactic/Lint:Basic",
+    ],
+)
+
+lean_module(
+    name = "Misc",
+    src = "@ifrl_batteries_source//:Batteries/Tactic/Lint/Misc.lean",
+    module_name = "Batteries.Tactic.Lint.Misc",
+    package_name = "batteries",
+    flags = ["--json"],
+    options = {"linter.missingDocs": True},
+    worker = True,
+    deps = [
+        "//Batteries/Tactic/Lint:Basic",
+    ],
+)
+
+lean_module(
+    name = "Simp",
+    src = "@ifrl_batteries_source//:Batteries/Tactic/Lint/Simp.lean",
+    module_name = "Batteries.Tactic.Lint.Simp",
+    package_name = "batteries",
+    flags = ["--json"],
+    options = {"linter.missingDocs": True},
+    worker = True,
+    deps = [
+        "//Batteries/Util:LibraryNote",
+        "//Batteries/Tactic/Lint:Basic",
+    ],
+)
+
+lean_module(
+    name = "TypeClass",
+    src = "@ifrl_batteries_source//:Batteries/Tactic/Lint/TypeClass.lean",
+    module_name = "Batteries.Tactic.Lint.TypeClass",
+    package_name = "batteries",
+    flags = ["--json"],
+    options = {"linter.missingDocs": True},
+    worker = True,
+    deps = [
+        "//Batteries/Tactic/Lint:Basic",
+    ],
+)

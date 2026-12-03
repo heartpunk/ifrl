@@ -1,0 +1,67 @@
+load("@ifrl//bazel/lean:defs.bzl", "lean_module")
+
+package(default_visibility = ["//visibility:public"])
+
+lean_module(
+    name = "Char",
+    src = "@ifrl_batteries_source//:Batteries/Data/Char.lean",
+    module_name = "Batteries.Data.Char",
+    package_name = "batteries",
+    flags = ["--json"],
+    options = {"linter.missingDocs": True},
+    worker = True,
+    deps = [
+        "//Batteries/Util:ProofWanted",
+        "//Batteries/Tactic:Unreachable",
+        "//Batteries/Tactic:SeqFocus",
+        "//Batteries/Tactic/Lint:Misc",
+        "//Batteries/Tactic/Lint:Basic",
+        "//Batteries/Tactic:Init",
+        "//Batteries/Tactic:Basic",
+        "//Batteries/Linter:UnreachableTactic",
+        "//Batteries/Linter:UnnecessarySeqFocus",
+        "//Batteries:Linter",
+        "//Batteries/Lean:TagAttribute",
+        "//Batteries/Lean:AttributeExtra",
+        "//Batteries/Data/Char:Basic",
+        "//Batteries/Data/Char:AsciiCasing",
+        "//Batteries/Classes:Order",
+    ],
+)
+
+lean_module(
+    name = "Except",
+    src = "@ifrl_batteries_source//:Batteries/Data/Except.lean",
+    module_name = "Batteries.Data.Except",
+    package_name = "batteries",
+    flags = ["--json"],
+    options = {"linter.missingDocs": True},
+    worker = True,
+    deps = [
+    ],
+)
+
+lean_module(
+    name = "UInt",
+    src = "@ifrl_batteries_source//:Batteries/Data/UInt.lean",
+    module_name = "Batteries.Data.UInt",
+    package_name = "batteries",
+    flags = ["--json"],
+    options = {"linter.missingDocs": True},
+    worker = True,
+    deps = [
+        "//Batteries/Util:ProofWanted",
+        "//Batteries/Tactic:Unreachable",
+        "//Batteries/Tactic:SeqFocus",
+        "//Batteries/Tactic/Lint:Misc",
+        "//Batteries/Tactic/Lint:Basic",
+        "//Batteries/Tactic:Init",
+        "//Batteries/Tactic:Basic",
+        "//Batteries/Linter:UnreachableTactic",
+        "//Batteries/Linter:UnnecessarySeqFocus",
+        "//Batteries:Linter",
+        "//Batteries/Lean:TagAttribute",
+        "//Batteries/Lean:AttributeExtra",
+        "//Batteries/Classes:Order",
+    ],
+)
