@@ -204,7 +204,7 @@
   "moduleExtensions": {
     "//bazel/lean:repositories.bzl%lean_repositories": {
       "general": {
-        "bzlTransitiveDigest": "8uBU2+DcAajq1C06KzEo81jdxYICBbIsc2bXwNWqS40=",
+        "bzlTransitiveDigest": "tFCEz+lNHSOJsUC+heKkGb0MoK1kbkMWudC8mAJ5P00=",
         "usagesDigest": "hkS8PSduwnABSZTC2MljA8d60lmtX2X5Vu4l8BaQn28=",
         "recordedInputs": [
           "REPO_MAPPING:,bazel_tools bazel_tools",

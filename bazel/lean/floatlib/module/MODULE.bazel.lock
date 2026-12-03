@@ -204,7 +204,7 @@
   "moduleExtensions": {
     "@@ifrl+//bazel/lean:repositories.bzl%lean_repositories": {
       "general": {
-        "bzlTransitiveDigest": "8uBU2+DcAajq1C06KzEo81jdxYICBbIsc2bXwNWqS40=",
+        "bzlTransitiveDigest": "tFCEz+lNHSOJsUC+heKkGb0MoK1kbkMWudC8mAJ5P00=",
         "usagesDigest": "rOzy3yKU3QiySSsN1pfV+8MoB1W3zQuYu115W/RPcEQ=",
         "recordedInputs": [
           "REPO_MAPPING:ifrl+,bazel_tools bazel_tools",
