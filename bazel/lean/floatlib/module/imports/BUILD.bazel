@@ -1,5 +1,5 @@
 # FloatLib compiler actions from RewindVM run e7319c83128ddf33.
-load("//bazel/lean:defs.bzl", "lean_prebuilt_modules")
+load("@ifrl//bazel/lean:defs.bzl", "lean_prebuilt_modules")
 
 package(default_visibility = ["//visibility:public"])
 
