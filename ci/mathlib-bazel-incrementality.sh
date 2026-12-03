@@ -91,11 +91,21 @@ restore_edit() {
 }
 
 execution_root="$(bazel "${startup_flags[@]}" info execution_root)"
-source_root="$execution_root/external/ifrl_mathlib_source"
+source_root=""
+for candidate in "$execution_root"/external/*; do
+    if [[ -f "$candidate/Mathlib/Data/List/GetD.lean" ]]; then
+        source_root="$candidate"
+        break
+    fi
+done
+if [[ -z "$source_root" ]]; then
+    echo "Could not locate the Mathlib source repository in $execution_root/external" >&2
+    exit 1
+fi
 comment_source="$source_root/Mathlib/Data/List/GetD.lean"
 declaration_source="$source_root/Mathlib/Analysis/SpecialFunctions/Pow/Complex.lean"
-if [[ ! -f "$comment_source" || ! -f "$declaration_source" ]]; then
-    echo "Expected Mathlib source files were not found below $source_root" >&2
+if [[ ! -f "$declaration_source" ]]; then
+    echo "Expected Mathlib source file was not found below $source_root" >&2
     exit 1
 fi
 
