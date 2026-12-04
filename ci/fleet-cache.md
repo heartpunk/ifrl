@@ -1,7 +1,8 @@
 # Fleet Nix cache in CI
 
 The designated main-branch workflow in each enrolled repository reaches
-the signed Attic cache over Tailscale. Configure the repository's
+the signed Attic cache over Tailscale. Set the `ATTIC_READ_URL` repository
+variable to the direct cache URL, including the `/fleet` path. Configure
 `ATTIC_TS_CLIENT_ID`, `ATTIC_TS_AUDIENCE`, and `ATTIC_PUBLIC_KEY` before
 setting `ATTIC_CI_ENABLED=true`. Scope the workload identity to the
 repository, workflow file, and push events on the main branch. The runner

@@ -7,6 +7,9 @@ inputs:
   audience:
     description: Audience of that federated identity
     required: true
+  read-url:
+    description: Attic cache URL reachable over Tailscale
+    required: true
   public-key:
     description: Independently verified Attic cache signing key
     required: true
@@ -24,8 +27,13 @@ runs:
       env:
         CLIENT_ID: ${{ inputs.client-id }}
         AUDIENCE: ${{ inputs.audience }}
+        CACHE_URL: ${{ inputs.read-url }}
         PUBLIC_KEY: ${{ inputs.public-key }}
       run: |
+        if [[ ! "$CACHE_URL" =~ ^https?://[A-Za-z0-9.-]+(:[0-9]+)?/fleet/?$ ]]; then
+          echo '::error::Configure ATTIC_READ_URL with the Tailscale Attic fleet cache URL.'
+          exit 1
+        fi
         if [[ ! "$PUBLIC_KEY" =~ ^[A-Za-z0-9._-]+:[A-Za-z0-9+/]{43}=$ ]]; then
           echo '::error::Configure the verified Attic signing key for CI.'
           exit 1
@@ -47,13 +55,14 @@ runs:
     - name: Configure the signed Attic substituter
       shell: bash
       env:
-        CACHE_URL: http://abraxas.quetzal-celsius.ts.net:8080/fleet
+        CACHE_URL: ${{ inputs.read-url }}
         PUBLIC_KEY: ${{ inputs.public-key }}
         REQUIRED_INSTALLABLE: ${{ inputs.required-installable }}
         REQUIRED_INSTALLABLES: ${{ inputs.required-installables }}
       run: |
+        CACHE_URL="${CACHE_URL%/}"
         if ! curl --fail --location --silent --show-error --max-time 30 "$CACHE_URL/nix-cache-info" > /dev/null; then
-          echo "::error::Attic cache unavailable at $CACHE_URL."
+          echo '::error::The configured Tailscale Attic cache is unavailable.'
           exit 1
         fi
         export NIX_CONFIG="${NIX_CONFIG:-}"$'\n'"extra-substituters = $CACHE_URL?priority=10"$'\n'"extra-trusted-public-keys = $PUBLIC_KEY"

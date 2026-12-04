@@ -41,6 +41,7 @@ jobs:
         with:
           client-id: ${{ vars.ATTIC_TS_CLIENT_ID }}
           audience: ${{ vars.ATTIC_TS_AUDIENCE }}
+          read-url: ${{ vars.ATTIC_READ_URL }}
           public-key: ${{ vars.ATTIC_PUBLIC_KEY }}
           required-installable: .#angr-python
           required-installables: |
@@ -99,6 +100,7 @@ jobs:
         if: github.repository == 'heartpunk/ifrl' && github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.ATTIC_CI_ENABLED == 'true'
         with:
           roots-directory: ${{ runner.temp }}/fleet-roots
+          read-url: ${{ vars.ATTIC_READ_URL }}
           attic-token: ${{ secrets.ATTIC_PUSH_TOKEN }}
           cachix-name: ifrl
           cachix-token: ${{ secrets.CACHIX_AUTH_TOKEN }}
