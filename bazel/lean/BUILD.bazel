@@ -1,4 +1,6 @@
 exports_files([
+    "LeanChecks.lean",
+    "lean_check.sh",
     "lake-manifest.json",
     "lakefile.toml",
 ])

@@ -1,49 +1,9 @@
-"""Local Nix tools and pinned third-party Lake artifacts for Lean actions."""
+"""Local Nix tools and pinned third-party artifacts for Lean actions."""
 
 load("@bazel_tools//tools/build_defs/repo:local.bzl", "local_repository")
 load("@bazel_tools//tools/build_defs/repo:http.bzl", "http_archive")
 
 _LEAN_COMMIT = "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9"
-
-_CACHE_MODULES = [
-    "Aesop.BuiltinRules",
-    "Mathlib.Algebra.Group.Nat.Defs",
-    "Mathlib.Algebra.Order.Field.Basic",
-    "Mathlib.Algebra.Order.Field.Rat",
-    "Mathlib.Algebra.Order.Group.Nat",
-    "Mathlib.Algebra.Order.Sub.Basic",
-    "Mathlib.Analysis.SpecialFunctions.Pow.Real",
-    "Mathlib.Basic.Real.Basic",
-    "Mathlib.Data.Int.NatAbs",
-    "Mathlib.Data.Nat.Bitwise",
-    "Mathlib.Data.Nat.Digits.Lemmas",
-    "Mathlib.Data.Nat.Log",
-    "Mathlib.Data.Nat.ModEq",
-    "Mathlib.Data.Nat.Size",
-    "Mathlib.Data.Ordering.Basic",
-    "Mathlib.Data.Rat.Cast.Order",
-    "Mathlib.Data.Rat.Floor",
-    "Mathlib.Data.Rat.Lemmas",
-    "Mathlib.Init",
-    "Mathlib.Tactic.Bound",
-    "Mathlib.Tactic.Linarith.Frontend",
-    "Mathlib.Tactic.NormNum.Abs",
-    "Mathlib.Tactic.NormNum.DivMod",
-    "Mathlib.Tactic.NormNum.Inv",
-    "Mathlib.Tactic.NormNum.OfScientific",
-    "Mathlib.Tactic.NormNum.Pow",
-    "Mathlib.Tactic.Positivity.Finset",
-    "Mathlib.Tactic.Ring.RingNF"
-]
-
-_BUILD_TARGETS = [
-    "+Aesop.BuiltinRules:leanArts",
-    "+FloatLib.Floats.Formats.BinaryInterchange.Arithmetic.Runtime:leanArts",
-    "+FloatLib.Floats.Formats.BinaryInterchange.Conversion.Cast.Runtime:leanArts",
-    "+FloatLib.Floats.Formats.BinaryInterchange.Model.Carrier:leanArts",
-    "+FloatLib.Floats.Formats.BinaryInterchange.Operations.Runtime:leanArts",
-    "+FloatLib.Numerics.Exact.Dyadic.Order:leanArts"
-]
 
 def _nix_tool(ctx, name):
     ctx.getenv("PATH")
@@ -70,6 +30,38 @@ def _tools(ctx):
 
 _tools_repository = repository_rule(implementation = _tools, configure = True, local = True)
 
+_CACHE = "https://cache.mathlib.org/mathlib4-master/f/"
+
+def _download_mathlib_cache(ctx, lean):
+    leantar = ctx.path(lean).dirname.get_child("leantar")
+
+    downloads = []
+    archives = []
+    for record in ctx.read(ctx.attr._hashes).splitlines():
+        filename, sha256 = record.split(" ")
+        path = ctx.path("archives/" + filename)
+        downloads.append(ctx.download(_CACHE + filename, path, sha256 = sha256, block = False))
+        archives.append(str(path))
+    for download in downloads:
+        download.wait()
+
+    ctx.file("archives.json", json.encode(archives))
+    unpack = ctx.execute(
+        ["/bin/sh", "-c", 'exec "$1" --jobs 4 -x -j - < "$2"', "leantar", leantar, ctx.path("archives.json")],
+        timeout = 300,
+    )
+    if unpack.return_code != 0:
+        fail("Could not unpack pinned Mathlib artifacts: " + unpack.stderr)
+    ctx.delete("archives")
+    ctx.delete("archives.json")
+
+    ctx.symlink(".lake/build/lib/lean", "lib/mathlib")
+    packages = ctx.path(".lake/packages")
+    for package in packages.readdir() if packages.exists else []:
+        library = package.get_child(".lake", "build", "lib", "lean")
+        if library.exists:
+            ctx.symlink(library, "lib/" + package.basename)
+
 def _artifacts(ctx):
     manifest = ctx.read(ctx.attr._manifest)
     packages = {item["name"]: item["rev"] for item in json.decode(manifest)["packages"]}
@@ -88,27 +80,8 @@ def _artifacts(ctx):
             ctx.symlink(source.get_child("packages").get_child(package).get_child("build").get_child("lib").get_child("lean"), "lib/" + package)
     else:
         lean = _nix_tool(ctx, "lean")
-        lake = _nix_tool(ctx, "lake")
         _check_lean(ctx, lean)
-        ctx.file("lakefile.toml", ctx.read(ctx.attr._lakefile))
-        ctx.file("lean-toolchain", "leanprover/lean4:v4.36.0\n")
-        ctx.file("lake-manifest.json", manifest)
-        env = {
-            "GIT_TERMINAL_PROMPT": "0",
-            "LAKE_ARTIFACT_CACHE": "false",
-            "LAKE_CACHE_DIR": "",
-            "LEAN_PATH": "",
-            "LEAN_SRC_PATH": "",
-            "MATHLIB_CACHE_DIR": str(ctx.path(".mathlib-cache")),
-            "MATHLIB_NO_CACHE_ON_UPDATE": "1",
-        }
-        _run(ctx, [lake, "exe", "cache", "get"] + _CACHE_MODULES, environment = env, timeout = 1800)
-        if ctx.getenv("IFRL_LEAN_ARTIFACTS_CACHE_ONLY") != "1":
-            _run(ctx, [lake, "build"] + _BUILD_TARGETS, environment = env, timeout = 1800)
-        for package in sorted(packages):
-            directory = ctx.path(".lake/packages/" + package + "/.lake/build/lib/lean")
-            if directory.exists:
-                ctx.symlink(directory, "lib/" + package)
+        _download_mathlib_cache(ctx, lean)
 
     ctx.file("BUILD.bazel", """\
 package(default_visibility = ["//visibility:public"])
@@ -120,7 +93,7 @@ filegroup(name = "artifacts", srcs = _artifacts)
 _artifact_repository = repository_rule(
     implementation = _artifacts,
     attrs = {
-        "_lakefile": attr.label(default = "//bazel/lean:lakefile.toml"),
+        "_hashes": attr.label(default = "//bazel/lean:lean-cache.sha256"),
         "_manifest": attr.label(default = "//bazel/lean:lake-manifest.json"),
     },
 )
