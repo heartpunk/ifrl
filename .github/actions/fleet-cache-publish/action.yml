@@ -4,6 +4,9 @@ inputs:
   roots-directory:
     description: Directory of explicitly selected Nix profile links
     required: true
+  read-url:
+    description: Attic cache URL reachable over Tailscale
+    required: true
   attic-token:
     description: Repository-scoped token for publishing to fleet
     required: true
@@ -51,8 +54,14 @@ runs:
     - name: Publish to Attic
       shell: bash
       env:
+        CACHE_URL: ${{ inputs.read-url }}
         ATTIC_PUSH_TOKEN: ${{ inputs.attic-token }}
       run: |
+        CACHE_URL="${CACHE_URL%/}"
+        if [[ ! "$CACHE_URL" =~ ^https?://[A-Za-z0-9.-]+(:[0-9]+)?/fleet$ ]]; then
+          echo '::error::Configure ATTIC_READ_URL with the Tailscale Attic fleet cache URL.'
+          exit 1
+        fi
         if [[ -z "$ATTIC_PUSH_TOKEN" ]]; then
           echo '::error::Configure the repository ATTIC_PUSH_TOKEN before enabling fleet publication.'
           exit 1
@@ -63,15 +72,15 @@ runs:
         export XDG_CONFIG_HOME="$config_dir"
         mkdir "$config_dir/attic"
         printf '%s\n' "$ATTIC_PUSH_TOKEN" > "$config_dir/attic/token"
-        cat > "$config_dir/attic/config.toml" <<'TOML'
-        [servers.abraxas]
-        endpoint = "http://abraxas.quetzal-celsius.ts.net:8080/"
+        cat > "$config_dir/attic/config.toml" <<TOML
+        [servers.cache]
+        endpoint = "${CACHE_URL%/fleet}/"
         token-file = "token"
         TOML
         (
           cd "$config_dir/attic"
           unset ATTIC_PUSH_TOKEN
-          "$RUNNER_TEMP/fleet-attic-client/bin/attic" push abraxas:fleet --stdin < "$RUNNER_TEMP/fleet-publish-roots.txt"
+          "$RUNNER_TEMP/fleet-attic-client/bin/attic" push cache:fleet --stdin < "$RUNNER_TEMP/fleet-publish-roots.txt"
         )
     - name: Mirror to Cachix
       if: inputs.cachix-name != ''
