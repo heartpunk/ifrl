@@ -36,8 +36,8 @@ runs:
           exit 1
         fi
         if [[ -n "$CLIENT_ID" || -n "$AUDIENCE" ]]; then
-          if [[ "$GITHUB_REPOSITORY" != heartpunk/ifrl || -z "$CLIENT_ID" || -z "$AUDIENCE" ]]; then
-            echo '::error::Configure both fields for the IFRL Tailscale federated identity.'
+          if [[ -z "$CLIENT_ID" || -z "$AUDIENCE" ]]; then
+            echo '::error::Configure both fields for the repository Tailscale federated identity.'
             exit 1
           fi
           if [[ "$GITHUB_EVENT_NAME" != push || "$GITHUB_REF" != refs/heads/main ]]; then

@@ -56,7 +56,7 @@ jobs:
           git rev-parse HEAD > ci-reports/revision.txt
           git -C .ifrl-ci rev-parse HEAD > ci-reports/baseline-revision.txt
       - uses: ./.ifrl-ci/.github/actions/fleet-cache-read
-        if: vars.ATTIC_CI_ENABLED == 'true'
+        if: vars.ATTIC_CI_ENABLED == 'true' && vars.ATTIC_READ_URL != ''
         with:
           read-url: ${{ vars.ATTIC_READ_URL }}
           public-key: ${{ vars.ATTIC_PUBLIC_KEY }}

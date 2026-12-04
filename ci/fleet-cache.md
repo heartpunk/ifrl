@@ -5,11 +5,11 @@ CI, Python and Lean baselines, the Actions audit, and the BuildBuddy image
 workflow. Hosted jobs read their credential-free HTTPS endpoint from the
 repository's `ATTIC_READ_URL` variable. IFRL sets it to the signed export of
 its locked dependency paths from Abraxas Attic. The hosted path needs no
-tailnet access or OIDC credential. Other repositories can opt in with
-`ATTIC_CI_ENABLED=true`, `ATTIC_PUBLIC_KEY`, and their own `ATTIC_READ_URL`.
+tailnet access or OIDC credential. The hosted mirror is optional and a baseline uses it when its repository
+provides `ATTIC_READ_URL`.
 
-Required CI on pushes to IFRL main reads directly from Abraxas over the
-existing Tailscale workload identity. Keep this identity restricted to the
+Each provisioned repository's designated main-push workflow reads directly
+from Abraxas over its Tailscale workload identity. Keep this identity restricted to the
 main-branch subject, and restrict its tag to TCP port 8080 on Abraxas.
 Only pushes to main can publish to Attic with the fleet-scoped
 `ATTIC_PUSH_TOKEN`. The optional Cachix mirror runs after Attic publication.
