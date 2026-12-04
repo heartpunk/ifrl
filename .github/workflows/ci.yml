@@ -37,11 +37,10 @@ jobs:
           git config --global --add url.https://github.com/.insteadOf ssh://git@github.com/
           git config --global --add url.https://github.com/.insteadOf git@github.com:
       - uses: ./.github/actions/fleet-cache-read
-        if: github.repository == 'heartpunk/ifrl' && vars.ATTIC_CI_ENABLED == 'true'
+        if: github.repository == 'heartpunk/ifrl' && github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.ATTIC_CI_ENABLED == 'true'
         with:
-          client-id: ${{ (github.event_name == 'push' && github.ref == 'refs/heads/main') && vars.ATTIC_TS_CLIENT_ID || '' }}
-          audience: ${{ (github.event_name == 'push' && github.ref == 'refs/heads/main') && vars.ATTIC_TS_AUDIENCE || '' }}
-          read-url: ${{ vars.ATTIC_READ_URL }}
+          client-id: ${{ vars.ATTIC_TS_CLIENT_ID }}
+          audience: ${{ vars.ATTIC_TS_AUDIENCE }}
           public-key: ${{ vars.ATTIC_PUBLIC_KEY }}
           required-installable: .#angr-python
           required-installables: |

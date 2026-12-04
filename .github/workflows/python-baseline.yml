@@ -55,12 +55,6 @@ jobs:
           mkdir -p ci-reports
           git rev-parse HEAD > ci-reports/revision.txt
           git -C .ifrl-ci rev-parse HEAD > ci-reports/baseline-revision.txt
-      - uses: ./.ifrl-ci/.github/actions/fleet-cache-read
-        if: vars.ATTIC_CI_ENABLED == 'true' && vars.ATTIC_READ_URL != ''
-        with:
-          read-url: ${{ vars.ATTIC_READ_URL }}
-          public-key: ${{ vars.ATTIC_PUBLIC_KEY }}
-          required-installable: ${{ github.repository == 'heartpunk/ifrl' && '.#angr-python' || '' }}
       - name: Restore mutation progress for this source and baseline
         if: inputs.mutation
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
