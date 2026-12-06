@@ -1,0 +1,30 @@
+name: Read from the Nix cache
+description: Join the private network and configure Nix to use its signed binary cache.
+inputs:
+  url:
+    description: Full URL of the Attic cache
+    required: true
+  public-key:
+    description: Trusted Nix signing public key for this cache
+    required: true
+  client-id:
+    description: Tailscale federated identity client ID
+    required: true
+  audience:
+    description: Audience of the Tailscale federated identity
+    required: true
+runs:
+  using: composite
+  steps:
+    - name: Connect to the cache network
+      uses: tailscale/github-action@064b10558093f38325e838ddea35486bdc6b1d5c # v4
+      with:
+        oauth-client-id: ${{ inputs.client-id }}
+        audience: ${{ inputs.audience }}
+        tags: tag:github-attic-ci
+    - name: Configure the signed substituter
+      shell: bash
+      env:
+        CACHE_URL: ${{ inputs.url }}
+        CACHE_PUBLIC_KEY: ${{ inputs.public-key }}
+      run: bash "$GITHUB_ACTION_PATH/configure.sh"
