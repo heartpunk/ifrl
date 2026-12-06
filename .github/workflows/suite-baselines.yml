@@ -1,6 +1,9 @@
 name: Suite CI baselines
 on:
   workflow_call:
+    secrets:
+      ATTIC_PUSH_TOKEN:
+        required: true
     inputs:
       baseline-ref:
         description: Ref in heartpunk/ifrl containing the shared CI implementation
@@ -31,30 +34,106 @@ on:
         type: boolean
 permissions:
   contents: read
+  id-token: write
 jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    outputs:
+      python: ${{ steps.publish.outputs.python }}
+      lean: ${{ steps.publish.outputs.lean }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: tailscale/github-action@064b10558093f38325e838ddea35486bdc6b1d5c # v4
+        with:
+          oauth-client-id: ${{ vars.ATTIC_TS_CLIENT_ID }}
+          audience: ${{ vars.ATTIC_TS_AUDIENCE }}
+          tags: tag:github-attic-ci
+      - uses: cachix/install-nix-action@3dc140bfc76c49fbd4dd958429132e3746bcb086 # v31
+        with:
+          github_access_token: ${{ github.token }}
+          extra_nix_config: |
+            extra-substituters = ${{ vars.ATTIC_READ_URL }}
+            extra-trusted-public-keys = ${{ vars.ATTIC_PUBLIC_KEY }}
+            accept-flake-config = true
+            max-jobs = 2
+            cores = 2
+      - id: cache
+        env:
+          URL: ${{ vars.ATTIC_READ_URL }}
+        run: |
+          url=${URL%/}
+          [[ "$url" == */cache ]]
+          echo "endpoint=${url%/cache}" >> "$GITHUB_OUTPUT"
+      - uses: ryanccn/attic-action@dc99f5eb1d5c0495aa26f7b56337b30011fa153e # v0
+        with:
+          endpoint: ${{ steps.cache.outputs.endpoint }}
+          cache: cache
+          token: ${{ secrets.ATTIC_PUSH_TOKEN }}
+          skip-use: 'true'
+          skip-push: 'true'
+      - name: Realize, publish and verify the project shells
+        id: publish
+        env:
+          PYTHON_SHELL: ${{ inputs.python-nix-shell }}
+          LEAN_SHELL: ${{ github.event_name != 'schedule' && inputs.lean-nix-shell || '' }}
+          CACHE_URL: ${{ vars.ATTIC_READ_URL }}
+          CACHE_KEY: ${{ vars.ATTIC_PUBLIC_KEY }}
+        run: |
+          set -euo pipefail
+          git config --global --add url.https://github.com/.insteadOf ssh://git@github.com/
+          git config --global --add url.https://github.com/.insteadOf git@github.com:
+          cold=$(mktemp -d)
+          trap 'rm -rf "$cold"' EXIT
+          prepare() {
+            local shell_ref=$1 profile=$2 path
+            nix print-dev-env "$shell_ref" --no-write-lock-file --profile "$RUNNER_TEMP/$profile" >/dev/null
+            path=$(readlink -f "$RUNNER_TEMP/$profile")
+            attic push cache "$path"
+            nix copy --from "$CACHE_URL" --to "local?root=$cold" \
+              --option require-sigs true --option trusted-public-keys "$CACHE_KEY" "$path"
+            nix store verify --store "local?root=$cold" --sigs-needed 1 \
+              --option trusted-public-keys "$CACHE_KEY" "$path"
+            echo "$profile=$path" >> "$GITHUB_OUTPUT"
+          }
+          prepare "$PYTHON_SHELL" python
+          if [[ -n "$LEAN_SHELL" ]]; then
+            if [[ "$LEAN_SHELL" == "$PYTHON_SHELL" ]]; then
+              echo "lean=$(readlink -f "$RUNNER_TEMP/python")" >> "$GITHUB_OUTPUT"
+            else
+              prepare "$LEAN_SHELL" lean
+            fi
+          fi
   python:
+    needs: prepare
     if: github.event_name != 'schedule'
     uses: ./.github/workflows/python-baseline.yml # zizmor: ignore[self-repository] -- pinned actionlint does not yet support $/
     with:
       baseline-ref: ${{ inputs.baseline-ref }}
       lint-base-sha: ${{ github.event.pull_request.base.sha || github.event.before }}
       nix-shell: ${{ inputs.python-nix-shell }}
+      prepared-shell: ${{ needs.prepare.outputs.python }}
   mutation:
+    needs: prepare
     if: github.event_name == 'schedule'
     uses: ./.github/workflows/python-baseline.yml # zizmor: ignore[self-repository] -- pinned actionlint does not yet support $/
     with:
       baseline-ref: ${{ inputs.baseline-ref }}
       nix-shell: ${{ inputs.python-nix-shell }}
+      prepared-shell: ${{ needs.prepare.outputs.python }}
       mutation: true
   actions:
     if: github.event_name != 'schedule'
     uses: ./.github/workflows/actions-audit.yml # zizmor: ignore[self-repository] -- same-commit reusable workflow
   lean:
+    needs: prepare
     if: ${{ github.event_name != 'schedule' && inputs.lean-nix-shell != '' }}
     uses: ./.github/workflows/lean-baseline.yml # zizmor: ignore[self-repository] -- same-commit reusable workflow
     with:
       baseline-ref: ${{ inputs.baseline-ref }}
       nix-shell: ${{ inputs.lean-nix-shell }}
+      prepared-shell: ${{ needs.prepare.outputs.lean }}
       check-imports: ${{ inputs.lean-check-imports }}
       import-modules: ${{ inputs.lean-import-modules }}
       check-lint: ${{ inputs.lean-check-lint }}

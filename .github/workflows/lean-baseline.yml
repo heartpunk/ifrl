@@ -5,6 +5,9 @@ on:
       baseline-ref:
         required: true
         type: string
+      prepared-shell:
+        description: Verified shell store path from the suite preparation job
+        type: string
       nix-shell:
         default: '.'
         type: string
@@ -26,6 +29,7 @@ on:
         type: boolean
 permissions:
   contents: read
+  id-token: write
 defaults:
   run:
     shell: bash
@@ -43,6 +47,12 @@ jobs:
           ref: ${{ inputs.baseline-ref }}
           path: .ifrl-ci
           persist-credentials: false
+      - uses: tailscale/github-action@064b10558093f38325e838ddea35486bdc6b1d5c # v4
+        if: inputs.prepared-shell != ''
+        with:
+          oauth-client-id: ${{ vars.ATTIC_TS_CLIENT_ID }}
+          audience: ${{ vars.ATTIC_TS_AUDIENCE }}
+          tags: tag:github-attic-ci
       - uses: cachix/install-nix-action@3dc140bfc76c49fbd4dd958429132e3746bcb086 # v31
         with:
           github_access_token: ${{ github.token }}
@@ -50,6 +60,13 @@ jobs:
             accept-flake-config = true
             max-jobs = 2
             cores = 2
+      - name: Fetch the verified shell
+        if: inputs.prepared-shell != ''
+        env:
+          SHELL_PATH: ${{ inputs.prepared-shell }}
+          CACHE_URL: ${{ vars.ATTIC_READ_URL }}
+          CACHE_KEY: ${{ vars.ATTIC_PUBLIC_KEY }}
+        run: nix copy --from "$CACHE_URL" --option require-sigs true --option trusted-public-keys "$CACHE_KEY" "$SHELL_PATH"
       - uses: cachix/cachix-action@38b082610b782e7e93e209c35fd730d399dee866 # v17
         with:
           name: ifrl
@@ -90,7 +107,7 @@ jobs:
           bash .ifrl-ci/ci/lean-comparator.sh 2>&1 | tee ci-reports/lean/comparator.log
       - name: Build, test, and audit the pinned Lean project
         env:
-          NIX_SHELL: ${{ inputs.nix-shell }}
+          NIX_SHELL: ${{ inputs.prepared-shell || inputs.nix-shell }}
         run: |
           mkdir -p ci-reports/lean
           git rev-parse HEAD > ci-reports/lean/revision.txt
@@ -107,7 +124,7 @@ jobs:
       - name: Check Lean imports
         if: inputs.check-imports
         env:
-          NIX_SHELL: ${{ inputs.nix-shell }}
+          NIX_SHELL: ${{ inputs.prepared-shell || inputs.nix-shell }}
           IMPORT_MODULES: ${{ inputs.import-modules }}
         run: |
           IFS=' ' read -r -a modules <<< "${IMPORT_MODULES//[[:space:]]/ }"
@@ -122,7 +139,7 @@ jobs:
       - name: Run built-in Lean linters
         if: inputs.check-lint
         env:
-          NIX_SHELL: ${{ inputs.nix-shell }}
+          NIX_SHELL: ${{ inputs.prepared-shell || inputs.nix-shell }}
         run: |
           nix develop "$NIX_SHELL" --no-write-lock-file \
             --command lake lint --builtin-only 2>&1 | tee ci-reports/lean/lint.log
