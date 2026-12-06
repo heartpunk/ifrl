@@ -63,7 +63,7 @@ jobs:
           url=${CACHE_URL%/}
           [[ "$url" == */cache ]]
           echo "endpoint=${url%/cache}" >> "$GITHUB_OUTPUT"
-      - uses: ryanccn/attic-action@0095d3354efbcc697a0dcd181308c977e4ef3b3a
+      - uses: ryanccn/attic-action@dc99f5eb1d5c0495aa26f7b56337b30011fa153e # v0
         if: vars.ATTIC_READ_URL != '' && env.CACHE_WRITE == 'true'
         with:
           endpoint: ${{ steps.attic.outputs.endpoint }}
