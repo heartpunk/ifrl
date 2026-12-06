@@ -4,6 +4,9 @@ inputs:
   roots-directory:
     description: Directory of explicitly selected Nix profile links
     required: true
+  cache-url:
+    description: Credential-free Tailnet endpoint for the fleet cache
+    required: true
   attic-token:
     description: Repository-scoped token for publishing to fleet
     required: true
@@ -51,10 +54,16 @@ runs:
     - name: Publish to Attic
       shell: bash
       env:
+        FLEET_URL: ${{ inputs.cache-url }}
         ATTIC_PUSH_TOKEN: ${{ inputs.attic-token }}
       run: |
         if [[ -z "$ATTIC_PUSH_TOKEN" ]]; then
-          echo '::error::Configure the repository ATTIC_PUSH_TOKEN before enabling fleet publication.'
+          echo '::error::Configure the repository ATTIC_FLEET_PUSH_TOKEN before enabling fleet publication.'
+          exit 1
+        fi
+        FLEET_URL=${FLEET_URL%/}
+        if [[ ! "$FLEET_URL" =~ ^(http://[A-Za-z0-9.-]+[.]ts[.]net|https://[A-Za-z0-9.-]+)(:[0-9]+)?/fleet$ ]]; then
+          echo '::error::Configure ATTIC_FLEET_URL with a credential-free Tailnet HTTP or HTTPS URL ending in /fleet.'
           exit 1
         fi
         umask 077
@@ -63,15 +72,12 @@ runs:
         export XDG_CONFIG_HOME="$config_dir"
         mkdir "$config_dir/attic"
         printf '%s\n' "$ATTIC_PUSH_TOKEN" > "$config_dir/attic/token"
-        cat > "$config_dir/attic/config.toml" <<'TOML'
-        [servers.abraxas]
-        endpoint = "http://abraxas.quetzal-celsius.ts.net:8080/"
-        token-file = "token"
-        TOML
+        printf '[servers.fleet]\nendpoint = "%s/"\ntoken-file = "token"\n' "${FLEET_URL%/fleet}" \
+          > "$config_dir/attic/config.toml"
         (
           cd "$config_dir/attic"
           unset ATTIC_PUSH_TOKEN
-          "$RUNNER_TEMP/fleet-attic-client/bin/attic" push abraxas:fleet --stdin < "$RUNNER_TEMP/fleet-publish-roots.txt"
+          "$RUNNER_TEMP/fleet-attic-client/bin/attic" push fleet:fleet --stdin < "$RUNNER_TEMP/fleet-publish-roots.txt"
         )
     - name: Mirror to Cachix
       if: inputs.cachix-name != ''
