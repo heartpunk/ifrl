@@ -48,7 +48,9 @@ jobs:
           path: .ifrl-ci
           persist-credentials: false
       - uses: tailscale/github-action@064b10558093f38325e838ddea35486bdc6b1d5c # v4
-        if: inputs.prepared-shell != ''
+        id: cache-network
+        if: inputs.prepared-shell != '' || (vars.ATTIC_URL != '' && github.event.pull_request && github.event.pull_request.head.repo.full_name != github.repository)
+        continue-on-error: ${{ github.event.pull_request && github.event.pull_request.head.repo.full_name != github.repository || false }}
         with:
           oauth-client-id: ${{ vars.ATTIC_TS_CLIENT_ID }}
           audience: ${{ vars.ATTIC_TS_AUDIENCE }}
@@ -57,6 +59,8 @@ jobs:
         with:
           github_access_token: ${{ github.token }}
           extra_nix_config: |
+            extra-substituters = ${{ steps.cache-network.outcome == 'success' && vars.ATTIC_URL || '' }}
+            extra-trusted-public-keys = ${{ vars.ATTIC_PUBLIC_KEY }}
             accept-flake-config = true
             max-jobs = 2
             cores = 2

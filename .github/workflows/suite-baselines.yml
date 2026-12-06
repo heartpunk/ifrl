@@ -3,7 +3,7 @@ on:
   workflow_call:
     secrets:
       ATTIC_PUSH_TOKEN:
-        required: true
+        required: false
     inputs:
       baseline-ref:
         description: Ref in heartpunk/ifrl containing the shared CI implementation
@@ -37,6 +37,7 @@ permissions:
   id-token: write
 jobs:
   prepare:
+    if: ${{ (!github.event.pull_request || github.event.pull_request.head.repo.full_name == github.repository) }}
     runs-on: ubuntu-24.04
     outputs:
       python: ${{ steps.publish.outputs.python }}
@@ -107,7 +108,7 @@ jobs:
           fi
   python:
     needs: prepare
-    if: github.event_name != 'schedule'
+    if: ${{ !cancelled() && (needs.prepare.result == 'success' || (needs.prepare.result == 'skipped' && github.event.pull_request && github.event.pull_request.head.repo.full_name != github.repository)) && github.event_name != 'schedule' }}
     uses: ./.github/workflows/python-baseline.yml # zizmor: ignore[self-repository] -- pinned actionlint does not yet support $/
     with:
       baseline-ref: ${{ inputs.baseline-ref }}
@@ -116,7 +117,7 @@ jobs:
       prepared-shell: ${{ needs.prepare.outputs.python }}
   mutation:
     needs: prepare
-    if: github.event_name == 'schedule'
+    if: ${{ !cancelled() && (needs.prepare.result == 'success' || (needs.prepare.result == 'skipped' && github.event.pull_request && github.event.pull_request.head.repo.full_name != github.repository)) && github.event_name == 'schedule' }}
     uses: ./.github/workflows/python-baseline.yml # zizmor: ignore[self-repository] -- pinned actionlint does not yet support $/
     with:
       baseline-ref: ${{ inputs.baseline-ref }}
@@ -128,7 +129,7 @@ jobs:
     uses: ./.github/workflows/actions-audit.yml # zizmor: ignore[self-repository] -- same-commit reusable workflow
   lean:
     needs: prepare
-    if: ${{ github.event_name != 'schedule' && inputs.lean-nix-shell != '' }}
+    if: ${{ !cancelled() && (needs.prepare.result == 'success' || (needs.prepare.result == 'skipped' && github.event.pull_request && github.event.pull_request.head.repo.full_name != github.repository)) && github.event_name != 'schedule' && inputs.lean-nix-shell != '' }}
     uses: ./.github/workflows/lean-baseline.yml # zizmor: ignore[self-repository] -- same-commit reusable workflow
     with:
       baseline-ref: ${{ inputs.baseline-ref }}
