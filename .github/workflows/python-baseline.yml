@@ -1,6 +1,9 @@
 name: Python baseline
 on:
   workflow_call:
+    secrets:
+      ATTIC_PUSH_TOKEN:
+        required: false
     inputs:
       baseline-ref:
         required: true
@@ -15,8 +18,6 @@ on:
       lint-base-sha:
         default: ''
         type: string
-permissions:
-  contents: read
 defaults:
   run:
     shell: bash
@@ -25,6 +26,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: ${{ inputs.mutation && 360 || 90 }}
     env:
+      CACHE_WRITE: ${{ secrets.ATTIC_PUSH_TOKEN != '' }}
       IFRL_LINT_BASE_SHA: ${{ inputs.lint-base-sha }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -43,11 +45,6 @@ jobs:
             accept-flake-config = true
             max-jobs = 2
             cores = 2
-      - uses: cachix/cachix-action@38b082610b782e7e93e209c35fd730d399dee866 # v17
-        with:
-          name: ifrl
-          extraPullNames: ayxg,wruh,utem
-          skipPush: true
       - name: Prepare public dependency access
         run: |
           git config --global --add url.https://github.com/.insteadOf ssh://git@github.com/
@@ -55,12 +52,18 @@ jobs:
           mkdir -p ci-reports
           git rev-parse HEAD > ci-reports/revision.txt
           git -C .ifrl-ci rev-parse HEAD > ci-reports/baseline-revision.txt
-      - uses: ./.ifrl-ci/.github/actions/fleet-cache-read
-        if: vars.ATTIC_CI_ENABLED == 'true' && startsWith(vars.ATTIC_READ_URL, 'https://')
+      - uses: heartpunk/ifrl/.github/actions/cache-read@6639cff2bef5d081a7bf980a6a2dbb996b8568ed
+        if: vars.ATTIC_READ_URL != ''
         with:
-          read-url: ${{ vars.ATTIC_READ_URL }}
+          url: ${{ vars.ATTIC_READ_URL }}
           public-key: ${{ vars.ATTIC_PUBLIC_KEY }}
-          required-installable: ${{ github.repository == 'heartpunk/ifrl' && '.#angr-python' || '' }}
+          client-id: ${{ vars.ATTIC_TS_CLIENT_ID }}
+          audience: ${{ vars.ATTIC_TS_AUDIENCE }}
+      - name: Enable cache uploads when the caller supplies its publisher
+        if: vars.ATTIC_READ_URL != '' && env.CACHE_WRITE == 'true'
+        uses: heartpunk/ifrl/.github/actions/cache-publish@6639cff2bef5d081a7bf980a6a2dbb996b8568ed
+        with:
+          token: ${{ secrets.ATTIC_PUSH_TOKEN }}
       - name: Restore mutation progress for this source and baseline
         if: inputs.mutation
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0

@@ -1,8 +1,9 @@
 name: GitHub Actions audit
 on:
   workflow_call:
-permissions:
-  contents: read
+    secrets:
+      ATTIC_PUSH_TOKEN:
+        required: false
 defaults:
   run:
     shell: bash
@@ -10,6 +11,8 @@ jobs:
   actions:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    env:
+      CACHE_WRITE: ${{ secrets.ATTIC_PUSH_TOKEN != '' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -27,11 +30,18 @@ jobs:
       - uses: cachix/install-nix-action@3dc140bfc76c49fbd4dd958429132e3746bcb086 # v31
         with:
           github_access_token: ${{ github.token }}
-      - uses: ./.ifrl-audit/.github/actions/fleet-cache-read
-        if: vars.ATTIC_CI_ENABLED == 'true' && startsWith(vars.ATTIC_READ_URL, 'https://')
+      - uses: heartpunk/ifrl/.github/actions/cache-read@6639cff2bef5d081a7bf980a6a2dbb996b8568ed
+        if: vars.ATTIC_READ_URL != ''
         with:
-          read-url: ${{ vars.ATTIC_READ_URL }}
+          url: ${{ vars.ATTIC_READ_URL }}
           public-key: ${{ vars.ATTIC_PUBLIC_KEY }}
+          client-id: ${{ vars.ATTIC_TS_CLIENT_ID }}
+          audience: ${{ vars.ATTIC_TS_AUDIENCE }}
+      - name: Enable cache uploads when the caller supplies its publisher
+        if: vars.ATTIC_READ_URL != '' && env.CACHE_WRITE == 'true'
+        uses: heartpunk/ifrl/.github/actions/cache-publish@6639cff2bef5d081a7bf980a6a2dbb996b8568ed
+        with:
+          token: ${{ secrets.ATTIC_PUSH_TOKEN }}
       - name: Audit workflow syntax and shell commands
         run: |
           mkdir -p ci-reports/actions

@@ -28,38 +28,33 @@ jobs:
           github_access_token: ${{ github.token }}
           extra_nix_config: |
             accept-flake-config = true
-      - uses: cachix/cachix-action@38b082610b782e7e93e209c35fd730d399dee866 # v17
-        with:
-          name: ifrl
-          skipPush: true
       - name: Use HTTPS for public GitHub flake inputs
         run: |
           git config --global --add url.https://github.com/.insteadOf ssh://git@github.com/
           git config --global --add url.https://github.com/.insteadOf git@github.com:
-      - uses: ./.github/actions/fleet-cache-read
-        if: github.repository == 'heartpunk/ifrl' && vars.ATTIC_CI_ENABLED == 'true' && ((github.event_name == 'push' && github.ref == 'refs/heads/main') || startsWith(vars.ATTIC_READ_URL, 'https://'))
+      - uses: ./.github/actions/cache-read
+        if: vars.ATTIC_READ_URL != ''
         with:
-          client-id: ${{ (github.event_name == 'push' && github.ref == 'refs/heads/main') && vars.ATTIC_TS_CLIENT_ID || '' }}
-          audience: ${{ (github.event_name == 'push' && github.ref == 'refs/heads/main') && vars.ATTIC_TS_AUDIENCE || '' }}
-          cache-url: ${{ vars.ATTIC_FLEET_URL }}
-          read-url: ${{ vars.ATTIC_READ_URL }}
-          fleet-public-key: ${{ vars.ATTIC_FLEET_PUBLIC_KEY }}
+          url: ${{ vars.ATTIC_READ_URL }}
           public-key: ${{ vars.ATTIC_PUBLIC_KEY }}
-          required-installable: .#angr-python
-          required-installables: |
-            .#angr-bazel-cffi-python
-            .#angr-bazel-protobuf-python
-            .#angr-bazel-nanobind
+          client-id: ${{ vars.ATTIC_TS_CLIENT_ID }}
+          audience: ${{ vars.ATTIC_TS_AUDIENCE }}
+      - name: Enable cache uploads
+        if: vars.ATTIC_READ_URL != '' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+        uses: ./.github/actions/cache-publish
+        with:
+          token: ${{ secrets.ATTIC_PUSH_TOKEN }}
+      - name: Verify publication and signed restore into an empty store
+        if: vars.ATTIC_READ_URL != '' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+        run: bash ci/cache-smoke.sh
       - name: Build the pinned development shell
-        run: |
-          mkdir -p "$RUNNER_TEMP/fleet-roots"
-          nix develop .#default --profile "$RUNNER_TEMP/fleet-roots/default" --no-write-lock-file --command true
+        run: nix develop .#default --no-write-lock-file --command true
       - name: Check Python source syntax
         run: nix develop .#default --no-write-lock-file --command python3 -m compileall -q python
 
       - name: Check the shared Angr runtime
         run: |
-          angr_python="$(nix build .#angr-python --profile "$RUNNER_TEMP/fleet-roots/angr-python" --print-out-paths --no-write-lock-file)"
+          angr_python="$(nix build .#angr-python --no-link --print-out-paths --no-write-lock-file)"
           "$angr_python/bin/python" tests/angr_pclmul.py
           "$angr_python/bin/python" tests/angr_cmpxchg.py
           "$angr_python/bin/python" tests/angr_rotate_through_carry.py
@@ -89,20 +84,3 @@ jobs:
 
       - name: Check the mutation Python environment
         run: nix develop .#default --no-write-lock-file --command bash ci/mutation-python-smoke.sh
-
-      - name: Record the Angr Bazel cache roots
-        if: github.repository == 'heartpunk/ifrl' && github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.ATTIC_CI_ENABLED == 'true'
-        run: |
-          for package in angr-bazel-cffi-python angr-bazel-protobuf-python angr-bazel-nanobind; do
-            path=$(nix eval --no-write-lock-file --raw ".#$package.outPath")
-            ln -s "$path" "$RUNNER_TEMP/fleet-roots/$package"
-          done
-
-      - uses: ./.github/actions/fleet-cache-publish
-        if: github.repository == 'heartpunk/ifrl' && github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.ATTIC_CI_ENABLED == 'true'
-        with:
-          roots-directory: ${{ runner.temp }}/fleet-roots
-          cache-url: ${{ vars.ATTIC_FLEET_URL }}
-          attic-token: ${{ secrets.ATTIC_FLEET_PUSH_TOKEN }}
-          cachix-name: ifrl
-          cachix-token: ${{ secrets.CACHIX_AUTH_TOKEN }}

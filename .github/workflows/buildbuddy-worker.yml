@@ -32,6 +32,7 @@ jobs:
     permissions:
       contents: read
       packages: write
+      id-token: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -41,19 +42,18 @@ jobs:
         with:
           github_access_token: ${{ github.token }}
           extra_nix_config: accept-flake-config = true
-      - uses: cachix/cachix-action@38b082610b782e7e93e209c35fd730d399dee866 # v17
+      - uses: ./.github/actions/cache-read
+        if: vars.ATTIC_READ_URL != ''
         with:
-          name: ifrl
-          skipPush: true
-      - uses: ./.github/actions/fleet-cache-read
-        if: vars.ATTIC_CI_ENABLED == 'true' && startsWith(vars.ATTIC_READ_URL, 'https://')
-        with:
-          read-url: ${{ vars.ATTIC_READ_URL }}
+          url: ${{ vars.ATTIC_READ_URL }}
           public-key: ${{ vars.ATTIC_PUBLIC_KEY }}
-          required-installable: .#angr-python
-          required-installables: |
-            .#angr-bazel-cffi-python
-            .#angr-bazel-protobuf-python
+          client-id: ${{ vars.ATTIC_TS_CLIENT_ID }}
+          audience: ${{ vars.ATTIC_TS_AUDIENCE }}
+      - name: Enable cache uploads
+        if: vars.ATTIC_READ_URL != '' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+        uses: ./.github/actions/cache-publish
+        with:
+          token: ${{ secrets.ATTIC_PUSH_TOKEN }}
       - name: Validate image startup without host environment or network
         run: |
           set -euo pipefail

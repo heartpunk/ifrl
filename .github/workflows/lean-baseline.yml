@@ -1,6 +1,9 @@
 name: Lean baseline
 on:
   workflow_call:
+    secrets:
+      ATTIC_PUSH_TOKEN:
+        required: false
     inputs:
       baseline-ref:
         required: true
@@ -24,8 +27,6 @@ on:
         description: Check candidate proofs against the event base's committed Comparator config and challenge export
         default: false
         type: boolean
-permissions:
-  contents: read
 defaults:
   run:
     shell: bash
@@ -33,6 +34,8 @@ jobs:
   lean:
     runs-on: ubuntu-24.04
     timeout-minutes: 90
+    env:
+      CACHE_WRITE: ${{ secrets.ATTIC_PUSH_TOKEN != '' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -50,22 +53,24 @@ jobs:
             accept-flake-config = true
             max-jobs = 2
             cores = 2
-      - uses: cachix/cachix-action@38b082610b782e7e93e209c35fd730d399dee866 # v17
-        with:
-          name: ifrl
-          extraPullNames: ayxg,wruh,utem
-          skipPush: true
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         if: inputs.check-comparator && (github.event.pull_request.base.sha || github.event.before)
         with:
           ref: ${{ github.event.pull_request.base.sha || github.event.before }}
           path: .ifrl-comparator-reference
           persist-credentials: false
-      - uses: ./.ifrl-ci/.github/actions/fleet-cache-read
-        if: vars.ATTIC_CI_ENABLED == 'true' && startsWith(vars.ATTIC_READ_URL, 'https://')
+      - uses: heartpunk/ifrl/.github/actions/cache-read@6639cff2bef5d081a7bf980a6a2dbb996b8568ed
+        if: vars.ATTIC_READ_URL != ''
         with:
-          read-url: ${{ vars.ATTIC_READ_URL }}
+          url: ${{ vars.ATTIC_READ_URL }}
           public-key: ${{ vars.ATTIC_PUBLIC_KEY }}
+          client-id: ${{ vars.ATTIC_TS_CLIENT_ID }}
+          audience: ${{ vars.ATTIC_TS_AUDIENCE }}
+      - name: Enable cache uploads when the caller supplies its publisher
+        if: vars.ATTIC_READ_URL != '' && env.CACHE_WRITE == 'true'
+        uses: heartpunk/ifrl/.github/actions/cache-publish@6639cff2bef5d081a7bf980a6a2dbb996b8568ed
+        with:
+          token: ${{ secrets.ATTIC_PUSH_TOKEN }}
       - name: Prepare Ubuntu Bubblewrap for Lean Comparator
         if: inputs.check-comparator
         run: |
