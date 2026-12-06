@@ -1,8 +1,9 @@
 name: GitHub Actions audit
 on:
   workflow_call:
-permissions:
-  contents: read
+    secrets:
+      ATTIC_PUSH_TOKEN:
+        required: false
 defaults:
   run:
     shell: bash
@@ -10,6 +11,8 @@ jobs:
   actions:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    env:
+      CACHE_WRITE: ${{ secrets.ATTIC_PUSH_TOKEN != '' && (!github.event.pull_request || github.event.pull_request.head.repo.full_name == github.repository) }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -24,14 +27,37 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.12'
+      - uses: tailscale/github-action@064b10558093f38325e838ddea35486bdc6b1d5c # v4
+        id: cache-network
+        if: vars.ATTIC_URL != ''
+        continue-on-error: ${{ github.event.pull_request && github.event.pull_request.head.repo.full_name != github.repository || false }}
+        with:
+          oauth-client-id: ${{ vars.ATTIC_TS_CLIENT_ID }}
+          audience: ${{ vars.ATTIC_TS_AUDIENCE }}
+          tags: tag:github-attic-ci
       - uses: cachix/install-nix-action@3dc140bfc76c49fbd4dd958429132e3746bcb086 # v31
         with:
           github_access_token: ${{ github.token }}
-      - uses: ./.ifrl-audit/.github/actions/fleet-cache-read
-        if: vars.ATTIC_CI_ENABLED == 'true' && startsWith(vars.ATTIC_READ_URL, 'https://')
+          extra_nix_config: |
+            extra-substituters = ${{ steps.cache-network.outcome == 'success' && vars.ATTIC_URL || '' }}
+            extra-trusted-public-keys = ${{ vars.ATTIC_PUBLIC_KEY }}
+            require-sigs = true
+      - name: Get the Attic server from the cache URL
+        if: vars.ATTIC_URL != '' && env.CACHE_WRITE == 'true'
+        id: attic
+        env:
+          CACHE_URL: ${{ vars.ATTIC_URL }}
+        run: |
+          url=${CACHE_URL%/}
+          [[ "$url" == */cache ]]
+          echo "endpoint=${url%/cache}" >> "$GITHUB_OUTPUT"
+      - uses: ryanccn/attic-action@dc99f5eb1d5c0495aa26f7b56337b30011fa153e # v0
+        if: vars.ATTIC_URL != '' && env.CACHE_WRITE == 'true'
         with:
-          read-url: ${{ vars.ATTIC_READ_URL }}
-          public-key: ${{ vars.ATTIC_PUBLIC_KEY }}
+          endpoint: ${{ steps.attic.outputs.endpoint }}
+          cache: cache
+          token: ${{ secrets.ATTIC_PUSH_TOKEN }}
+          skip-use: 'true'
       - name: Audit workflow syntax and shell commands
         run: |
           mkdir -p ci-reports/actions

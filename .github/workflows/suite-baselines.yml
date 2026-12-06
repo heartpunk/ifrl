@@ -1,6 +1,9 @@
 name: Suite CI baselines
 on:
   workflow_call:
+    secrets:
+      ATTIC_PUSH_TOKEN:
+        required: false
     inputs:
       baseline-ref:
         description: Ref in heartpunk/ifrl containing the shared CI implementation
@@ -29,12 +32,12 @@ on:
         description: Check candidate proofs against the event base's committed Comparator config and challenge export
         default: false
         type: boolean
-permissions:
-  contents: read
 jobs:
   python:
     if: github.event_name != 'schedule'
     uses: ./.github/workflows/python-baseline.yml # zizmor: ignore[self-repository] -- pinned actionlint does not yet support $/
+    secrets:
+      ATTIC_PUSH_TOKEN: ${{ secrets.ATTIC_PUSH_TOKEN }}
     with:
       baseline-ref: ${{ inputs.baseline-ref }}
       lint-base-sha: ${{ github.event.pull_request.base.sha || github.event.before }}
@@ -42,6 +45,8 @@ jobs:
   mutation:
     if: github.event_name == 'schedule'
     uses: ./.github/workflows/python-baseline.yml # zizmor: ignore[self-repository] -- pinned actionlint does not yet support $/
+    secrets:
+      ATTIC_PUSH_TOKEN: ${{ secrets.ATTIC_PUSH_TOKEN }}
     with:
       baseline-ref: ${{ inputs.baseline-ref }}
       nix-shell: ${{ inputs.python-nix-shell }}
@@ -49,9 +54,13 @@ jobs:
   actions:
     if: github.event_name != 'schedule'
     uses: ./.github/workflows/actions-audit.yml # zizmor: ignore[self-repository] -- same-commit reusable workflow
+    secrets:
+      ATTIC_PUSH_TOKEN: ${{ secrets.ATTIC_PUSH_TOKEN }}
   lean:
     if: ${{ github.event_name != 'schedule' && inputs.lean-nix-shell != '' }}
     uses: ./.github/workflows/lean-baseline.yml # zizmor: ignore[self-repository] -- same-commit reusable workflow
+    secrets:
+      ATTIC_PUSH_TOKEN: ${{ secrets.ATTIC_PUSH_TOKEN }}
     with:
       baseline-ref: ${{ inputs.baseline-ref }}
       nix-shell: ${{ inputs.lean-nix-shell }}
