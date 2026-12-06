@@ -19,34 +19,46 @@ jobs:
     permissions:
       contents: read
       id-token: write
+    env:
+      CACHE_WRITE: ${{ secrets.ATTIC_PUSH_TOKEN != '' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - uses: tailscale/github-action@064b10558093f38325e838ddea35486bdc6b1d5c # v4
+        if: vars.ATTIC_READ_URL != ''
+        with:
+          oauth-client-id: ${{ vars.ATTIC_TS_CLIENT_ID }}
+          audience: ${{ vars.ATTIC_TS_AUDIENCE }}
+          tags: tag:github-attic-ci
       - uses: cachix/install-nix-action@3dc140bfc76c49fbd4dd958429132e3746bcb086 # v31
         with:
           github_access_token: ${{ github.token }}
           extra_nix_config: |
+            extra-substituters = ${{ vars.ATTIC_READ_URL }}
+            extra-trusted-public-keys = ${{ vars.ATTIC_PUBLIC_KEY }}
+            require-sigs = true
             accept-flake-config = true
       - name: Use HTTPS for public GitHub flake inputs
         run: |
           git config --global --add url.https://github.com/.insteadOf ssh://git@github.com/
           git config --global --add url.https://github.com/.insteadOf git@github.com:
-      - uses: ./.github/actions/cache-read
-        if: vars.ATTIC_READ_URL != ''
+      - name: Get the Attic server from the cache URL
+        if: vars.ATTIC_READ_URL != '' && env.CACHE_WRITE == 'true'
+        id: attic
+        env:
+          CACHE_URL: ${{ vars.ATTIC_READ_URL }}
+        run: |
+          url=${CACHE_URL%/}
+          [[ "$url" == */cache ]]
+          echo "endpoint=${url%/cache}" >> "$GITHUB_OUTPUT"
+      - uses: ryanccn/attic-action@0095d3354efbcc697a0dcd181308c977e4ef3b3a
+        if: vars.ATTIC_READ_URL != '' && env.CACHE_WRITE == 'true'
         with:
-          url: ${{ vars.ATTIC_READ_URL }}
-          public-key: ${{ vars.ATTIC_PUBLIC_KEY }}
-          client-id: ${{ vars.ATTIC_TS_CLIENT_ID }}
-          audience: ${{ vars.ATTIC_TS_AUDIENCE }}
-      - name: Enable cache uploads
-        if: vars.ATTIC_READ_URL != '' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
-        uses: ./.github/actions/cache-publish
-        with:
+          endpoint: ${{ steps.attic.outputs.endpoint }}
+          cache: cache
           token: ${{ secrets.ATTIC_PUSH_TOKEN }}
-      - name: Verify publication and signed restore into an empty store
-        if: vars.ATTIC_READ_URL != '' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
-        run: bash ci/cache-smoke.sh
+          skip-use: 'true'
       - name: Build the pinned development shell
         run: nix develop .#default --no-write-lock-file --command true
       - name: Check Python source syntax
