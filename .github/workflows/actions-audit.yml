@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     env:
-      CACHE_WRITE: ${{ secrets.ATTIC_PUSH_TOKEN != '' }}
+      CACHE_WRITE: ${{ secrets.ATTIC_PUSH_TOKEN != '' && (!github.event.pull_request || github.event.pull_request.head.repo.full_name == github.repository) }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -28,7 +28,9 @@ jobs:
         with:
           python-version: '3.12'
       - uses: tailscale/github-action@064b10558093f38325e838ddea35486bdc6b1d5c # v4
+        id: cache-network
         if: vars.ATTIC_URL != ''
+        continue-on-error: ${{ github.event.pull_request && github.event.pull_request.head.repo.full_name != github.repository || false }}
         with:
           oauth-client-id: ${{ vars.ATTIC_TS_CLIENT_ID }}
           audience: ${{ vars.ATTIC_TS_AUDIENCE }}
@@ -37,7 +39,7 @@ jobs:
         with:
           github_access_token: ${{ github.token }}
           extra_nix_config: |
-            extra-substituters = ${{ vars.ATTIC_URL }}
+            extra-substituters = ${{ steps.cache-network.outcome == 'success' && vars.ATTIC_URL || '' }}
             extra-trusted-public-keys = ${{ vars.ATTIC_PUBLIC_KEY }}
             require-sigs = true
       - name: Get the Attic server from the cache URL

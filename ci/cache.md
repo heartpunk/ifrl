@@ -16,3 +16,6 @@ Callers of `suite-baselines.yml` grant the job `contents: read` and
 For standalone jobs, see [the checks workflow](../.github/workflows/ci.yml).
 The Attic action reports upload failures as warnings. To verify publication,
 check the post-job upload and fetch a newly published path from a clean store.
+
+Outside-fork PRs can read when their runner joins the tailnet. If it cannot
+join, they continue with normal Nix builds. Only same-repository runs publish.
