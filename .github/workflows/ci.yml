@@ -37,11 +37,13 @@ jobs:
           git config --global --add url.https://github.com/.insteadOf ssh://git@github.com/
           git config --global --add url.https://github.com/.insteadOf git@github.com:
       - uses: ./.github/actions/fleet-cache-read
-        if: github.repository == 'heartpunk/ifrl' && vars.ATTIC_CI_ENABLED == 'true'
+        if: github.repository == 'heartpunk/ifrl' && vars.ATTIC_CI_ENABLED == 'true' && ((github.event_name == 'push' && github.ref == 'refs/heads/main') || startsWith(vars.ATTIC_READ_URL, 'https://'))
         with:
           client-id: ${{ (github.event_name == 'push' && github.ref == 'refs/heads/main') && vars.ATTIC_TS_CLIENT_ID || '' }}
           audience: ${{ (github.event_name == 'push' && github.ref == 'refs/heads/main') && vars.ATTIC_TS_AUDIENCE || '' }}
+          cache-url: ${{ vars.ATTIC_FLEET_URL }}
           read-url: ${{ vars.ATTIC_READ_URL }}
+          fleet-public-key: ${{ vars.ATTIC_FLEET_PUBLIC_KEY }}
           public-key: ${{ vars.ATTIC_PUBLIC_KEY }}
           required-installable: .#angr-python
           required-installables: |
@@ -100,6 +102,7 @@ jobs:
         if: github.repository == 'heartpunk/ifrl' && github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.ATTIC_CI_ENABLED == 'true'
         with:
           roots-directory: ${{ runner.temp }}/fleet-roots
-          attic-token: ${{ secrets.ATTIC_PUSH_TOKEN }}
+          cache-url: ${{ vars.ATTIC_FLEET_URL }}
+          attic-token: ${{ secrets.ATTIC_FLEET_PUSH_TOKEN }}
           cachix-name: ifrl
           cachix-token: ${{ secrets.CACHIX_AUTH_TOKEN }}
