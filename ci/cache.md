@@ -1,6 +1,6 @@
 # Nix cache in CI
 
-Set the repository variables `ATTIC_READ_URL` (the full URL ending in
+Set the repository variables `ATTIC_URL` (the full URL ending in
 `/cache`), `ATTIC_PUBLIC_KEY`, `ATTIC_TS_CLIENT_ID`, and `ATTIC_TS_AUDIENCE`.
 Give publishers a repository-scoped `ATTIC_PUSH_TOKEN`.
 
