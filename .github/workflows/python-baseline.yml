@@ -62,9 +62,7 @@ jobs:
         if: inputs.prepared-shell != ''
         env:
           SHELL_PATH: ${{ inputs.prepared-shell }}
-          CACHE_URL: ${{ vars.ATTIC_URL }}
-          CACHE_KEY: ${{ vars.ATTIC_PUBLIC_KEY }}
-        run: nix copy --from "$CACHE_URL" --option require-sigs true --option trusted-public-keys "$CACHE_KEY" "$SHELL_PATH"
+        run: nix-store --option require-sigs true --realise "$SHELL_PATH" >/dev/null
       - uses: cachix/cachix-action@38b082610b782e7e93e209c35fd730d399dee866 # v17
         with:
           name: ifrl
