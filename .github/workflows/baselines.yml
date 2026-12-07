@@ -7,9 +7,12 @@ on:
     - cron: '23 4 * * *'
 permissions:
   contents: read
+  id-token: write
 jobs:
   baselines:
     uses: ./.github/workflows/suite-baselines.yml
+    secrets:
+      ATTIC_PUSH_TOKEN: ${{ secrets.ATTIC_PUSH_TOKEN }}
     with:
       baseline-ref: ${{ github.sha }}
       python-nix-shell: '.#devShells.x86_64-linux.default'

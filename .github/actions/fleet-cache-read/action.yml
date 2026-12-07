@@ -56,7 +56,7 @@ runs:
           READ_URL=$FLEET_URL
           PUBLIC_KEY=$FLEET_PUBLIC_KEY
         elif [[ ! "$READ_URL" =~ ^https://[A-Za-z0-9.-]+(:[0-9]+)?(/[A-Za-z0-9._/-]+)?$ ]]; then
-          echo '::error::Configure ATTIC_READ_URL with a credential-free HTTPS cache endpoint.'
+          echo '::error::Configure ATTIC_URL with a credential-free HTTPS cache endpoint.'
           exit 1
         fi
         if [[ ! "$PUBLIC_KEY" =~ ^[A-Za-z0-9._-]+:[A-Za-z0-9+/]{43}=$ ]]; then
