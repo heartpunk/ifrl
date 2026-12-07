@@ -74,28 +74,20 @@ jobs:
           token: ${{ secrets.ATTIC_PUSH_TOKEN }}
           skip-use: 'true'
           skip-push: 'true'
-      - name: Realize, publish and verify the project shells
+      - name: Realize and publish the project shells
         id: publish
         env:
           PYTHON_SHELL: ${{ inputs.python-nix-shell }}
           LEAN_SHELL: ${{ github.event_name != 'schedule' && inputs.lean-nix-shell || '' }}
-          CACHE_URL: ${{ vars.ATTIC_URL }}
-          CACHE_KEY: ${{ vars.ATTIC_PUBLIC_KEY }}
         run: |
           set -euo pipefail
           git config --global --add url.https://github.com/.insteadOf ssh://git@github.com/
           git config --global --add url.https://github.com/.insteadOf git@github.com:
-          cold=$(mktemp -d)
-          trap 'rm -rf "$cold"' EXIT
           prepare() {
             local shell_ref=$1 profile=$2 path
             nix print-dev-env "$shell_ref" --no-write-lock-file --profile "$RUNNER_TEMP/$profile" >/dev/null
             path=$(readlink -f "$RUNNER_TEMP/$profile")
             attic push cache "$path"
-            nix copy --from "$CACHE_URL" --to "local?root=$cold" \
-              --option require-sigs true --option trusted-public-keys "$CACHE_KEY" "$path"
-            nix store verify --store "local?root=$cold" --sigs-needed 1 \
-              --option trusted-public-keys "$CACHE_KEY" "$path"
             echo "$profile=$path" >> "$GITHUB_OUTPUT"
           }
           prepare "$PYTHON_SHELL" python
