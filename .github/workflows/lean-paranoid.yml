@@ -1,0 +1,119 @@
+name: Lean paranoid replay
+
+on:
+  workflow_call:
+    inputs:
+      mathlib-cache:
+        description: Fetch the pinned project's Mathlib cache before replay
+        type: boolean
+        default: false
+      default-declaration:
+        description: Exact Lake declaration to mark as default in a project without defaults
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+
+env:
+  ELAN_TOOLCHAIN: leanprover/lean4:v4.36.0
+  LEAN_NUM_THREADS: 2
+
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install isolated Lean 4.36.0
+        run: |
+          test "$(cat lean-toolchain)" = "$ELAN_TOOLCHAIN"
+          cd "$RUNNER_TEMP"
+          ELAN_HOME=$(mktemp -d "$RUNNER_TEMP/elan.XXXXXXXX")
+          export ELAN_HOME
+          echo "ELAN_HOME=$ELAN_HOME" >> "$GITHUB_ENV"
+          echo "$ELAN_HOME/bin" >> "$GITHUB_PATH"
+          curl -fsSL --retry 3 -o elan.tar.gz https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz
+          echo "797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4  elan.tar.gz" | sha256sum -c
+          tar xzf elan.tar.gz
+          ./elan-init -y --no-modify-path --default-toolchain none
+          "$ELAN_HOME/bin/elan" toolchain install "$ELAN_TOOLCHAIN"
+
+      - name: Cold-build Lean's nanoda with ammkrn/nanoda_lib PR 45
+        run: |
+          cd "$RUNNER_TEMP"
+          # Apache-2.0. Apply only the developer commit, never its branch ancestry.
+          stock=4c544ed4099c8227f07d5de77ad1e69fb0740a27
+          fix=9f2b66cfc5adca90231a863a16fc06226bed8f6a
+          git init -q nanoda
+          cd nanoda
+          git fetch --no-tags --depth=2 https://github.com/ammkrn/nanoda_lib.git "$stock" "$fix"
+          git checkout --detach "$stock"
+          git diff --full-index "$fix^" "$fix" > ../nanoda.patch
+          echo "81809fb40a463b1c3499a13656a175031240fe167c64592b8bf143444a3176e7  ../nanoda.patch" | sha256sum -c
+          git apply --check ../nanoda.patch
+          git apply ../nanoda.patch
+          rustup toolchain install 1.89.0 --profile minimal --no-self-update
+          export CARGO_HOME="$RUNNER_TEMP/nanoda-cargo"
+          cargo +1.89.0 build --release --locked --bin nanoda_bin
+
+          # Lake uses its own sibling executable, regardless of PATH.
+          prefix=$(lean --print-prefix)
+          [[ "$(realpath "$prefix")" == "$ELAN_HOME"/toolchains/* ]]
+          "$prefix/bin/lean" --version | grep -F 'version 4.36.0,'
+          test -x "$prefix/bin/nanoda_bin"
+          install -m 755 target/release/nanoda_bin "$prefix/bin/nanoda_bin"
+          cmp target/release/nanoda_bin "$prefix/bin/nanoda_bin"
+          sha256sum "$prefix/bin/nanoda_bin"
+
+      - name: Prepare Bubblewrap
+        run: |
+          if ! command -v bwrap; then
+            sudo apt-get update
+            sudo apt-get install -y bubblewrap
+          fi
+          if ! bwrap --ro-bind / / true; then
+            # Permit user namespaces for Bubblewrap alone on AppArmor runners.
+            sudo apparmor_parser -r <<'PROFILE'
+          abi <abi/4.0>,
+          include <tunables/global>
+          profile bwrap /usr/bin/bwrap flags=(unconfined) {
+            userns,
+          }
+          PROFILE
+          fi
+          bwrap --ro-bind / / true
+
+      - name: Select a default target in the disposable checkout
+        if: inputs.default-declaration != ''
+        env:
+          DECLARATION: ${{ inputs.default-declaration }}
+        run: |
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+          path = Path("lakefile.lean")
+          lines = path.read_text().splitlines()
+          decl = os.environ["DECLARATION"]
+          if lines.count(decl) != 1 or any("@[default_target]" in line for line in lines):
+              raise SystemExit("Expected one matching declaration and no existing defaults")
+          lines.insert(lines.index(decl), "@[default_target]")
+          path.write_text("\n".join(lines) + "\n")
+          PY
+          if ! test -f lake-manifest.json; then
+            lake update
+          fi
+
+      - name: Fetch Mathlib cache
+        if: inputs.mathlib-cache
+        run: |
+          lake exe cache get
+          git diff --exit-code -- lake-manifest.json
+
+      - name: Replay default modules and audit axioms
+        run: lake check --paranoid
