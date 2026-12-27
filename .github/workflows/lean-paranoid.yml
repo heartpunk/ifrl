@@ -3,6 +3,10 @@ name: Lean paranoid replay
 on:
   workflow_call:
     inputs:
+      package-directory:
+        description: Lake package under the checkout (lean-toolchain stays at the root)
+        type: string
+        default: '.'
       mathlib-cache:
         description: Fetch the pinned project's Mathlib cache before replay
         type: boolean
@@ -90,6 +94,7 @@ jobs:
           bwrap --ro-bind / / true
 
       - name: Select a default target in the disposable checkout
+        working-directory: ${{ inputs.package-directory }}
         if: inputs.default-declaration != ''
         env:
           DECLARATION: ${{ inputs.default-declaration }}
@@ -109,6 +114,7 @@ jobs:
           PY
 
       - name: Prepare Lake dependencies inside Bubblewrap
+        working-directory: ${{ inputs.package-directory }}
         if: inputs.mathlib-cache || inputs.default-declaration != ''
         env:
           FETCH_CACHE: ${{ inputs.mathlib-cache }}
@@ -156,4 +162,5 @@ jobs:
           fi
 
       - name: Replay default modules and audit axioms
+        working-directory: ${{ inputs.package-directory }}
         run: lake check --paranoid
