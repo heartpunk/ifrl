@@ -1,0 +1,26 @@
+name: IFRL Lean paranoid smoke
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/lean*.yml'
+      - 'bazel/lean/**'
+      - 'ci/lean*'
+      - 'lean-toolchain'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/lean*.yml'
+      - 'bazel/lean/**'
+      - 'ci/lean*'
+      - 'lean-toolchain'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lean-checks:
+    uses: ./.github/workflows/lean-paranoid.yml
+    with:
+      package-directory: bazel/lean
