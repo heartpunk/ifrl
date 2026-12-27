@@ -98,6 +98,8 @@ jobs:
           import os
           from pathlib import Path
           path = Path("lakefile.lean")
+          if path.is_symlink():
+              raise SystemExit("Expected a regular Lake configuration")
           lines = path.read_text().splitlines()
           decl = os.environ["DECLARATION"]
           if lines.count(decl) != 1 or any("@[default_target]" in line for line in lines):
@@ -105,15 +107,53 @@ jobs:
           lines.insert(lines.index(decl), "@[default_target]")
           path.write_text("\n".join(lines) + "\n")
           PY
-          if ! test -f lake-manifest.json; then
-            lake update
-          fi
 
-      - name: Fetch Mathlib cache
-        if: inputs.mathlib-cache
+      - name: Prepare Lake dependencies inside Bubblewrap
+        if: inputs.mathlib-cache || inputs.default-declaration != ''
+        env:
+          FETCH_CACHE: ${{ inputs.mathlib-cache }}
+          SELECT_DEFAULT: ${{ inputs.default-declaration != '' }}
         run: |
-          lake exe cache get
-          git diff --exit-code -- lake-manifest.json
+          # Lake configuration and cache executables are project code. Expose
+          # only system files, the pinned prefix and explicit per-command mounts.
+          prefix=$(lean --print-prefix)
+          [[ "$(realpath "$prefix")" == "$ELAN_HOME"/toolchains/* ]]
+          scratch=$(mktemp -d "$RUNNER_TEMP/prepare.XXXXXXXX")
+          mkdir "$scratch/home"
+          sandbox=(
+            bwrap --unshare-all --new-session --die-with-parent
+            --ro-bind /usr /usr --ro-bind /etc /etc
+            --ro-bind-try /run/systemd/resolve /run/systemd/resolve
+            --symlink usr/bin /bin --symlink usr/lib /lib --symlink usr/lib64 /lib64
+            --proc /proc --dev /dev --tmpfs /tmp
+            --ro-bind "$prefix" "$prefix" --bind "$scratch/home" /home/lean
+            --clearenv --setenv HOME /home/lean --setenv PATH "$prefix/bin:/usr/bin:/bin"
+            --setenv LANG C.UTF-8 --setenv LEAN_NUM_THREADS "$LEAN_NUM_THREADS"
+          )
+          # Do not interpret project output as runner workflow commands.
+          token=$(cat /proc/sys/kernel/random/uuid)
+          echo "::stop-commands::$token"
+          trap 'echo "::$token::"' EXIT
+          test ! -L lake-manifest.json
+          if [[ "$SELECT_DEFAULT" == true && ! -e lake-manifest.json ]]; then
+            # The dependency-free caller needs a manifest. Only a temporary
+            # copy is writable, and only the resulting manifest comes back.
+            mkdir "$scratch/project"
+            cp lakefile.lean "$scratch/project/"
+            "${sandbox[@]}" --bind "$scratch/project" /project --chdir /project \
+              "$prefix/bin/lake" update
+            manifest="$scratch/project/lake-manifest.json"
+            [[ -f "$manifest" && ! -L "$manifest" ]]
+            cp "$manifest" lake-manifest.json
+          fi
+          if [[ "$FETCH_CACHE" == true ]]; then
+            test -f lake-manifest.json
+            mkdir .lake
+            "${sandbox[@]}" --share-net --ro-bind "$PWD" "$PWD" \
+              --bind "$PWD/.lake" "$PWD/.lake" --chdir "$PWD" \
+              "$prefix/bin/lake" exe cache get
+            git diff --exit-code -- lake-manifest.json
+          fi
 
       - name: Replay default modules and audit axioms
         run: lake check --paranoid
