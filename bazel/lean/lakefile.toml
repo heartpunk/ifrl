@@ -1,4 +1,8 @@
 name = "ifrlLeanArtifacts"
+defaultTargets = ["LeanChecks"]
+
+[[lean_lib]]
+name = "LeanChecks"
 
 [[require]]
 name = "mathlib"
