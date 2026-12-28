@@ -2,18 +2,9 @@ name: IFRL Lean paranoid smoke
 
 on:
   pull_request:
-    paths:
-      - '.github/workflows/lean*.yml'
-      - 'bazel/lean/**'
-      - 'ci/lean*'
-      - 'lean-toolchain'
+  merge_group:
   push:
     branches: [main]
-    paths:
-      - '.github/workflows/lean*.yml'
-      - 'bazel/lean/**'
-      - 'ci/lean*'
-      - 'lean-toolchain'
   workflow_dispatch:
 
 permissions:
@@ -24,3 +15,16 @@ jobs:
     uses: ./.github/workflows/lean-paranoid.yml
     with:
       package-directory: bazel/lean
+
+  gate:
+    name: Paranoid gate
+    if: always()
+    needs: [lean-checks]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Require complete parity for every default target
+        env:
+          RESULTS: ${{ toJSON(needs) }}
+        run: |
+          jq -e 'length == 1 and all(.[]; .result == "success" and .outputs.verified == "true")' <<< "$RESULTS"
