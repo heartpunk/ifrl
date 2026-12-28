@@ -1,4 +1,5 @@
 """Produce a canonical receipt only for complete, successful replays."""
+
 import json
 import os
 import sys
@@ -16,14 +17,26 @@ LEGAL = {"propext", "Quot.sound", "Classical.choice"}
 
 
 def validate(receipt):
-    if not isinstance(receipt, dict) or set(receipt) != {"kernels", "axioms", "sha", "target"}:
+    if not isinstance(receipt, dict) or set(receipt) != {
+        "kernels",
+        "axioms",
+        "sha",
+        "target",
+    }:
         raise ValueError("incomplete receipt")
-    if receipt["sha"] != os.environ["GITHUB_SHA"] or receipt["target"] != os.environ["TARGET"]:
+    if (
+        receipt["sha"] != os.environ["GITHUB_SHA"]
+        or receipt["target"] != os.environ["TARGET"]
+    ):
         raise ValueError("different input")
     if receipt["kernels"] != dict.fromkeys(KERNELS, "accept"):
         raise ValueError("missing or failed kernel")
     axes = receipt["axioms"]
-    if not isinstance(axes, list) or axes != sorted(set(axes)) or not set(axes) <= LEGAL:
+    if (
+        not isinstance(axes, list)
+        or axes != sorted(set(axes))
+        or not set(axes) <= LEGAL
+    ):
         raise ValueError("invalid footprint")
     return receipt
 
@@ -35,8 +48,14 @@ def read(path, mode):
         expected = [k + " kernel accepts the solution" for k in KERNELS.values()]
         if sorted(actual) != sorted(expected):
             raise ValueError(f"unexpected Lake verdicts {actual}")
-        [audit] = [s for s in lines if s == "Uses no axioms" or s.startswith("Uses axioms: ")]
-        axes = [] if audit == "Uses no axioms" else audit.removeprefix("Uses axioms: ").split(", ")
+        [audit] = [
+            s for s in lines if s == "Uses no axioms" or s.startswith("Uses axioms: ")
+        ]
+        axes = (
+            []
+            if audit == "Uses no axioms"
+            else audit.removeprefix("Uses axioms: ").split(", ")
+        )
     elif mode == "bazel":
         for k in KERNELS:
             if (path / f"replay.{k}.ok").read_text() != k + "\n":
@@ -47,8 +66,14 @@ def read(path, mode):
         axes = audit[7:].split(",") if audit[7:] else []
     else:
         raise ValueError(mode)
-    return validate(dict(kernels=dict.fromkeys(KERNELS, "accept"), axioms=sorted(axes),
-                         sha=os.environ["GITHUB_SHA"], target=os.environ["TARGET"]))
+    return validate(
+        {
+            "kernels": dict.fromkeys(KERNELS, "accept"),
+            "axioms": sorted(axes),
+            "sha": os.environ["GITHUB_SHA"],
+            "target": os.environ["TARGET"],
+        }
+    )
 
 
 def compare(env):
@@ -66,4 +91,7 @@ if __name__ == "__main__":
     if sys.argv[1] == "compare":
         compare(os.environ)
     else:
-        print("receipt=" + json.dumps(read(Path(sys.argv[2]), sys.argv[1]), sort_keys=True))
+        print(
+            "receipt="
+            + json.dumps(read(Path(sys.argv[2]), sys.argv[1]), sort_keys=True)
+        )

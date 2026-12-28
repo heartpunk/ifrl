@@ -1,12 +1,13 @@
 #!/usr/bin/python3
 """Run one Lean action without network, runner credentials or writable job state."""
+
 import json
 import os
-from pathlib import Path
 import shutil
 import subprocess
 import sys
 import tempfile
+from pathlib import Path
 
 tool = Path(__file__)
 workspace = tool.parent.parent
@@ -19,14 +20,49 @@ if compiler or tool.name == "leanexport":
     mounts.extend(libraries)
     search.extend(filter(None, [os.getenv("LEAN_PATH"), *libraries]))
 cmd = [
-    "/usr/bin/bwrap", "--unshare-all", "--new-session", "--die-with-parent",
-    "--ro-bind", "/usr", "/usr", "--ro-bind", "/etc", "/etc",
-    "--symlink", "usr/bin", "/bin", "--symlink", "usr/lib", "/lib",
-    "--symlink", "usr/lib64", "/lib64", "--proc", "/proc", "--dev", "/dev",
-    "--tmpfs", "/tmp", "--clearenv", "--setenv", "LANG", "C.UTF-8",
-    "--setenv", "PATH", prefix + "/bin:/usr/bin:/bin",
-    "--setenv", "LEAN_NUM_THREADS", "2", "--setenv", "LEAN_ABORT_ON_PANIC", "1",
-    "--setenv", "LEAN_PATH", ":".join(search), "--chdir", os.getcwd(),
+    "/usr/bin/bwrap",
+    "--unshare-all",
+    "--new-session",
+    "--die-with-parent",
+    "--ro-bind",
+    "/usr",
+    "/usr",
+    "--ro-bind",
+    "/etc",
+    "/etc",
+    "--symlink",
+    "usr/bin",
+    "/bin",
+    "--symlink",
+    "usr/lib",
+    "/lib",
+    "--symlink",
+    "usr/lib64",
+    "/lib64",
+    "--proc",
+    "/proc",
+    "--dev",
+    "/dev",
+    "--tmpfs",
+    "/tmp",
+    "--clearenv",
+    "--setenv",
+    "LANG",
+    "C.UTF-8",
+    "--setenv",
+    "PATH",
+    prefix + "/bin:/usr/bin:/bin",
+    "--setenv",
+    "LEAN_NUM_THREADS",
+    "2",
+    "--setenv",
+    "LEAN_ABORT_ON_PANIC",
+    "1",
+    "--setenv",
+    "LEAN_PATH",
+    ":".join(search),
+    "--chdir",
+    os.getcwd(),
 ]
 for mount in mounts:
     cmd.extend(["--ro-bind", mount, mount])
