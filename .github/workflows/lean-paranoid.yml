@@ -1,0 +1,226 @@
+name: Lean paranoid replay
+
+on:
+  workflow_call:
+    outputs:
+      verified:
+        description: Both receipts agree on the source, six kernels and used axioms
+        value: ${{ jobs.compare.outputs.verified }}
+    inputs:
+      package-directory:
+        description: Lake package under the checkout (lean-toolchain stays at the root)
+        type: string
+        default: '.'
+      mathlib-cache:
+        description: Fetch the pinned project's Mathlib cache before replay
+        type: boolean
+        default: false
+      default-declaration:
+        description: Exact Lake declaration to mark as default in a project without defaults
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+
+env:
+  ELAN_TOOLCHAIN: leanprover/lean4:v4.36.0
+  LEAN_NUM_THREADS: 2
+  TARGET: ${{ inputs.default-declaration || inputs.package-directory }}
+
+jobs:
+  bazel:
+    env:
+      MODE: bazel
+    outputs:
+      receipt: ${{ steps.result.outputs.receipt }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    defaults:
+      run:
+        shell: bash
+    steps: &replay-steps
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          path: project
+      - name: Check out the pinned reusable workflow implementation
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ job.workflow_repository }}
+          ref: ${{ job.workflow_sha }}
+          path: infra
+          persist-credentials: false
+      - name: Install isolated Lean 4.36.0
+        working-directory: project
+        run: |
+          test "$(cat lean-toolchain)" = "$ELAN_TOOLCHAIN"
+          cd "$RUNNER_TEMP"
+          ELAN_HOME=$(mktemp -d "$RUNNER_TEMP/elan.XXXXXXXX")
+          export ELAN_HOME
+          echo "ELAN_HOME=$ELAN_HOME" >> "$GITHUB_ENV"
+          echo "$ELAN_HOME/bin" >> "$GITHUB_PATH"
+          curl -fsSL --retry 3 -o elan.tar.gz https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz
+          echo "797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4  elan.tar.gz" | sha256sum -c
+          tar xzf elan.tar.gz
+          ./elan-init -y --no-modify-path --default-toolchain none
+          "$ELAN_HOME/bin/elan" toolchain install "$ELAN_TOOLCHAIN"
+
+      - name: Cold-build Lean's nanoda with ammkrn/nanoda_lib PR 45
+        run: |
+          cd "$RUNNER_TEMP"
+          # Apache-2.0. Apply only the developer commit, never its branch ancestry.
+          stock=4c544ed4099c8227f07d5de77ad1e69fb0740a27
+          fix=9f2b66cfc5adca90231a863a16fc06226bed8f6a
+          git init -q nanoda
+          cd nanoda
+          git fetch --no-tags --depth=2 https://github.com/ammkrn/nanoda_lib.git "$stock" "$fix"
+          git checkout --detach "$stock"
+          git diff --full-index "$fix^" "$fix" > ../nanoda.patch
+          echo "81809fb40a463b1c3499a13656a175031240fe167c64592b8bf143444a3176e7  ../nanoda.patch" | sha256sum -c
+          git apply --check ../nanoda.patch
+          git apply ../nanoda.patch
+          rustup toolchain install 1.89.0 --profile minimal --no-self-update
+          export CARGO_HOME="$RUNNER_TEMP/nanoda-cargo"
+          cargo +1.89.0 build --release --locked --bin nanoda_bin
+
+          # Lake uses its own sibling executable, regardless of PATH.
+          prefix=$(lean --print-prefix)
+          [[ "$(realpath "$prefix")" == "$ELAN_HOME"/toolchains/* ]]
+          "$prefix/bin/lean" --version | grep -F 'version 4.36.0,'
+          test -x "$prefix/bin/nanoda_bin"
+          install -m 755 target/release/nanoda_bin "$prefix/bin/nanoda_bin"
+          cmp target/release/nanoda_bin "$prefix/bin/nanoda_bin"
+          sha256sum "$prefix/bin/nanoda_bin"
+
+      - name: Prepare Bubblewrap
+        run: |
+          if ! command -v bwrap; then
+            sudo apt-get update
+            sudo apt-get install -y bubblewrap
+          fi
+          if ! bwrap --ro-bind / / true; then
+            # Permit user namespaces for Bubblewrap alone on AppArmor runners.
+            sudo apparmor_parser -r <<'PROFILE'
+          abi <abi/4.0>,
+          include <tunables/global>
+          profile bwrap /usr/bin/bwrap flags=(unconfined) {
+            userns,
+          }
+          PROFILE
+          fi
+          bwrap --ro-bind / / true
+
+      - name: Select a default target in the disposable checkout
+        working-directory: project/${{ inputs.package-directory }}
+        if: inputs.default-declaration != ''
+        env:
+          DECLARATION: ${{ inputs.default-declaration }}
+        run: |
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+          path = Path("lakefile.lean")
+          if path.is_symlink():
+              raise SystemExit("Expected a regular Lake configuration")
+          lines = path.read_text().splitlines()
+          decl = os.environ["DECLARATION"]
+          if lines.count(decl) != 1 or any("@[default_target]" in line for line in lines):
+              raise SystemExit("Expected one matching declaration and no existing defaults")
+          lines.insert(lines.index(decl), "@[default_target]")
+          path.write_text("\n".join(lines) + "\n")
+          PY
+
+      - name: Prepare Lake dependencies inside Bubblewrap
+        working-directory: project/${{ inputs.package-directory }}
+        if: inputs.mathlib-cache || inputs.default-declaration != ''
+        env:
+          FETCH_CACHE: ${{ inputs.mathlib-cache }}
+          SELECT_DEFAULT: ${{ inputs.default-declaration != '' }}
+        run: |
+          # Lake configuration and cache executables are project code. Expose
+          # only system files, the pinned prefix and explicit per-command mounts.
+          prefix=$(lean --print-prefix)
+          [[ "$(realpath "$prefix")" == "$ELAN_HOME"/toolchains/* ]]
+          scratch=$(mktemp -d "$RUNNER_TEMP/prepare.XXXXXXXX")
+          mkdir "$scratch/home"
+          sandbox=(
+            bwrap --unshare-all --new-session --die-with-parent
+            --ro-bind /usr /usr --ro-bind /etc /etc
+            --ro-bind-try /run/systemd/resolve /run/systemd/resolve
+            --symlink usr/bin /bin --symlink usr/lib /lib --symlink usr/lib64 /lib64
+            --proc /proc --dev /dev --tmpfs /tmp
+            --ro-bind "$prefix" "$prefix" --bind "$scratch/home" /home/lean
+            --clearenv --setenv HOME /home/lean --setenv PATH "$prefix/bin:/usr/bin:/bin"
+            --setenv LANG C.UTF-8 --setenv LEAN_NUM_THREADS "$LEAN_NUM_THREADS"
+          )
+          # Do not interpret project output as runner workflow commands.
+          token=$(cat /proc/sys/kernel/random/uuid)
+          echo "::stop-commands::$token"
+          trap 'echo "::$token::"' EXIT
+          test ! -L lake-manifest.json
+          if [[ "$SELECT_DEFAULT" == true && ! -e lake-manifest.json ]]; then
+            # The dependency-free caller needs a manifest. Only a temporary
+            # copy is writable, and only the resulting manifest comes back.
+            mkdir "$scratch/project"
+            cp lakefile.lean "$scratch/project/"
+            "${sandbox[@]}" --bind "$scratch/project" /project --chdir /project \
+              "$prefix/bin/lake" update
+            manifest="$scratch/project/lake-manifest.json"
+            [[ -f "$manifest" && ! -L "$manifest" ]]
+            cp "$manifest" lake-manifest.json
+          fi
+          if [[ "$FETCH_CACHE" == true ]]; then
+            test -f lake-manifest.json
+            mkdir .lake
+            "${sandbox[@]}" --share-net --ro-bind "$PWD" "$PWD" \
+              --bind "$PWD/.lake" "$PWD/.lake" --chdir "$PWD" \
+              "$prefix/bin/lake" exe cache get
+            git diff --exit-code -- lake-manifest.json
+          fi
+
+      - name: Replay default modules and audit axioms
+        id: result
+        working-directory: project/${{ inputs.package-directory }}
+        env:
+          DECLARATION: ${{ inputs.default-declaration }}
+        run: bash "$GITHUB_WORKSPACE/infra/ci/lean-paranoid/run.sh" "$MODE"
+
+  replay:
+    env:
+      MODE: lake
+    outputs:
+      receipt: ${{ steps.result.outputs.receipt }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    defaults:
+      run:
+        shell: bash
+    steps: *replay-steps
+
+  compare:
+    needs: [bazel, replay]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      verified: ${{ steps.check.outputs.verified }}
+    steps:
+      - name: Check out the pinned reusable workflow implementation
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ job.workflow_repository }}
+          ref: ${{ job.workflow_sha }}
+          path: infra
+          persist-credentials: false
+      - name: Require matching kernel verdicts and axiom footprints
+        id: check
+        env:
+          BAZEL_STATUS: ${{ needs.bazel.result }}
+          BAZEL: ${{ needs.bazel.outputs.receipt }}
+          LAKE_STATUS: ${{ needs.replay.result }}
+          LAKE: ${{ needs.replay.outputs.receipt }}
+        run: |
+          python3 infra/ci/lean-paranoid/test_verdict.py
+          python3 -I infra/ci/lean-paranoid/verdict.py compare
+          echo "verified=true" >> "$GITHUB_OUTPUT"

@@ -38,7 +38,7 @@ def _runfile_path(ctx, file):
         return file.short_path[3:]
     return ctx.workspace_name + "/" + file.short_path
 
-def _launcher(ctx):
+def _runtime_files(ctx):
     files = {}
     priorities = {}
     for dep in ctx.attr.deps:
@@ -55,6 +55,10 @@ def _launcher(ctx):
         if path not in files:
             files[path] = file
 
+    return files
+
+def _launcher(ctx):
+    files = _runtime_files(ctx)
     import_root = "/".join([ctx.workspace_name, ".lean-checks", ctx.label.name])
     script = ctx.actions.declare_file(ctx.label.name + ".sh")
     ctx.actions.expand_template(
@@ -89,3 +93,49 @@ _attrs = {
 
 lean_check_test = rule(implementation = _launcher, attrs = _attrs, test = True)
 lean_check_runner = rule(implementation = _launcher, attrs = _attrs, executable = True)
+
+def _export_runner(ctx):
+    files = _runtime_files(ctx)
+    roots = []
+    for src in ctx.files.roots:
+        stem = src.short_path[:-len(".lean")]
+        if files.get("sources/" + stem + ".lean") != src or "imports/" + stem + ".olean" not in files:
+            fail("No matching compiled module for " + src.short_path)
+        roots.append(stem.replace("/", "."))
+    if not roots:
+        fail("No Lean export roots")
+    script = ctx.actions.declare_file(ctx.label.name + ".sh")
+    ctx.actions.write(script, """#!/usr/bin/env bash
+set -euo pipefail
+runfiles=$(cd "$0.runfiles/imports" && pwd)
+export LEAN_PATH="$runfiles"
+export LEAN_NUM_THREADS=2 LEAN_ABORT_ON_PANIC=1
+export PATH="%s:$PATH"
+exec "%s/leanexport" %s
+""" % (LEAN.rsplit("/", 1)[0], LEAN.rsplit("/", 1)[0], " ".join(["'" + r.replace("'", "'\\''") + "'" for r in sorted(roots)])), is_executable = True)
+    return [DefaultInfo(
+        executable = script,
+        runfiles = ctx.runfiles(root_symlinks = {p: f for p, f in files.items() if p.startswith("imports/")}),
+    )]
+
+_lean_export_runner = rule(
+    implementation = _export_runner,
+    executable = True,
+    attrs = {
+        "roots": attr.label_list(allow_files = [".lean"]),
+        "deps": _attrs["deps"],
+        "_cache": _attrs["_cache"],
+    },
+)
+
+def lean_export(name, roots, deps):
+    """Export the full environment for the supplied library sources."""
+    runner = name + "_runner"
+    _lean_export_runner(name = runner, roots = roots, deps = deps, tags = ["manual"])
+    native.genrule(
+        name = name,
+        tools = [":" + runner],
+        outs = [name + ".ndjson"],
+        cmd = "$(execpath :%s) > $@ && test -s $@" % runner,
+        tags = ["manual"],
+    )
