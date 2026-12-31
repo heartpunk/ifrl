@@ -48,8 +48,9 @@ effective flags and endpoints. Its remote mode requires one real uncached
 action and a remote cache hit in a fresh output base. Chunking stays off
 unless `IFRL_BUILDBUDDY_CHUNKING=true`. Confirm both the pinned Bazel client's
 support and the server's capabilities before opting in. Run the remote
-probe with `IFRL_BUILDBUDDY_CHUNKING=true` to upload a fresh 5 MiB input
-and require successful SpliceBlob and SplitBlob RPCs. Only counts are printed.
+probe with `IFRL_BUILDBUDDY_CHUNKING=true` to verify a 5 MiB local output
+upload via SpliceBlob, then a cold remote action and cache hit with
+SplitBlob downloads. Only counts are printed.
 
 ## Reusable checks
 
@@ -70,6 +71,11 @@ Pass only the named `BUILDBUDDY_API_KEY` secret for remote execution.
   pinned IFRL checkout. Select source targets with `--instrumentation_filter`.
   The Python gate requires independent lint and coverage to finish. Scheduled
   mutation testing retains its own budget and reports.
+- On IFRL's two pinned Nix images, Bazel's downloaded JDK lacks its standard
+  loader. For coverage, the client runs the Java toolchain and the test
+  actions that launch the Java LCOV merger. BuildBuddy still handles
+  compatible actions and the cache. Ordinary tests and custom worker images
+  retain the configured execution strategies.
 - Set `IFRL_BUILDBUDDY_MODE` to remote to require a credential on trusted
   events or local to disable remote execution. The default auto uses a
   credential when available. `require-buildbuddy` makes remote execution
@@ -79,8 +85,12 @@ Pass only the named `BUILDBUDDY_API_KEY` secret for remote execution.
 
 Every opted-in hook must complete a nonempty Bazel build or test set. The
 launcher checks the private event stream from every invocation, including
-cached test summaries, then removes the streams. A Python hook must include
-coverage even when it also tests uninstrumented targets. Python lint uses
+cached test summaries, then removes the streams. Each verified invocation
+reports the number of targets, tests, actions, remote executions and remote
+cache hits. Missing or incomplete runner metrics are marked `unavailable`.
+Selecting a BuildBuddy profile alone does not establish remote execution.
+A Python hook must include coverage even when it also tests uninstrumented
+targets. Python lint uses
 `lint_sources` from `.ci/python.json` when provided, otherwise `sources`.
 
 When retaining a legacy check name, make its final job run with `always()`

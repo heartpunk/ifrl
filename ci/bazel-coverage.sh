@@ -4,7 +4,6 @@
 set -euo pipefail
 
 root=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
-export IFRL_BUILDBUDDY_IMAGE=${IFRL_BUILDBUDDY_IMAGE:-ghcr.io/heartpunk/ifrl-buildbuddy-worker@sha256:88a4fcdbf79f1954f3ad51ac9e69b29e0f86e8866ddba60ea3cf758d7963cb7d}
 output=$(env -u BUILDBUDDY_API_KEY -u BUILDBUDDY_AUTH_RC bazel info output_path)
 report=$output/_coverage/_coverage_report.dat
 marker=$(mktemp)

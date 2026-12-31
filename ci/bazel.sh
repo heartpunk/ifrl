@@ -17,7 +17,7 @@ esac
 # Workflow expressions withhold credentials before this program starts.
 # Enforce the same boundary on direct calls, even with remote mode requested.
 trusted_event() {
-  [[ ${GITHUB_REPOSITORY:-} == heartpunk/* && ${GITHUB_ACTOR:-} != 'dependabot[bot]' ]] || return 1
+  [[ ${GITHUB_REPOSITORY:-} == heartpunk/* && -n ${GITHUB_ACTOR:-} && $GITHUB_ACTOR != 'dependabot[bot]' ]] || return 1
   case ${GITHUB_EVENT_NAME:-} in
     push) [[ ${GITHUB_REF:-} == refs/heads/main ]] || return 1 ;;
     pull_request) ;;
@@ -27,7 +27,8 @@ trusted_event() {
     .repository.full_name == env.GITHUB_REPOSITORY and
     (env.GITHUB_EVENT_NAME == "push" or
      (.pull_request.head.repo.id == .repository.id and
-      .pull_request.user.login != null and .pull_request.user.login != "dependabot[bot]"))' \
+      .pull_request.head.repo.full_name == .repository.full_name and
+      (.pull_request.user.login | type == "string" and length > 0 and . != "dependabot[bot]")))' \
     "${GITHUB_EVENT_PATH:?}" >/dev/null || {
       [[ $? == 1 ]] || die 'could not verify the GitHub event'
       return 1
@@ -119,7 +120,11 @@ done
 
 flags=()
 if [[ -n $auth ]]; then
-  image=${IFRL_BUILDBUDDY_IMAGE:-ghcr.io/heartpunk/ifrl-buildbuddy-worker@sha256:5e8c35447874a7736ac3d60631fd9ec8a207df471e734f90d7035112f7c76176}
+  lean_image=ghcr.io/heartpunk/ifrl-buildbuddy-worker@sha256:5e8c35447874a7736ac3d60631fd9ec8a207df471e734f90d7035112f7c76176
+  native_image=ghcr.io/heartpunk/ifrl-buildbuddy-worker@sha256:88a4fcdbf79f1954f3ad51ac9e69b29e0f86e8866ddba60ea3cf758d7963cb7d
+  default_image=$lean_image
+  if [[ $command == coverage ]]; then default_image=$native_image; fi
+  image=${IFRL_BUILDBUDDY_IMAGE:-$default_image}
   [[ $image =~ ^[a-z0-9._:/-]+@sha256:[0-9a-f]{64}$ ]] || die 'worker image requires an immutable digest'
   profile=$root/bazel/buildbuddy.bazelrc
   # IFRL's own workspace already imports this exact file.
@@ -130,12 +135,22 @@ if [[ -n $auth ]]; then
     "--remote_grpc_log=$scratch/bazel-remote-grpc.log"
     "--execution_log_compact_file=$scratch/execution_log.binpb.zst"
     "--profile=$scratch/ifrl-profile.json.gz")
+  if [[ $command == coverage && ( $image == "$lean_image" || $image == "$native_image" ) ]]; then
+    # These Nix images lack the ELF loader used by Bazel's downloaded JDK.
+    # Each coverage TestRunner also launches the Java LCOV merger. Keep the
+    # original merger and use the client for these actions only. Ordinary
+    # tests, other actions and alternate worker images retain their strategies.
+    for action in JavaToolchainCompileClasses JavaToolchainCompileBootClasspath \
+      Ijar JavaIjar JavaSourceJar Javac Turbine JavaDeployJar JavaResourceJar TestRunner; do
+      flags+=("--strategy=$action=local")
+    done
+  fi
   case ${IFRL_BUILDBUDDY_CHUNKING:-false} in
     true) flags+=(--config=buildbuddy-chunking) ;;
     false) ;;
     *) die 'expected IFRL_BUILDBUDDY_CHUNKING=true or false' ;;
   esac
-  echo 'ifrl-bazel: BuildBuddy remote execution'
+  echo 'ifrl-bazel: BuildBuddy profile selected'
 else
   # Keep the ordinary caller rc (toolchains, architecture, repo_env) intact.
   flags+=(--remote_executor= --remote_cache= --bes_backend=)

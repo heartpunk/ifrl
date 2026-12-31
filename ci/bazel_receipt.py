@@ -23,16 +23,45 @@ def configuration(target):
     return target["label"], target.get("configuration", {}).get("id")
 
 
+def execution_counts(metrics):
+    """Report only totals from one complete Bazel runner histogram."""
+    unavailable = "actions=unavailable remote_actions=unavailable remote_cache_hits=unavailable"
+    if len(metrics) != 1 or not isinstance(metrics[0], dict):
+        return unavailable
+    summary = metrics[0].get("actionSummary")
+    if not isinstance(summary, dict) or not isinstance(summary.get("runnerCount"), list):
+        return unavailable
+    counts = {}
+    for item in summary["runnerCount"]:
+        if not isinstance(item, dict):
+            return unavailable
+        name, count = item.get("name"), item.get("count")
+        if not isinstance(name, str) or not name or name in counts or type(count) is not int or count < 0:
+            return unavailable
+        counts[name] = count
+    # Bazel SpawnStats counts actions in total, but each action can spawn
+    # several processes. Its local action-cache hits are outside that total.
+    total = counts.pop("total", None)
+    counts.pop("action cache hit", None)
+    if total is None or sum(counts.values()) < total:
+        return unavailable
+    return (f"actions={total} remote_actions={counts.get('remote', 0)} "
+            f"remote_cache_hits={counts.get('remote cache hit', 0)}")
+
+
 def verify(path, command, requested):
     # Pattern expansion is the authority for wildcard and test-suite labels.
     # Join configured target IDs to completion and test events, including
     # split configurations. A success for a different target cannot count.
     patterns, expanded, suites = set(), set(), {}
     configured, tests, completed, passed = {}, set(), set(), set()
+    metrics = []
     finished = False
     with path.open() as records:
         for line in records:
             event = json.loads(line)
+            if "buildMetrics" in event:
+                metrics.append(event["buildMetrics"])
             identity = event.get("id", {})
             children = event.get("children", [])
             if "pattern" in identity:
@@ -74,6 +103,8 @@ def verify(path, command, requested):
             raise ValueError("an expanded Bazel target did not finish")
     if command != "build" and (not tests or not tests.issubset(passed)):
         raise ValueError("a selected test has no passing summary")
+    return (f"ifrl-bazel: verified command={command} targets={len(expanded)} tests={len(passed)} "
+            f"{execution_counts(metrics)}")
 
 
 def check(directory, hook):
@@ -84,12 +115,15 @@ def check(directory, hook):
         raise ValueError("hook did not invoke the shared Bazel launcher")
     if coverage and not any(path.name.startswith("coverage.") for path in receipts):
         raise ValueError("Python hook did not run Bazel coverage")
+    summaries = []
     for path in receipts:
         command = path.name.partition(".")[0]
         if command not in allowed or path.suffix != ".done":
             raise ValueError("unexpected or incomplete Bazel invocation")
         requested = path.with_suffix(".requested").read_text().split("\0")
-        verify(path, command, set(filter(None, requested)))
+        summaries.append(verify(path, command, set(filter(None, requested))))
+    for summary in summaries:
+        print(summary, file=sys.stderr)
 
 
 if __name__ == "__main__":

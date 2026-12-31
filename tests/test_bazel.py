@@ -2,6 +2,7 @@
 
 import json
 import os
+import re
 import subprocess
 import tempfile
 import textwrap
@@ -80,6 +81,8 @@ for arg in args:
                                    "testSummary": {"overallStatus": os.getenv("TEST_RESULT", "PASSED")}})
         if "UNFINISHED" not in os.environ:
             events.append({"finished": {"exitCode": {"name": "SUCCESS"}}})
+        if "METRICS" in os.environ:
+            events.extend({"buildMetrics": value} for value in json.loads(os.environ["METRICS"]))
         path.write_text("".join(json.dumps(event) + "\n" for event in events))
 with open("calls", "a") as out:
     print(json.dumps(args), file=out)
@@ -119,6 +122,7 @@ class Launcher(unittest.TestCase):
         self.assertNotIn(KEY, process.stdout + process.stderr)
         self.assertEqual(status, process.returncode, process.stderr)
         self.assertFalse(list(self.work.glob("ifrl-bazel.*")))
+        return process
 
     def last(self):
         return json.loads((self.work / "calls").read_text().splitlines()[-1])
@@ -131,7 +135,7 @@ class Launcher(unittest.TestCase):
         )
         (self.work / "event").write_text(json.dumps({
             "repository": {"id": 100, "owner": {"id": 114833}, "full_name": "heartpunk/example"},
-            "pull_request": {"head": {"repo": {"id": head}}, "user": {"login": user}},
+            "pull_request": {"head": {"repo": {"id": head, "full_name": "heartpunk/example"}}, "user": {"login": user}},
         }))
 
     def test_no_secret_and_local_mode(self):
@@ -159,12 +163,13 @@ class Launcher(unittest.TestCase):
         for kind, head, user in [
             ("pull_request", 101, "contributor"), ("pull_request", 100, "dependabot[bot]"),
             ("merge_group", 100, "maintainer"), ("pull_request_target", 100, "maintainer"),
+            ("pull_request", 100, ""),
         ]:
             self.event(kind, head, user)
             self.invoke("build", "//:target", BUILDBUDDY_API_KEY=KEY, TRUSTED_BUILD="true")
             self.assertIn("--remote_executor=", self.last())
         self.event("push")
-        for env in ({"GITHUB_ACTOR": "dependabot[bot]"}, {"GITHUB_REF": "refs/heads/other"}):
+        for env in ({"GITHUB_ACTOR": "dependabot[bot]"}, {"GITHUB_REF": "refs/heads/other"}, {"GITHUB_ACTOR": ""}):
             self.invoke("test", "//:target", BUILDBUDDY_API_KEY=KEY, **env)
             self.assertIn("--remote_executor=", self.last())
 
@@ -182,6 +187,56 @@ class Launcher(unittest.TestCase):
             paths.update(arg for arg in self.last() if arg.startswith("--profile="))
         self.assertEqual(len(paths), 2)
         self.invoke("build", "//:target", BUILDBUDDY_API_KEY=KEY, STATUS="13", status=13)
+
+    def test_coverage_strategy_follows_worker_and_command(self):
+        workflow = (ROOT / ".github/workflows/ci.yml").read_text()
+        lean, native = re.findall(r"IFRL_BUILDBUDDY_IMAGE: (\S+)", workflow)
+        self.env["BUILDBUDDY_API_KEY"] = KEY
+        for image in ("", lean, native):
+            self.invoke("coverage", "//:unit", IFRL_BUILDBUDDY_IMAGE=image)
+            flags = self.last()
+            self.assertIn("--config=buildbuddy", flags)
+            self.assertIn("--remote_default_exec_properties=container-image=docker://" + (image or native), flags)
+            for action in ("JavaToolchainCompileClasses", "JavaToolchainCompileBootClasspath", "Javac", "TestRunner"):
+                self.assertIn(f"--strategy={action}=local", flags)
+            self.assertNotIn("--spawn_strategy=local", flags)
+            self.assertNotIn("--strategy=PyCompile=local", flags)
+        alternate = "registry.local/compatible@sha256:" + "a" * 64
+        for command, image in (("test", lean), ("test", native), ("coverage", alternate)):
+            self.invoke(command, "//:unit", IFRL_BUILDBUDDY_IMAGE=image)
+            self.assertNotIn("--strategy=TestRunner=local", self.last())
+            self.assertNotIn("--strategy=Javac=local", self.last())
+
+    def test_verified_execution_counts(self):
+        self.event("pull_request")
+        self.env["BUILDBUDDY_API_KEY"] = KEY
+
+        def histogram(*runners):
+            return {"actionSummary": {"runnerCount": [{"name": k, "count": v} for k, v in runners]}}
+
+        prefix = "ifrl-bazel: verified command=test targets=1 tests=1 "
+        remote = histogram(("total", 5), ("internal", 2), ("remote", 2), ("remote cache hit", 1))
+        for metrics, expected in [
+            (remote, "actions=5 remote_actions=2 remote_cache_hits=1"),
+            (histogram(("total", 1), ("remote cache hit", 1)), "actions=1 remote_actions=0 remote_cache_hits=1"),
+            (histogram(("total", 1), ("local", 1)), "actions=1 remote_actions=0 remote_cache_hits=0"),
+            (histogram(("total", 12), ("action cache hit", 54), ("internal", 7), ("local", 7)),
+             "actions=12 remote_actions=0 remote_cache_hits=0"),
+        ]:
+            result = self.invoke("test", "//:unit", METRICS=json.dumps([metrics]))
+            self.assertIn(prefix + expected, result.stderr.splitlines())
+        for metrics in ([], [None], [{}], [remote, remote], [histogram(("remote", 4))],
+                        [histogram(("total", 4), ("internal", 1))],
+                        [histogram(("total", 4), ("action cache hit", 4))],
+                        [histogram(("total", 1), ("remote", True))],
+                        [histogram(("total", 1), ("remote", 1), ("remote", 1))],
+                        [histogram(("total", 2), ("remote", 3), ("local", -1))],
+                        [histogram(("total", 2), ("remote", KEY))]):
+            result = self.invoke("test", "//:unit", METRICS=json.dumps(metrics))
+            self.assertIn(prefix + "actions=unavailable remote_actions=unavailable remote_cache_hits=unavailable",
+                          result.stderr.splitlines())
+        result = self.invoke("test", "//:unit", METRICS=json.dumps([remote]), UNFINISHED="yes", status=2)
+        self.assertNotIn("ifrl-bazel: verified", result.stderr)
 
     def test_developer_rc_and_opt_in(self):
         auth = self.work / ".bazelrc"
@@ -349,6 +404,23 @@ set -euo pipefail
                 expected = checks == lint == "success"
                 self.assertEqual(process.returncode == 0, expected)
                 self.assertEqual(output.read_text(), "verified=true\n" if expected else "")
+
+    def test_cachix_is_read_only(self):
+        actions = ROOT / ".github"
+        workflows = list((actions / "workflows").glob("*.yml"))
+        self.assertTrue(workflows)
+        for workflow in workflows:
+            source = workflow.read_text()
+            self.assertNotIn("CACHIX_AUTH_TOKEN", source)
+            self.assertNotIn("cachix push", source)
+            for call in source.split("uses: cachix/cachix-action@")[1:]:
+                step = call.split("\n      - ", 1)[0]
+                self.assertEqual([line.strip() for line in step.splitlines() if "skipPush:" in line], ["skipPush: true"])
+                self.assertNotIn("authToken:", step)
+        publish = (actions / "actions/fleet-cache-publish/action.yml").read_text()
+        self.assertNotIn("cachix", publish.lower())
+        self.assertIn("attic-token:", publish)
+        self.assertIn('attic" push fleet:cache', publish)
 
     def test_oidc_and_expected_route(self):
         workflow = (ROOT / ".github/workflows/ci.yml").read_text()

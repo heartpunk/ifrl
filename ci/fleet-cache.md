@@ -1,18 +1,21 @@
 # Fleet Nix cache in CI
 
-IFRL configures the signed Attic substituter before Nix runs in required
-CI, Python and Lean baselines, the Actions audit, and the BuildBuddy image
-workflow. Hosted jobs read their credential-free HTTPS endpoint from the
-repository's `ATTIC_READ_URL` variable. IFRL sets it to the signed export of
-its locked dependency paths from Abraxas Attic. The hosted path needs no
-tailnet access or OIDC credential. Other repositories can opt in with
-`ATTIC_CI_ENABLED=true`, `ATTIC_PUBLIC_KEY`, and their own `ATTIC_READ_URL`.
+Set `ATTIC_CI_ENABLED=true`, `ATTIC_PUBLIC_KEY` and a credential-free
+`ATTIC_READ_URL` to read a signed HTTPS export before Nix runs. Pull
+requests and merge groups skip this step if no HTTPS endpoint is configured.
+They never receive the main-push workload identity.
 
-Required CI on pushes to IFRL main reads directly from Abraxas over the
+When enabled, required CI on pushes to IFRL main reads from Abraxas over the
 existing Tailscale workload identity. Keep this identity restricted to the
 main-branch subject, and restrict its tag to TCP port 8080 on Abraxas.
-Only pushes to main can publish to Attic with the fleet-scoped
-`ATTIC_FLEET_PUSH_TOKEN`. The optional Cachix mirror runs after Attic publication.
+Set `ATTIC_TS_CLIENT_ID`, `ATTIC_TS_AUDIENCE`, the credential-free
+`ATTIC_URL` ending in `/cache`, and the verified `ATTIC_PUBLIC_KEY`.
+Only enabled pushes to main can publish to Attic with `ATTIC_PUSH_TOKEN`.
+
+Cachix is read-only. Remove both `cachix-name` and `cachix-token` from
+calls to the publication action when upgrading. Older pins still contain
+the optional mirror. Omit both inputs there as well. The separate Lean
+baseline's `cachix-name` selects a public read cache for IZOM or TMVM.
 
 Jobs consuming IFRL's shared Angr environment require its exact locked
 output in Attic or the hosted export and restore the closure with builders
@@ -25,11 +28,3 @@ The Angr Bazel shell also requires its CFFI environment, its protobuf
 generator environment (which references grpcio and grpcio-tools), and
 nanobind. The worker image requires both Python environments. Restore
 these exact outputs before realizing the shell or building the image.
-
-
-Main-branch federated jobs use the repository's `ATTIC_FLEET_URL` and
-`ATTIC_FLEET_PUBLIC_KEY`. Set the URL to a credential-free tailnet cache
-ending in `/fleet` and the key to that cache's signing public key.
-Set all three fleet settings before enabling the updated workflow.
-The separate HTTPS read path continues to use `ATTIC_READ_URL` and
-`ATTIC_PUBLIC_KEY`.

@@ -135,10 +135,12 @@ jobs:
           IFRL_BUILDBUDDY_CHUNKING: ${{ vars.IFRL_BUILDBUDDY_CHUNKING }}
           BUILDBUDDY_API_KEY: >-
             ${{ inputs.bazel && !inputs.local-only && vars.IFRL_BUILDBUDDY_MODE != 'local' &&
-            github.repository_owner == 'heartpunk' && github.actor != 'dependabot[bot]' &&
+            github.repository_owner == 'heartpunk' && github.event.repository.id &&
+            github.event.repository.owner.id == 114833 && github.actor && github.actor != 'dependabot[bot]' &&
             ((github.event_name == 'push' && github.ref == 'refs/heads/main') ||
-             (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository &&
-              github.event.pull_request.user.login != 'dependabot[bot]')) && secrets.BUILDBUDDY_API_KEY || '' }}
+             (github.event_name == 'pull_request' && github.event.pull_request.head.repo.id == github.event.repository.id &&
+              github.event.pull_request.head.repo.full_name == github.repository &&
+              github.event.pull_request.user.login && github.event.pull_request.user.login != 'dependabot[bot]')) && secrets.BUILDBUDDY_API_KEY || '' }}
         run: |
           if [[ "$USE_BAZEL" == true ]]; then
             bash .ifrl-ci/ci/bazel.sh --nix-shell "$NIX_SHELL" hook .ci/python-coverage.sh

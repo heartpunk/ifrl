@@ -26,10 +26,12 @@ jobs:
       IFRL_BUILDBUDDY_MODE: ${{ vars.IFRL_BUILDBUDDY_MODE }}
       IFRL_BUILDBUDDY_CHUNKING: ${{ vars.IFRL_BUILDBUDDY_CHUNKING }}
       ALLOW_BUILDBUDDY: >-
-        ${{ github.repository_owner == 'heartpunk' && github.actor != 'dependabot[bot]' &&
+        ${{ github.repository == 'heartpunk/ifrl' && github.event.repository.id == 1419319464 &&
+            github.event.repository.owner.id == 114833 && github.actor && github.actor != 'dependabot[bot]' &&
             ((github.event_name == 'push' && github.ref == 'refs/heads/main') ||
-             (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository &&
-              github.event.pull_request.user.login != 'dependabot[bot]')) && vars.IFRL_BUILDBUDDY_MODE != 'local' }}
+             (github.event_name == 'pull_request' && github.event.pull_request.head.repo.id == github.event.repository.id &&
+              github.event.pull_request.head.repo.full_name == github.repository &&
+              github.event.pull_request.user.login && github.event.pull_request.user.login != 'dependabot[bot]')) && vars.IFRL_BUILDBUDDY_MODE != 'local' }}
     permissions:
       contents: read
       id-token: write
@@ -42,6 +44,8 @@ jobs:
           github_access_token: ${{ github.token }}
           extra_nix_config: |
             accept-flake-config = true
+            max-jobs = 2
+            cores = 2
       - uses: cachix/cachix-action@38b082610b782e7e93e209c35fd730d399dee866 # v17
         with:
           name: ifrl

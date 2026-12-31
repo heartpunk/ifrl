@@ -90,7 +90,8 @@ def probe(work, remote):
     payload = b""
     if remote and chunking:
         # Exceed Bazel 9.2's largest possible FastCDC threshold. A unique
-        # input forces an upload and a distinct output requires a download.
+        # local output exercises the client-side upload path, while a
+        # separate RBE result exercises the client-side download path.
         payload = os.urandom(5 * 1024 * 1024)
         environment["PROBE_SCRIPT"] = str(Path(__file__).resolve())
         environment["PROBE_PYTHON"] = sys.executable
@@ -125,24 +126,50 @@ def probe(work, remote):
     command = f"printf {nonce} >$@"
     if payload:
         command += " && cat $< >>$@"
-    (work / "BUILD.bazel").write_text(
-        f'genrule(name = "probe", srcs = ["input"], outs = ["verdict"], cmd = "{command}")\n'
-    )
-    for step in (["cold", "warm"] if remote else ["profile"]):
+    build = f'genrule(name = "probe", srcs = ["input"], outs = ["verdict"], cmd = "{command}")\n'
+    phases = ["cold", "warm"] if remote else ["profile"]
+    if payload:
+        phases.insert(0, "upload")
+        build += f'genrule(name = "upload", srcs = ["input"], outs = ["local-output"], cmd = "printf local{nonce} >$@ && cat $< >>$@")\n'
+    (work / "BUILD.bazel").write_text(build)
+    for step in phases:
         events = work / f"{step}.json"
+        local = step == "upload"
+        options = []
+        target = "probe"
+        result = "verdict"
+        expected = nonce.encode() + payload
+        executable = shell
+        if local:
+            # RBE inputs go straight to GrpcCacheClient. A local output
+            # traverses CombinedCache.uploadFile and ChunkedBlobUploader.
+            executable = shutil.which("bash") or "/bin/bash"
+            cat = Path(shutil.which("cat") or "/bin/cat")
+            options = [
+                "--spawn_strategy=local", "--strategy=Genrule=local",
+                "--noremote_cache_async", "--remote_upload_local_results",
+                f"--action_env=PATH={cat.parent}",
+            ]
+            target = "upload"
+            result = "local-output"
+            expected = b"local" + expected
+        if payload:
+            environment["PROBE_SUMMARY"] = str(work / f"{step}-counts.json")
         subprocess.run([
             "bash", str(LAUNCHER), "--batch", f"--output_base={work / step}",
-            "build", f"--shell_executable={shell}", "--disk_cache=",
+            "build", f"--shell_executable={executable}", "--disk_cache=", *options,
             "--remote_accept_cached=" + ("true" if step == "warm" else "false"),
-            f"--build_event_json_file={events}", "//:probe",
+            f"--build_event_json_file={events}", f"//:{target}",
         ], env=environment, cwd=work, check=True)
-        if (work / "bazel-bin/verdict").read_bytes() != nonce.encode() + payload:
+        if (work / "bazel-bin" / result).read_bytes() != expected:
             raise SystemExit("wrong output from smoke action")
         runners = evidence(events, remote, chunking)
-        counts = json.loads((work / "counts.json").read_text()) if payload else {}
+        counts = json.loads(Path(environment["PROBE_SUMMARY"]).read_text()) if payload else {}
         print(json.dumps({"step": step, "chunking": chunking, "runners": runners, "rpc": counts}), flush=True)
-        if payload and not counts["SpliceBlob" if step == "cold" else "SplitBlob"]:
+        if payload and not counts["SpliceBlob" if local else "SplitBlob"]:
             raise SystemExit("chunking unverified on this server. Leave it disabled.")
+        if local and (not runners.get("local") or runners.get("remote")):
+            raise SystemExit("no local execution to verify client-side upload")
         if step == "cold" and not runners.get("remote"):
             raise SystemExit("no uncached remote execution")
         if step == "warm" and (not runners.get("remote cache hit") or runners.get("remote")):
