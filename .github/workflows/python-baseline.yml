@@ -46,18 +46,16 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          repository: heartpunk/ifrl
-          ref: ${{ github.repository == 'heartpunk/ifrl' && github.sha || 'refs/heads/main' }}
+          repository: ${{ job.workflow_repository }}
+          ref: ${{ job.workflow_sha }}
           path: .ifrl-ci
           persist-credentials: false
-      - name: Verify the event checkout and shared runner
+      - name: Verify the event checkout and declared branch
         env:
           BASELINE: ${{ inputs.baseline-ref }}
-          WORKFLOW: ${{ job.workflow_sha }}
         run: |
           [[ "$BASELINE" == main ]]
           [[ $(git rev-parse HEAD) == "$GITHUB_SHA" ]]
-          [[ $(git -C .ifrl-ci rev-parse HEAD) == "$WORKFLOW" ]]
       - uses: cachix/install-nix-action@3dc140bfc76c49fbd4dd958429132e3746bcb086 # v31
         with:
           github_access_token: ${{ github.token }}
@@ -85,18 +83,16 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          repository: heartpunk/ifrl
-          ref: ${{ github.repository == 'heartpunk/ifrl' && github.sha || 'refs/heads/main' }}
+          repository: ${{ job.workflow_repository }}
+          ref: ${{ job.workflow_sha }}
           path: .ifrl-ci
           persist-credentials: false
-      - name: Verify the event checkout and shared runner
+      - name: Verify the event checkout and declared branch
         env:
           BASELINE: ${{ inputs.baseline-ref }}
-          WORKFLOW: ${{ job.workflow_sha }}
         run: |
           [[ "$BASELINE" == main ]]
           [[ $(git rev-parse HEAD) == "$GITHUB_SHA" ]]
-          [[ $(git -C .ifrl-ci rev-parse HEAD) == "$WORKFLOW" ]]
       - name: Check direct IFRL sources
         if: inputs.bazel
         run: python3 -I .ifrl-ci/ci/suite_refs.py --ifrl-main

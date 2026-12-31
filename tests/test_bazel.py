@@ -354,8 +354,34 @@ class Launcher(unittest.TestCase):
             if name != "suite-baselines":
                 self.assertIn('[[ "$BASELINE" == main ]]', source)
                 self.assertIn('[[ $(git rev-parse HEAD) == "$GITHUB_SHA" ]]', source)
-                self.assertIn("github.sha || 'refs/heads/main'", source)
-                self.assertIn('[[ $(git -C .ifrl-ci rev-parse HEAD) == "$WORKFLOW" ]]', source)
+        for name in ("actions-audit", "lean-paranoid", "lean-baseline", "python-baseline"):
+            source = (workflows / (name + ".yml")).read_text()
+            self.assertIn("repository: ${{ job.workflow_repository }}", source)
+            self.assertEqual(source.count("repository: ${{ job.workflow_repository }}"),
+                             source.count("ref: ${{ job.workflow_sha }}"))
+            self.assertNotIn("|| 'refs/heads/main'", source)
+
+    def test_lean_lint_and_replay_run_independently(self):
+        workflows = ROOT / ".github/workflows"
+        baseline = (workflows / "lean-baseline.yml").read_text()
+        suite = (workflows / "suite-baselines.yml").read_text()
+        self.assertNotIn("check-lint:", suite + baseline)
+        audit, build = baseline.split("\n  audit:\n", 1)[1].split("\n  lean:\n", 1)
+        self.assertIn("uses: ./.github/workflows/lean-paranoid.yml", audit)
+        self.assertNotIn("secrets:", audit)
+        self.assertNotIn("needs:", audit + build)
+        self.assertNotIn("    if:", audit)
+        shared = (workflows / "lean-paranoid.yml").read_text()
+        lint, replay = shared.split("\n  lint:\n", 1)[1].split("\n  replay:\n", 1)
+        replay = replay.split("\n  compare:\n", 1)[0]
+        for job, mode in [(lint, "lint"), (replay, "lake")]:
+            self.assertIn("MODE: " + mode, job)
+            self.assertIn("steps: *lake-steps", job)
+            self.assertNotIn("needs:", job)
+            self.assertNotIn("    if:", job)
+        self.assertIn("lake lint --builtin-only", shared)
+        self.assertIn("lake check --paranoid", (ROOT / "ci/lean-paranoid/run.sh").read_text())
+        self.assertNotIn("BUILDBUDDY_API_KEY", shared)
 
     def test_lint_tracks_unusual_paths_and_validates_bases(self):
         (self.work / ".ci/python.json").write_text(json.dumps({

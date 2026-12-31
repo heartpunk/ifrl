@@ -44,10 +44,6 @@ on:
         description: Whitespace-separated modules to check. Empty uses the default Lake targets.
         default: ''
         type: string
-      lean-check-lint:
-        description: Run Lake's built-in environment and text linters on the default targets
-        default: false
-        type: boolean
       lean-check-comparator:
         description: Check candidate proofs against the event base's committed Comparator config and challenge export
         default: false
@@ -78,7 +74,7 @@ jobs:
     if: github.event_name != 'schedule'
     uses: ./.github/workflows/actions-audit.yml # zizmor: ignore[self-repository] -- same-commit reusable workflow
   lean:
-    if: ${{ github.event_name != 'schedule' && (inputs.lean-nix-shell != '' || inputs.bazel) }}
+    if: ${{ inputs.lean-nix-shell != '' || inputs.bazel }}
     uses: ./.github/workflows/lean-baseline.yml # zizmor: ignore[self-repository] -- same-commit reusable workflow
     secrets:
       BUILDBUDDY_API_KEY: ${{ inputs.bazel && !inputs.local-only && secrets.BUILDBUDDY_API_KEY || '' }}
@@ -90,5 +86,4 @@ jobs:
       nix-shell: ${{ inputs.lean-nix-shell || '.' }}
       check-imports: ${{ inputs.lean-check-imports }}
       import-modules: ${{ inputs.lean-import-modules }}
-      check-lint: ${{ inputs.lean-check-lint }}
       check-comparator: ${{ inputs.lean-check-comparator }}

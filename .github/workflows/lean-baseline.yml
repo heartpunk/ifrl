@@ -39,10 +39,6 @@ on:
         description: Whitespace-separated modules to check. Empty uses the default Lake targets.
         default: ''
         type: string
-      check-lint:
-        description: Run Lake's built-in environment and text linters on the default targets
-        default: false
-        type: boolean
       check-comparator:
         description: Check candidate proofs against the event base's committed Comparator config and challenge export
         default: false
@@ -53,6 +49,20 @@ defaults:
   run:
     shell: bash
 jobs:
+  # Lint and Lake replay run independently of the ordinary Bazel build.
+  # IXYK has three Lake declarations and no default target.
+  audit:
+    strategy:
+      fail-fast: false
+      matrix:
+        declaration: >-
+          ${{ github.repository == 'heartpunk/ixyk'
+              && fromJSON('["lean_lib Ixyk","lean_exe «ixyk-golden-check» where","lean_exe «ixyk-differential-eval» where"]')
+              || fromJSON('[""]') }}
+    uses: ./.github/workflows/lean-paranoid.yml
+    with:
+      default-declaration: ${{ matrix.declaration }}
+
   lean:
     env:
       NIX_LOCK: ${{ inputs.bazel && '--no-update-lock-file' || '--no-write-lock-file' }}
@@ -69,18 +79,16 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          repository: heartpunk/ifrl
-          ref: ${{ github.repository == 'heartpunk/ifrl' && github.sha || 'refs/heads/main' }}
+          repository: ${{ job.workflow_repository }}
+          ref: ${{ job.workflow_sha }}
           path: .ifrl-ci
           persist-credentials: false
-      - name: Verify the event checkout and shared runner
+      - name: Verify the event checkout and declared branch
         env:
           BASELINE: ${{ inputs.baseline-ref }}
-          WORKFLOW: ${{ job.workflow_sha }}
         run: |
           [[ "$BASELINE" == main ]]
           [[ $(git rev-parse HEAD) == "$GITHUB_SHA" ]]
-          [[ $(git -C .ifrl-ci rev-parse HEAD) == "$WORKFLOW" ]]
       - name: Check direct IFRL sources
         if: inputs.bazel
         run: python3 -I .ifrl-ci/ci/suite_refs.py --ifrl-main
@@ -177,13 +185,6 @@ jobs:
           done
           nix develop "$NIX_SHELL" "$NIX_LOCK" \
             --command lake shake --keep-public --gh-style "${modules[@]}" 2>&1 | tee ci-reports/lean/imports.log
-      - name: Run built-in Lean linters
-        if: inputs.check-lint
-        env:
-          NIX_SHELL: ${{ inputs.nix-shell }}
-        run: |
-          nix develop "$NIX_SHELL" "$NIX_LOCK" \
-            --command lake lint --builtin-only 2>&1 | tee ci-reports/lean/lint.log
       - name: Preserve Lean build and proof-audit reports
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

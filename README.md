@@ -67,7 +67,20 @@ Use `@main` for shared actions and workflows and `baseline-ref: main`.
 Run on `pull_request`, `merge_group` and pushes to main without path filters.
 Use `suite-baselines.yml` for mixed projects or call `lean-baseline.yml` and
 `python-baseline.yml` directly. Keep `actions-audit.yml` for direct callers.
+GitHub resolves the workflow from `@main` once. Checkout of IFRL's scripts
+uses `job.workflow_repository` and `job.workflow_sha` from that run. The
+project checkout still uses the PR, merge group, or push revision.
 Pass only the named `BUILDBUDDY_API_KEY` secret for remote execution.
+
+Every call to the Lean baseline starts the ordinary build, built-in Lake
+lint, and `lake check --paranoid` in parallel. There is no opt-out for
+lint or replay. Supply the project's Lake configuration and default
+targets. Projects with dependencies must commit their Lake manifest.
+The existing independent Bazel replay compares the six kernel verdicts
+and axiom footprint where a source profile exists. The comparison waits
+only for those two replays. Lint and replay receive no build credentials.
+Do not call the paranoid workflow a second time from a consumer that
+already uses the Lean baseline.
 
 - Enable bazel on the Lean workflow or suite. The project hook `.ci/lean.sh`
   calls `bash "$IFRL_CI_ROOT/ci/bazel.sh" test` with its own targets and
