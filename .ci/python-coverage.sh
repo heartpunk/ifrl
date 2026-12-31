@@ -2,6 +2,7 @@
 set -euo pipefail
 
 bash "${IFRL_CI_ROOT:-.}/ci/bazel-coverage.sh" \
+  --nobuild_tests_only --lockfile_mode=error \
   --instrumentation_filter='^//(:|bazel/ixyk/tools|tests:coverage_child$)' \
   //bazel/ixyk/tools:reapi_test //tests:all
 

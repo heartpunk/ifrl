@@ -70,6 +70,7 @@ jobs:
     if: github.event_name == 'schedule'
     uses: ./.github/workflows/python-baseline.yml # zizmor: ignore[self-repository] -- pinned actionlint does not yet support $/
     with:
+      bazel: ${{ inputs.python-bazel }}
       baseline-ref: ${{ inputs.baseline-ref }}
       nix-shell: ${{ inputs.python-nix-shell }}
       mutation: true

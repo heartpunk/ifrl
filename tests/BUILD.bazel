@@ -5,6 +5,16 @@ py_library(
     srcs = ["coverage_child.py"],
 )
 
+py_library(
+    name = "ci_tools",
+    srcs = [
+        "buildbuddy_probe.py",
+        "test_bazel.py",
+    ],
+    precompile = "enabled",
+    precompile_source_retention = "keep_source",
+)
+
 py_test(
     name = "coverage_child_test",
     srcs = ["coverage_child_test.py"],

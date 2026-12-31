@@ -45,12 +45,39 @@ for arg in args:
         path = Path(arg.split("=", 1)[1])
         events = []
         if "EMPTY_GRAPH" not in os.environ:
-            if "build" in args:
-                events.append({"id": {"targetCompleted": {"label": "//:fixture"}},
-                               "completed": {"success": True}})
-            else:
-                events.append({"id": {"testSummary": {"label": "//:fixture"}},
-                               "testSummary": {"overallStatus": os.getenv("TEST_RESULT", "PASSED")}})
+            patterns = [s for s in args if s.startswith(("//", "-//"))]
+            labels = [s for s in patterns if s.startswith("//")]
+            if "//..." in patterns or "//:suite" in patterns:
+                labels = ["//:one", "//:two"]
+            if "SUBSTITUTE" in os.environ:
+                labels = ["//:unrelated"]
+            if "REWRITE" in os.environ:
+                patterns = labels = ["//:unrelated"]
+            event = {"id": {"pattern": {"pattern": patterns}},
+                     "children": [{"targetConfigured": {"label": x}} for x in labels]}
+            if "//:suite" in patterns:
+                members = ["//:one", "//:two"]
+                if "INCOMPLETE_SUITE" in os.environ:
+                    members.append("//:missing")
+                event["expanded"] = {"testSuiteExpansions": [
+                    {"suiteLabel": "//:suite", "testLabels": members}
+                ]}
+            events.append(event)
+            for label in labels:
+                if label == os.getenv("DROP_CONFIG"):
+                    continue
+                target = {"label": label, "configuration": {"id": "fixture"}}
+                test = "build" not in args
+                events.append({"id": {"targetConfigured": {"label": label}},
+                               "configured": {"testSize": "SMALL"} if test else {},
+                               "children": [{"targetCompleted": target}]})
+                if label != os.getenv("DROP_TARGET"):
+                    events.append({"id": {"targetCompleted": target}, "completed": {"success": True}})
+                if test and label != os.getenv("DROP_TEST"):
+                    if "WRONG_CONFIG" in os.environ:
+                        target = {"label": label, "configuration": {"id": "unrelated"}}
+                    events.append({"id": {"testSummary": target},
+                                   "testSummary": {"overallStatus": os.getenv("TEST_RESULT", "PASSED")}})
         if "UNFINISHED" not in os.environ:
             events.append({"finished": {"exitCode": {"name": "SUCCESS"}}})
         path.write_text("".join(json.dumps(event) + "\n" for event in events))
@@ -61,7 +88,7 @@ sys.exit(int(os.environ.get("STATUS", 0)))
 NIX = r"""#!/usr/bin/env bash
 set -euo pipefail
 [[ -z ${BUILDBUDDY_API_KEY:-} ]]
-[[ $1 == develop && $2 == '.#fixture' && $3 == --no-write-lock-file && $4 == --command ]]
+[[ $1 == develop && $2 == '.#fixture' && $3 == --no-update-lock-file && $4 == --command ]]
 shift 4
 exec "$@"
 """
@@ -222,6 +249,20 @@ class Launcher(unittest.TestCase):
         path.write_text("TEST_RESULT=FAILED " + tests + coverage)
         self.invoke("hook", hook, status=2)
 
+    def test_every_requested_target_must_complete(self):
+        self.event("merge_group")
+        for patterns in (["//:one", "//:two"], ["//..."], ["//:suite"]):
+            self.invoke("test", *patterns)
+            for missing in ("DROP_CONFIG", "DROP_TARGET", "DROP_TEST"):
+                self.invoke("test", *patterns, status=2, **{missing: "//:two"})
+            self.invoke("test", *patterns, WRONG_CONFIG="1", status=2)
+            self.invoke("test", *patterns, REWRITE="1", status=2)
+        self.invoke("test", "//:suite", INCOMPLETE_SUITE="1", status=2)
+        self.invoke("test", "//:literal", SUBSTITUTE="1", status=2)
+        self.invoke("build", "//:literal", SUBSTITUTE="1", status=2)
+        self.invoke("test", "//other:all", SUBSTITUTE="1", status=2)
+        self.invoke("test", "//other/...", SUBSTITUTE="1", status=2)
+
     def test_direct_pin_mismatch(self):
         sha, other = "a" * 40, "b" * 40
         for module, nix, valid in [(sha, sha, True), (sha, other, False), (other, sha, False)]:
@@ -308,6 +349,39 @@ set -euo pipefail
                 expected = checks == lint == "success"
                 self.assertEqual(process.returncode == 0, expected)
                 self.assertEqual(output.read_text(), "verified=true\n" if expected else "")
+
+    def test_oidc_and_expected_route(self):
+        workflow = (ROOT / ".github/workflows/ci.yml").read_text()
+        publish, rest = workflow.split("\n  validate:\n")
+        validate, gate = rest.split("\n  checks:\n")
+        trusted = ("github.repository == 'heartpunk/ifrl' && github.event_name == 'push' && "
+                   "github.ref == 'refs/heads/main' && vars.ATTIC_CI_ENABLED == 'true'")
+        self.assertIn("\n  publish:\n    if: " + trusted + "\n", publish)
+        self.assertEqual(workflow.count("id-token: write"), 1)
+        self.assertIn("id-token: write", publish)
+        self.assertIn("if: ${{ !(" + trusted + ") }}", validate)
+        self.assertIn("steps: *check-steps", validate)
+        self.assertIn("if: always()", gate)
+        self.assertIn("EXPECTED: ${{ " + trusted + " && 'publish' || 'validate' }}", gate)
+        script = textwrap.dedent(gate.split("        run: |\n")[1])
+        for route, inactive in [("publish", "validate"), ("validate", "publish")]:
+            success = {"result": "success", "outputs": {"verified": "true"}}
+            skipped = {"result": "skipped"}
+            for active, other, expected in [
+                (success, skipped, True),
+                (skipped, success, False),
+                (skipped, skipped, False),
+                (success, success, False),
+                ({"result": "success"}, skipped, False),
+                ({"result": "failure", "outputs": success["outputs"]}, skipped, False),
+                ({"result": "cancelled"}, skipped, False),
+            ]:
+                result = subprocess.run(
+                    ["bash", "-euo", "pipefail", "-c", script],
+                    env={**self.env, "EXPECTED": route, "RESULTS": json.dumps({route: active, inactive: other})},
+                    check=False, capture_output=True,
+                )
+                self.assertEqual(result.returncode == 0, expected, result.stderr)
 
 
 if __name__ == "__main__":

@@ -1,3 +1,5 @@
+load(":library.bzl", "lean_modules")
+
 exports_files([
     "LeanChecks.lean",
     "ParanoidAudit.lean",
@@ -5,3 +7,19 @@ exports_files([
     "lake-manifest.json",
     "lakefile.toml",
 ])
+
+# Compile the first-party Lake utilities in ordinary CI. The independent
+# replay still executes the axiom audit against its own isolated export.
+lean_modules(
+    package_name = "ifrlLeanArtifacts",
+    srcs = glob(
+        ["*.lean"],
+        allow_empty = False,
+    ),
+    imports = {
+        "LeanChecks": [],
+        "ParanoidAudit": [],
+    },
+    legacy = True,
+    worker = True,
+)

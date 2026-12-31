@@ -55,6 +55,11 @@ defaults:
     shell: bash
 jobs:
   lean:
+    env:
+      NIX_LOCK: ${{ inputs.bazel && '--no-update-lock-file' || '--no-write-lock-file' }}
+      PROJECT_CACHE: >-
+        ${{ (github.repository == 'heartpunk/izom' || github.repository == 'heartpunk/tmvm') &&
+            inputs.cachix-name == github.event.repository.name && inputs.cachix-name || '' }}
     outputs:
       verified: ${{ steps.verdict.outputs.verified }}
     runs-on: ubuntu-24.04
@@ -87,10 +92,10 @@ jobs:
             cores = 2
       - uses: cachix/cachix-action@38b082610b782e7e93e209c35fd730d399dee866 # v17
         with:
-          name: ${{ inputs.cachix-name || 'ifrl' }}
-          extraPullNames: ${{ inputs.cachix-name && 'ifrl,ayxg,wruh,utem' || 'ayxg,wruh,utem' }}
-          skipPush: ${{ !(github.repository_owner == 'heartpunk' && inputs.cachix-name == github.event.repository.name && github.event_name == 'push' && github.ref == 'refs/heads/main') }}
-          authToken: ${{ github.repository_owner == 'heartpunk' && inputs.cachix-name == github.event.repository.name && github.event_name == 'push' && github.ref == 'refs/heads/main' && secrets.CACHIX_AUTH_TOKEN || '' }}
+          name: ${{ env.PROJECT_CACHE || 'ifrl' }}
+          extraPullNames: ${{ env.PROJECT_CACHE && 'ifrl,ayxg,wruh,utem' || 'ayxg,wruh,utem' }}
+          skipPush: ${{ !(env.PROJECT_CACHE && github.event_name == 'push' && github.ref == 'refs/heads/main') }}
+          authToken: ${{ env.PROJECT_CACHE && github.event_name == 'push' && github.ref == 'refs/heads/main' && secrets.CACHIX_AUTH_TOKEN || '' }}
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         if: inputs.check-comparator && (github.event.pull_request.base.sha || github.event.merge_group.base_sha || github.event.before)
         with:
@@ -131,7 +136,7 @@ jobs:
           git -C .ifrl-ci rev-parse HEAD > ci-reports/lean/baseline-revision.txt
           git config --global --add url.https://github.com/.insteadOf ssh://git@github.com/
           git config --global --add url.https://github.com/.insteadOf git@github.com:
-          nix flake check --no-write-lock-file 2>&1 | tee ci-reports/lean/flake.log
+          nix flake check "$NIX_LOCK" 2>&1 | tee ci-reports/lean/flake.log
       - name: Build, test, and audit the pinned Lean project
         env:
           NIX_SHELL: ${{ inputs.nix-shell }}
@@ -149,7 +154,7 @@ jobs:
           if [[ "$USE_BAZEL" == true ]]; then
             bash .ifrl-ci/ci/bazel.sh --nix-shell "$NIX_SHELL" hook .ci/lean.sh
           else
-            nix develop "$NIX_SHELL" --no-write-lock-file --command bash -euo pipefail .ci/lean.sh
+            nix develop "$NIX_SHELL" "$NIX_LOCK" --command bash -euo pipefail .ci/lean.sh
           fi 2>&1 | tee ci-reports/lean/build-and-audit.log
           if grep -w sorryAx ci-reports/lean/build-and-audit.log; then
             echo 'Proof audit found sorryAx' >&2
@@ -168,14 +173,14 @@ jobs:
               exit 2
             fi
           done
-          nix develop "$NIX_SHELL" --no-write-lock-file \
+          nix develop "$NIX_SHELL" "$NIX_LOCK" \
             --command lake shake --keep-public --gh-style "${modules[@]}" 2>&1 | tee ci-reports/lean/imports.log
       - name: Run built-in Lean linters
         if: inputs.check-lint
         env:
           NIX_SHELL: ${{ inputs.nix-shell }}
         run: |
-          nix develop "$NIX_SHELL" --no-write-lock-file \
+          nix develop "$NIX_SHELL" "$NIX_LOCK" \
             --command lake lint --builtin-only 2>&1 | tee ci-reports/lean/lint.log
       - name: Preserve Lean build and proof-audit reports
         if: always()

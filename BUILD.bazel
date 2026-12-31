@@ -10,7 +10,10 @@ py_library(
             "ci/**/*.py",
             "nix/clients/ixyk/tools/*.py",
         ],
-        exclude = ["ci/**/test_*.py"],
+        allow_empty = False,
     ),
+    imports = ["python"],
+    precompile = "enabled",
+    precompile_source_retention = "keep_source",
     visibility = ["//bazel/ixyk/tools:__pkg__"],
 )

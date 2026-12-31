@@ -65,7 +65,7 @@ fi
 # Activate the caller's Nix shell only after removing the key from the environment.
 prefix=()
 if [[ ${1:-} == --nix-shell ]]; then
-  prefix=(nix develop "${2:-.}" --no-write-lock-file --command)
+  prefix=(nix develop "${2:-.}" --no-update-lock-file --command)
   shift 2
 fi
 
@@ -97,13 +97,20 @@ case "$command" in
   *) die 'usage: ifrl-bazel [startup flags] build|test|coverage [options] targets...' ;;
 esac
 targets=false
+requested=()
+receipts=${IFRL_BAZEL_RECEIPT:-}
+if [[ ${GITHUB_ACTIONS:-} == true && -z $receipts ]]; then
+  receipts=$scratch/completed
+  mkdir "$receipts"
+fi
 for arg in "$@"; do
   case "$arg" in
     --nobuild|--build=false|--build=0|--config=buildbuddy*|--remote_header*|--bes_header*|--remote_cache=*|--remote_executor=*|--bes_backend=*|--remote_grpc_log=*|--execution_log_*=*|--profile=*|--announce_rc*)
       die 'caller attempted to override a managed Bazel option' ;;
     --build_event_json_file*)
-      [[ -z ${IFRL_BAZEL_RECEIPT:-} ]] || die 'the baseline owns its private Bazel event stream' ;;
+      [[ -z $receipts ]] || die 'the baseline owns its private Bazel event stream' ;;
     --target_pattern_file=*|--target_query=*) targets=true ;;
+    //*|:*) targets=true; requested+=("$arg") ;;
     -*) ;;
     *) targets=true ;;
   esac
@@ -137,13 +144,19 @@ fi
 if [[ $command == test || $command == coverage ]]; then
   flags+=(--strategy=RunfilesTree=local --test_output=errors)
 fi
-if [[ -n ${IFRL_BAZEL_RECEIPT:-} ]]; then
+if [[ -n $receipts ]]; then
   # One stream per call. A failure swallowed by a hook leaves an unfinished
   # stream and still fails the gate, even if another invocation succeeded.
-  events=$(mktemp "$IFRL_BAZEL_RECEIPT/$command.XXXXXXXX")
+  events=$(mktemp "$receipts/$command.XXXXXXXX")
+  printf '%s\0' ${requested[@]+"${requested[@]}"} > "$events.requested"
   flags+=("--build_event_json_file=$events")
 fi
 ${prefix[@]+"${prefix[@]}"} bazel ${startup[@]+"${startup[@]}"} "$command" "${flags[@]}" "$@"
-if [[ -n ${IFRL_BAZEL_RECEIPT:-} ]]; then
+if [[ -n $receipts ]]; then
   mv "$events" "$events.done"
+  if [[ -z ${IFRL_BAZEL_RECEIPT:-} ]]; then
+    hook=.ci/native.sh
+    if [[ $command == coverage ]]; then hook=.ci/python-coverage.sh; fi
+    python3 -I "$root/ci/bazel_receipt.py" "$receipts" "$hook" || die 'incomplete CI invocation'
+  fi
 fi
