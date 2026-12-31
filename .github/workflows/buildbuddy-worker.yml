@@ -32,28 +32,46 @@ jobs:
     permissions:
       contents: read
       packages: write
+      id-token: write
+    env:
+      CACHE_WRITE: ${{ secrets.ATTIC_PUSH_TOKEN != '' && (!github.event.pull_request || github.event.pull_request.head.repo.full_name == github.repository) }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: tailscale/github-action@064b10558093f38325e838ddea35486bdc6b1d5c # v4
+        id: cache-network
+        if: vars.ATTIC_URL != ''
+        continue-on-error: ${{ github.event.pull_request && github.event.pull_request.head.repo.full_name != github.repository || false }}
+        with:
+          oauth-client-id: ${{ vars.ATTIC_TS_CLIENT_ID }}
+          audience: ${{ vars.ATTIC_TS_AUDIENCE }}
+          tags: tag:github-attic-ci
       - uses: cachix/install-nix-action@3dc140bfc76c49fbd4dd958429132e3746bcb086 # v31
         with:
           github_access_token: ${{ github.token }}
-          extra_nix_config: accept-flake-config = true
-      - uses: cachix/cachix-action@38b082610b782e7e93e209c35fd730d399dee866 # v17
+          extra_nix_config: |
+            extra-substituters = ${{ steps.cache-network.outcome == 'success' && vars.ATTIC_URL || '' }}
+            extra-trusted-public-keys = ${{ vars.ATTIC_PUBLIC_KEY }}
+            require-sigs = true
+            accept-flake-config = true
+      - name: Get the Attic server from the cache URL
+        if: vars.ATTIC_URL != '' && env.CACHE_WRITE == 'true'
+        id: attic
+        env:
+          CACHE_URL: ${{ vars.ATTIC_URL }}
+        run: |
+          url=${CACHE_URL%/}
+          [[ "$url" == */cache ]]
+          echo "endpoint=${url%/cache}" >> "$GITHUB_OUTPUT"
+      - uses: ryanccn/attic-action@dc99f5eb1d5c0495aa26f7b56337b30011fa153e # v0
+        if: vars.ATTIC_URL != '' && env.CACHE_WRITE == 'true'
         with:
-          name: ifrl
-          skipPush: true
-      - uses: ./.github/actions/fleet-cache-read
-        if: vars.ATTIC_CI_ENABLED == 'true' && startsWith(vars.ATTIC_READ_URL, 'https://')
-        with:
-          read-url: ${{ vars.ATTIC_READ_URL }}
-          public-key: ${{ vars.ATTIC_PUBLIC_KEY }}
-          required-installable: .#angr-python
-          required-installables: |
-            .#angr-bazel-cffi-python
-            .#angr-bazel-protobuf-python
+          endpoint: ${{ steps.attic.outputs.endpoint }}
+          cache: cache
+          token: ${{ secrets.ATTIC_PUSH_TOKEN }}
+          skip-use: 'true'
       - name: Validate image startup without host environment or network
         run: |
           set -euo pipefail
