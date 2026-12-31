@@ -74,8 +74,10 @@ Pass only the named `BUILDBUDDY_API_KEY` secret for remote execution.
 
 Every call to the Lean baseline starts the ordinary build, built-in Lake
 lint, and `lake check --paranoid` in parallel. There is no opt-out for
-lint or replay. Supply the project's Lake configuration and default
-targets. Projects with dependencies must commit their Lake manifest.
+lint or replay. Existing callers can still pass `lean-check-lint` or
+`check-lint`. Both values are ignored. Omit them in new calls.
+Supply the project's Lake configuration and default targets. Projects
+with dependencies must commit their Lake manifest.
 The existing independent Bazel replay compares the six kernel verdicts
 and axiom footprint where a source profile exists. The comparison waits
 only for those two replays. Lint and replay receive no build credentials.

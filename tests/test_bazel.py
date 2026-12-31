@@ -365,7 +365,12 @@ class Launcher(unittest.TestCase):
         workflows = ROOT / ".github/workflows"
         baseline = (workflows / "lean-baseline.yml").read_text()
         suite = (workflows / "suite-baselines.yml").read_text()
-        self.assertNotIn("check-lint:", suite + baseline)
+        # Main-branch callers still supply these booleans. Accept either value
+        # without letting it change the jobs graph or disable the lint step.
+        for source, option in ((suite, "lean-check-lint"), (baseline, "check-lint")):
+            inputs, jobs = source.split("\njobs:\n", 1)
+            self.assertRegex(inputs, rf"\n      {option}:\n(?:        [^\n]+\n)*        type: boolean\n")
+            self.assertNotIn("check-lint", jobs)
         audit, build = baseline.split("\n  audit:\n", 1)[1].split("\n  lean:\n", 1)
         self.assertIn("uses: ./.github/workflows/lean-paranoid.yml", audit)
         self.assertNotIn("secrets:", audit)

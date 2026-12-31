@@ -39,6 +39,10 @@ on:
         description: Whitespace-separated modules to check. Empty uses the default Lake targets.
         default: ''
         type: string
+      check-lint:
+        description: Deprecated compatibility input. Lean lint always runs.
+        default: true
+        type: boolean
       check-comparator:
         description: Check candidate proofs against the event base's committed Comparator config and challenge export
         default: false
