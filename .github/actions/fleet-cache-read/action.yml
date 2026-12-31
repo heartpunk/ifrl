@@ -13,9 +13,6 @@ inputs:
   read-url:
     description: Credential-free HTTPS endpoint for the scoped Attic cache
     default: ''
-  fleet-public-key:
-    description: Verified signing key for the Tailnet fleet cache
-    default: ''
   public-key:
     description: Independently verified Attic cache signing key
     required: true
@@ -36,7 +33,6 @@ runs:
         AUDIENCE: ${{ inputs.audience }}
         FLEET_URL: ${{ inputs.cache-url }}
         READ_URL: ${{ inputs.read-url }}
-        FLEET_PUBLIC_KEY: ${{ inputs.fleet-public-key }}
         PUBLIC_KEY: ${{ inputs.public-key }}
       run: |
         if [[ -n "$CLIENT_ID" || -n "$AUDIENCE" ]]; then
@@ -49,12 +45,11 @@ runs:
             exit 1
           fi
           FLEET_URL=${FLEET_URL%/}
-          if [[ ! "$FLEET_URL" =~ ^(http://[A-Za-z0-9.-]+[.]ts[.]net|https://[A-Za-z0-9.-]+)(:[0-9]+)?/fleet$ ]]; then
-            echo '::error::Configure ATTIC_FLEET_URL with a credential-free Tailnet HTTP or HTTPS URL ending in /fleet.'
+          if [[ ! "$FLEET_URL" =~ ^(http://[A-Za-z0-9.-]+[.]ts[.]net|https://[A-Za-z0-9.-]+)(:[0-9]+)?/cache$ ]]; then
+            echo '::error::Configure ATTIC_URL with a credential-free Tailnet HTTP or HTTPS URL ending in /cache.'
             exit 1
           fi
           READ_URL=$FLEET_URL
-          PUBLIC_KEY=$FLEET_PUBLIC_KEY
         elif [[ ! "$READ_URL" =~ ^https://[A-Za-z0-9.-]+(:[0-9]+)?(/[A-Za-z0-9._/-]+)?$ ]]; then
           echo '::error::Configure ATTIC_READ_URL with a credential-free HTTPS cache endpoint.'
           exit 1
