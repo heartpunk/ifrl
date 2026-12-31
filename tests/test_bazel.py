@@ -1,0 +1,230 @@
+"""Exercise the real launcher and workflow gate without a build or a network."""
+
+import json
+import os
+import subprocess
+import tempfile
+import textwrap
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+KEY = "offline-fixture-only"
+BAZEL = r"""#!/usr/bin/env python3
+import json, os, sys
+from pathlib import Path
+
+args = sys.argv[1:]
+assert not os.environ.get("BUILDBUDDY_API_KEY")
+assert not os.environ.get("BUILDBUDDY_AUTH_RC")
+if args == ["info", "output_path"]:
+    print(Path("output").resolve())
+    sys.exit()
+assert "offline-fixture-only" not in " ".join(args)
+if "--config=buildbuddy" in args:
+    config = [Path(x.split("=", 1)[1]) for x in args if x.startswith("--bazelrc=")]
+    auth = config[-1]
+    assert auth.stat().st_mode & 0o777 == 0o600
+    expected = [
+        "build:buildbuddy --" + name + "_header=x-buildbuddy-api-key=offline-fixture-only"
+        for name in ("remote", "bes")
+    ]
+    assert auth.read_text().splitlines() == expected
+    logs = [Path(x.split("=", 1)[1]) for x in args if x.startswith((
+        "--remote_grpc_log=", "--execution_log_compact_file=", "--profile="))]
+    assert len(logs) == 3 and len({p.parent for p in logs}) == 1
+    for path in logs:
+        assert path.parent.stat().st_mode & 0o777 == 0o700
+        path.write_text("transient")
+if "coverage" in args and "LCOV" in os.environ:
+    report = Path("output/_coverage/_coverage_report.dat")
+    report.parent.mkdir(parents=True, exist_ok=True)
+    report.write_text(os.environ["LCOV"])
+with open("calls", "a") as out:
+    print(json.dumps(args), file=out)
+sys.exit(int(os.environ.get("STATUS", 0)))
+"""
+NIX = r"""#!/usr/bin/env bash
+set -euo pipefail
+[[ -z ${BUILDBUDDY_API_KEY:-} ]]
+[[ $1 == develop && $2 == '.#fixture' && $3 == --no-write-lock-file && $4 == --command ]]
+shift 4
+exec "$@"
+"""
+
+
+class Launcher(unittest.TestCase):
+    def setUp(self):
+        work = tempfile.TemporaryDirectory()
+        self.addCleanup(work.cleanup)
+        self.work = Path(work.name)
+        (self.work / ".ci").mkdir()
+        self.env = {
+            "PATH": str(self.work) + os.pathsep + os.environ["PATH"],
+            "HOME": str(self.work),
+            "RUNNER_TEMP": str(self.work),
+            "TMPDIR": str(self.work),
+        }
+        for name, body in (("bazel", BAZEL), ("nix", NIX)):
+            script = self.work / name
+            script.write_text(body)
+            script.chmod(0o700)
+
+    def invoke(self, *args, script="bazel.sh", status=0, **env):
+        process = subprocess.run(
+            ["bash", str(ROOT / "ci" / script), *args],
+            env={**self.env, **env}, cwd=self.work, text=True, check=False, capture_output=True,
+        )
+        self.assertNotIn(KEY, process.stdout + process.stderr)
+        self.assertEqual(status, process.returncode, process.stderr)
+        self.assertFalse(list(self.work.glob("ifrl-bazel.*")))
+
+    def last(self):
+        return json.loads((self.work / "calls").read_text().splitlines()[-1])
+
+    def event(self, kind, head=100, user="contributor"):
+        self.env.update(
+            GITHUB_ACTIONS="true", GITHUB_REPOSITORY="heartpunk/example",
+            GITHUB_EVENT_NAME=kind, GITHUB_ACTOR="maintainer",
+            GITHUB_REF="refs/heads/main", GITHUB_EVENT_PATH=str(self.work / "event"),
+        )
+        (self.work / "event").write_text(json.dumps({
+            "repository": {"id": 100, "owner": {"id": 114833}, "full_name": "heartpunk/example"},
+            "pull_request": {"head": {"repo": {"id": head}}, "user": {"login": user}},
+        }))
+
+    def test_no_secret_and_local_mode(self):
+        for env in ({}, {"BUILDBUDDY_API_KEY": KEY, "IFRL_BUILDBUDDY_MODE": "local"}):
+            self.invoke("test", "//:target", **env)
+            for flag in ("--remote_executor=", "--remote_cache=", "--bes_backend="):
+                self.assertIn(flag, self.last())
+            self.assertNotIn("--config=buildbuddy", self.last())
+
+    def test_key_required_for_trusted_remote(self):
+        self.event("pull_request")
+        self.invoke("//:target", script="bazel-lean.sh", TRUSTED_BUILD="true", status=2)
+        self.event("push")
+        self.invoke("build", "//:target", IFRL_BUILDBUDDY_MODE="remote", status=2)
+        self.assertFalse((self.work / "calls").exists())
+
+    def test_invalid_trusted_event(self):
+        self.event("pull_request")
+        (self.work / "event").write_text("{")
+        self.invoke("test", "//:target", BUILDBUDDY_API_KEY=KEY, status=2)
+        self.assertFalse((self.work / "calls").exists())
+
+    def test_untrusted_and_queue_events(self):
+        for kind, head, user in [
+            ("pull_request", 101, "contributor"), ("pull_request", 100, "dependabot[bot]"),
+            ("merge_group", 100, "maintainer"), ("pull_request_target", 100, "maintainer"),
+        ]:
+            self.event(kind, head, user)
+            self.invoke("build", "//:target", BUILDBUDDY_API_KEY=KEY, TRUSTED_BUILD="true")
+            self.assertIn("--remote_executor=", self.last())
+        self.event("push")
+        for env in ({"GITHUB_ACTOR": "dependabot[bot]"}, {"GITHUB_REF": "refs/heads/other"}):
+            self.invoke("test", "//:target", BUILDBUDDY_API_KEY=KEY, **env)
+            self.assertIn("--remote_executor=", self.last())
+
+    def test_remote_nix_and_isolated_diagnostics(self):
+        paths = set()
+        image = "registry.local/image@sha256:" + "a" * 64
+        for kind in ("pull_request", "push"):
+            self.event(kind)
+            self.invoke(".#fixture", "--config=angr", "//:target", script="build-bazel.sh",
+                        BUILDBUDDY_API_KEY=KEY, IFRL_BUILDBUDDY_IMAGE=image)
+            self.assertIn("--config=buildbuddy", self.last())
+            self.assertNotIn("--config=buildbuddy-chunking", self.last())
+            self.assertIn("--remote_default_exec_properties=container-image=docker://" + image, self.last())
+            self.assertIn("--config=angr", self.last())
+            paths.update(arg for arg in self.last() if arg.startswith("--profile="))
+        self.assertEqual(len(paths), 2)
+        self.invoke("build", "//:target", BUILDBUDDY_API_KEY=KEY, STATUS="13", status=13)
+
+    def test_developer_rc_and_opt_in(self):
+        auth = self.work / ".bazelrc"
+        auth.write_text("".join(
+            f"build:buildbuddy --{name}_header=x-buildbuddy-api-key={KEY}\n"
+            for name in ("remote", "bes")
+        ))
+        auth.chmod(0o600)
+        self.invoke("--batch", "test", "--override_module=ifrl=/fixture", "//:target",
+                    BUILDBUDDY_AUTH_RC=str(auth), IFRL_BUILDBUDDY_CHUNKING="true")
+        for option in ("--batch", "--nohome_rc", "--config=buildbuddy-chunking",
+                       "--override_module=ifrl=/fixture", "--strategy=RunfilesTree=local"):
+            self.assertIn(option, self.last())
+        self.assertTrue(auth.exists())
+
+    def test_invalid_input(self):
+        self.env["BUILDBUDDY_API_KEY"] = KEY
+        for env in ({"BUILDBUDDY_API_KEY": "bad\nflag"}, {"IFRL_BUILDBUDDY_MODE": "yes"},
+                    {"IFRL_BUILDBUDDY_IMAGE": "worker:latest"}, {"IFRL_BUILDBUDDY_CHUNKING": "1"}):
+            self.invoke("build", "//:target", status=2, **env)
+        for flag in ("--nobuild", "--remote_header=bad", "--profile=tracked", "--announce_rc",
+                     "--remote_executor=other", "--config=buildbuddy-chunking"):
+            self.invoke("build", flag, "//:target", status=2)
+        self.invoke("build", "--config=angr", status=2)
+        self.assertFalse((self.work / "calls").exists())
+
+    def test_hook_requires_successful_bazel_command(self):
+        hook = self.work / ".ci/lean.sh"
+        for line in ("true", 'bash "$IFRL_CI_ROOT/ci/bazel.sh" coverage //:target',
+                     'STATUS=8 bash "$IFRL_CI_ROOT/ci/bazel.sh" test //:target || true'):
+            hook.write_text(line + "\n")
+            self.invoke("hook", ".ci/lean.sh", status=2)
+        hook.write_text('bash "$IFRL_CI_ROOT/ci/bazel.sh" test //:target\n')
+        self.invoke("--nix-shell", ".#fixture", "hook", ".ci/lean.sh", BUILDBUDDY_API_KEY=KEY)
+        self.assertIn("--config=buildbuddy", self.last())
+        hook.rename(self.work / ".ci/native.sh")
+        self.invoke("hook", ".ci/native.sh", BUILDBUDDY_API_KEY=KEY)
+        self.assertIn("--config=buildbuddy", self.last())
+
+    def test_direct_pin_mismatch(self):
+        sha, other = "a" * 40, "b" * 40
+        for module, nix, valid in [(sha, sha, True), (sha, other, False), (other, sha, False)]:
+            (self.work / "MODULE.bazel").write_text(
+                'git_override(module_name="ifrl", remote="https://github.com/heartpunk/ifrl.git", '
+                f'commit="{module}")\n'
+            )
+            (self.work / "flake.lock").write_text(json.dumps({"root": "root", "nodes": {
+                "root": {"inputs": {"ifrl": "ifrl_2"}},
+                "ifrl": {"locked": {"owner": "heartpunk", "repo": "ifrl", "rev": other}},
+                "ifrl_2": {"locked": {"owner": "heartpunk", "repo": "ifrl", "rev": nix}},
+            }}))
+            result = subprocess.run(
+                ["python3", "-I", str(ROOT / "ci/suite_refs.py"), "--ifrl-pin", sha],
+                cwd=self.work, env=self.env, capture_output=True, check=False,
+            )
+            self.assertEqual(result.returncode == 0, valid, result.stderr)
+
+    def test_coverage_requires_fresh_data(self):
+        hook = self.work / ".ci/python-coverage.sh"
+        hook.write_text('bash "$IFRL_CI_ROOT/ci/bazel-coverage.sh" //:unit\n')
+        args = ("hook", ".ci/python-coverage.sh")
+        self.invoke(*args, status=1)
+        self.invoke(*args, LCOV="SF:app.py\n", status=1)
+        lcov = "SF:app.py\nDA:1,1\nend_of_record\n"
+        self.invoke(*args, LCOV=lcov)
+        self.assertIn("--combined_report=lcov", self.last())
+        self.assertEqual((self.work / "ci-reports/bazel-coverage/coverage.lcov").read_text(), lcov)
+        self.invoke(*args, status=1)
+
+    def test_aggregate_rejects_incomplete_jobs(self):
+        source = (ROOT / ".github/workflows/python-baseline.yml").read_text()
+        script = textwrap.dedent(source.split("      - name: Require complete results\n")[1]
+                                 .split("        run: |\n")[1])
+        for checks in ("success", "failure", "skipped", "cancelled"):
+            for lint in ("success", "failure", "skipped", "cancelled"):
+                output = self.work / "output"
+                output.write_text("")
+                process = subprocess.run(["bash", "-euo", "pipefail", "-c", script], check=False, capture_output=True, env={
+                    "GITHUB_OUTPUT": str(output), "CHECKS": checks, "LINT": lint,
+                    "EXPECTED_LINT": "success",
+                })
+                expected = checks == lint == "success"
+                self.assertEqual(process.returncode == 0, expected)
+                self.assertEqual(output.read_text(), "verified=true\n" if expected else "")
+
+
+if __name__ == "__main__":
+    unittest.main()

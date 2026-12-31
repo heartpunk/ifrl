@@ -10,3 +10,14 @@ build:buildbuddy --remote_download_outputs=toplevel
 build:buildbuddy --remote_timeout=20m
 build:buildbuddy --jobs=80
 build:buildbuddy --noannounce_rc
+build:buildbuddy --remote_cache_compression
+build:buildbuddy --noslim_profile
+build:buildbuddy --experimental_profile_include_target_label
+build:buildbuddy --experimental_profile_include_primary_output
+
+# Select only after checking the pinned client and the server's SplitBlob,
+# SpliceBlob and FastCDC capabilities. Bazel verifies them before execution.
+build:buildbuddy-chunking --experimental_remote_cache_chunking
+
+# ci/bazel.sh supplies unique private paths for --remote_grpc_log,
+# --execution_log_compact_file and --profile on each invocation.

@@ -2,6 +2,7 @@ name: CI
 
 on:
   pull_request:
+  merge_group:
   push:
     branches: [main]
 
@@ -16,6 +17,14 @@ jobs:
   checks:
     runs-on: ubuntu-24.04
     timeout-minutes: 60
+    env:
+      IFRL_BUILDBUDDY_MODE: ${{ vars.IFRL_BUILDBUDDY_MODE }}
+      IFRL_BUILDBUDDY_CHUNKING: ${{ vars.IFRL_BUILDBUDDY_CHUNKING }}
+      ALLOW_BUILDBUDDY: >-
+        ${{ github.repository_owner == 'heartpunk' && github.actor != 'dependabot[bot]' &&
+            ((github.event_name == 'push' && github.ref == 'refs/heads/main') ||
+             (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository &&
+              github.event.pull_request.user.login != 'dependabot[bot]')) && vars.IFRL_BUILDBUDDY_MODE != 'local' }}
     permissions:
       contents: read
       id-token: write
@@ -56,29 +65,27 @@ jobs:
       - name: Check Python source syntax
         run: nix develop .#default --no-write-lock-file --command python3 -m compileall -q python
 
-      - name: Check the shared Angr runtime
+      # The required Python baseline runs the Angr and REAPI targets once.
+      - name: Check BuildBuddy invocation policy and expanded Bazel options
         run: |
-          angr_python="$(nix build .#angr-python --profile "$RUNNER_TEMP/fleet-roots/angr-python" --print-out-paths --no-write-lock-file)"
-          "$angr_python/bin/python" tests/angr_pclmul.py
-          "$angr_python/bin/python" tests/angr_cmpxchg.py
-          "$angr_python/bin/python" tests/angr_rotate_through_carry.py
-          "$angr_python/bin/python" tests/angr_fchs.py
-
-      - name: Run REAPI launcher unit tests
-        run: nix develop .#default --no-write-lock-file --command python3 bazel/ixyk/tools/reapi_test.py
+          python3 tests/test_bazel.py
+          nix develop .#default --no-write-lock-file --command python3 tests/buildbuddy_probe.py
 
       - name: Test Lean import checking
         run: nix develop .#default --no-write-lock-file --command bash ci/lean-imports-smoke.sh
 
-      - name: Build vendored Lean Bazel targets
+      - name: Build vendored Lean targets and test native linking
         env:
-          BUILDBUDDY_API_KEY: ${{ secrets.BUILDBUDDY_API_KEY }}
+          BUILDBUDDY_API_KEY: ${{ env.ALLOW_BUILDBUDDY == 'true' && secrets.BUILDBUDDY_API_KEY || '' }}
           IFRL_BUILDBUDDY_IMAGE: ghcr.io/heartpunk/ifrl-buildbuddy-worker@sha256:5e8c35447874a7736ac3d60631fd9ec8a207df471e734f90d7035112f7c76176
-        run: bash ci/build-bazel.sh .#default --repo_env=IFRL_LEAN_ARTIFACTS_CACHE_ONLY=1 //bazel/lean/...
+        run: |
+          bash ci/bazel.sh --nix-shell .#default test --remote_download_outputs=minimal \
+            --nobuild_tests_only --repo_env=IFRL_LEAN_ARTIFACTS_CACHE_ONLY=1 \
+            //bazel/lean/... //bazel/native_smoke:link_test
 
       - name: Build angr Bazel targets
         env:
-          BUILDBUDDY_API_KEY: ${{ secrets.BUILDBUDDY_API_KEY }}
+          BUILDBUDDY_API_KEY: ${{ env.ALLOW_BUILDBUDDY == 'true' && secrets.BUILDBUDDY_API_KEY || '' }}
           IFRL_BUILDBUDDY_IMAGE: ghcr.io/heartpunk/ifrl-buildbuddy-worker@sha256:88a4fcdbf79f1954f3ad51ac9e69b29e0f86e8866ddba60ea3cf758d7963cb7d
         # Use shell and utility paths provided by both the runner and the worker.
         run: |
@@ -92,6 +99,7 @@ jobs:
       - name: Record the Angr Bazel cache roots
         if: github.repository == 'heartpunk/ifrl' && github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.ATTIC_CI_ENABLED == 'true'
         run: |
+          nix build .#angr-python --profile "$RUNNER_TEMP/fleet-roots/angr-python" --no-write-lock-file
           for package in angr-bazel-cffi-python angr-bazel-protobuf-python angr-bazel-nanobind; do
             path=$(nix eval --no-write-lock-file --raw ".#$package.outPath")
             ln -s "$path" "$RUNNER_TEMP/fleet-roots/$package"

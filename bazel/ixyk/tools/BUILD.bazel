@@ -1,3 +1,5 @@
+load("@rules_python//python:defs.bzl", "py_library", "py_test")
+
 package(default_visibility = ["//visibility:public"])
 
 exports_files([
@@ -5,3 +7,21 @@ exports_files([
     "nix_python.bzl",
     "reapi_platform.bzl",
 ])
+
+py_library(
+    name = "reapi",
+    srcs = [
+        "reapi.py",
+        "reapi_smoke.py",
+    ],
+    imports = ["."],
+)
+
+py_test(
+    name = "reapi_test",
+    srcs = ["reapi_test.py"],
+    deps = [
+        ":reapi",
+        "//:ifrl_python",
+    ],
+)

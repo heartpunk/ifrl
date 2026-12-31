@@ -1,1 +1,16 @@
+load("@rules_python//python:defs.bzl", "py_library")
+
 exports_files(["MODULE.bazel"])
+
+py_library(
+    name = "ifrl_python",
+    srcs = glob(
+        [
+            "python/ifrl/*.py",
+            "ci/**/*.py",
+            "nix/clients/ixyk/tools/*.py",
+        ],
+        exclude = ["ci/**/test_*.py"],
+    ),
+    visibility = ["//bazel/ixyk/tools:__pkg__"],
+)

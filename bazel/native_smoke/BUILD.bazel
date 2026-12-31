@@ -1,0 +1,21 @@
+load("@ifrl//bazel/lean:library.bzl", "lean_modules")
+load("@ifrl//bazel/lean:native.bzl", "lean_binary_test")
+
+lean_modules(
+    package_name = "ifrl",
+    srcs = glob(["*.lean"]),
+    emit_c = True,
+    imports = {
+        "Main": [":Support"],
+        "Support": [],
+    },
+    legacy = True,
+    worker = True,
+)
+
+lean_binary_test(
+    name = "link_test",
+    size = "small",
+    root = ":Main",
+    worker = True,
+)

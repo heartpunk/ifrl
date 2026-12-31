@@ -488,6 +488,52 @@ def extract_lean_toolchain(document: SourceDocument, root: Path) -> list[SourceR
     ]
 
 
+def git_override_fields(call: ast.Call) -> tuple[str | None, str | None, str | None]:
+    """Read ordinary MODULE.bazel overrides without evaluating the project."""
+    fields = {keyword.arg: keyword.value for keyword in call.keywords if keyword.arg}
+    return (
+        ast.literal_eval(fields["module_name"]) if "module_name" in fields else None,
+        ast.literal_eval(fields["remote"]) if "remote" in fields else None,
+        ast.literal_eval(fields["commit"]) if "commit" in fields else None,
+    )
+
+
+def verify_ifrl_pin(root: Path, revision: str) -> None:
+    """Check direct IFRL inputs before invoking Nix or passing credentials.
+
+    The reusable workflow has already checked the event and IFRL checkouts.
+    Ignore transitive pins and local module overrides supplied by the launcher.
+    """
+    if not re.fullmatch(r"[0-9a-f]{40}", revision):
+        raise ValueError("expected a full immutable IFRL commit")
+    module = root / "MODULE.bazel"
+    for node in ast.walk(ast.parse(module.read_text(), filename=str(module))):
+        if not isinstance(node, ast.Call) or not isinstance(node.func, ast.Name):
+            continue
+        if node.func.id != "git_override":
+            continue
+        name, remote, commit = git_override_fields(node)
+        if name == "ifrl" and (
+            commit != revision or remote not in {
+                "https://github.com/heartpunk/ifrl.git", "https://github.com/heartpunk/ifrl",
+            }
+        ):
+            raise ValueError("direct IFRL git_override does not match the workflow pin")
+
+    lock = root / "flake.lock"
+    if lock.exists():
+        data = json.loads(lock.read_text())
+        nodes = data["nodes"]
+        inputs = nodes[data.get("root", "root")].get("inputs", {})
+        if "ifrl" in inputs:
+            key = inputs["ifrl"]
+            locked = nodes.get(key, {}).get("locked", {}) if isinstance(key, str) else {}
+            if (locked.get("owner"), locked.get("repo"), locked.get("rev")) != (
+                "heartpunk", "ifrl", revision,
+            ):
+                raise ValueError("direct locked IFRL input does not match the workflow pin")
+
+
 def extract_bazel_overrides(
     document: SourceDocument, root: Path, ast_grep: AstGrep
 ) -> list[SourceReference]:
@@ -509,14 +555,8 @@ def extract_bazel_overrides(
             continue
         if not isinstance(call, ast.Call):
             continue
-        fields = {keyword.arg: keyword.value for keyword in call.keywords if keyword.arg}
-        module = fields.get("module_name")
-        remote = fields.get("remote")
-        commit = fields.get("commit")
         try:
-            name = ast.literal_eval(module) if module else None
-            url = ast.literal_eval(remote) if remote else None
-            revision = ast.literal_eval(commit) if commit else None
+            name, url, revision = git_override_fields(call)
         except (ValueError, TypeError):
             name, url, revision = None, None, None
         target, selector = parse_source_url(url if isinstance(url, str) else None)
@@ -942,15 +982,19 @@ def print_activity(
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument(
+    selection = parser.add_mutually_exclusive_group(required=True)
+    selection.add_argument("--ifrl-pin", help="check direct IFRL pins in the current checkout")
+    selection.add_argument(
         "--repo",
         action="append",
         type=parse_repository,
-        required=True,
         metavar="NAME=PATH",
         help="explicit checkout root; repeat for every repo to compare",
     )
     args = parser.parse_args()
+    if args.ifrl_pin is not None:
+        verify_ifrl_pin(Path.cwd(), args.ifrl_pin)
+        return 0
     repositories = tuple(args.repo)
     names = [repository.name for repository in repositories]
     if len(names) != len(set(names)):

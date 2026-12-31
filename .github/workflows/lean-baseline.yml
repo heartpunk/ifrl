@@ -1,7 +1,31 @@
 name: Lean baseline
 on:
   workflow_call:
+    outputs:
+      verified:
+        value: ${{ jobs.lean.outputs.verified }}
+    secrets:
+      BUILDBUDDY_API_KEY:
+        required: false
+      CACHIX_AUTH_TOKEN:
+        required: false
     inputs:
+      local-only:
+        description: Use local platform tools and withhold BuildBuddy credentials
+        default: false
+        type: boolean
+      bazel:
+        description: Require the caller's Lean hook to build or test with the pinned IFRL launcher
+        default: false
+        type: boolean
+      require-buildbuddy:
+        description: Require a credential for trusted builds in automatic mode
+        default: false
+        type: boolean
+      cachix-name:
+        description: Existing per-project cache to publish on main pushes
+        default: ''
+        type: string
       baseline-ref:
         required: true
         type: string
@@ -31,6 +55,8 @@ defaults:
     shell: bash
 jobs:
   lean:
+    outputs:
+      verified: ${{ steps.verdict.outputs.verified }}
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     steps:
@@ -40,9 +66,18 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: heartpunk/ifrl
-          ref: ${{ inputs.baseline-ref }}
+          ref: ${{ inputs.bazel && job.workflow_sha || inputs.baseline-ref }}
           path: .ifrl-ci
           persist-credentials: false
+      - name: Verify the event checkout and shared Bazel pin
+        if: inputs.bazel
+        env:
+          BASELINE: ${{ inputs.baseline-ref }}
+          WORKFLOW: ${{ job.workflow_sha }}
+        run: |
+          [[ $(git rev-parse HEAD) == "$GITHUB_SHA" ]]
+          [[ "$BASELINE" == "$WORKFLOW" && $(git -C .ifrl-ci rev-parse HEAD) == "$WORKFLOW" ]]
+          python3 -I .ifrl-ci/ci/suite_refs.py --ifrl-pin "$WORKFLOW"
       - uses: cachix/install-nix-action@3dc140bfc76c49fbd4dd958429132e3746bcb086 # v31
         with:
           github_access_token: ${{ github.token }}
@@ -52,13 +87,14 @@ jobs:
             cores = 2
       - uses: cachix/cachix-action@38b082610b782e7e93e209c35fd730d399dee866 # v17
         with:
-          name: ifrl
-          extraPullNames: ayxg,wruh,utem
-          skipPush: true
+          name: ${{ inputs.cachix-name || 'ifrl' }}
+          extraPullNames: ${{ inputs.cachix-name && 'ifrl,ayxg,wruh,utem' || 'ayxg,wruh,utem' }}
+          skipPush: ${{ !(github.repository_owner == 'heartpunk' && inputs.cachix-name == github.event.repository.name && github.event_name == 'push' && github.ref == 'refs/heads/main') }}
+          authToken: ${{ github.repository_owner == 'heartpunk' && inputs.cachix-name == github.event.repository.name && github.event_name == 'push' && github.ref == 'refs/heads/main' && secrets.CACHIX_AUTH_TOKEN || '' }}
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        if: inputs.check-comparator && (github.event.pull_request.base.sha || github.event.before)
+        if: inputs.check-comparator && (github.event.pull_request.base.sha || github.event.merge_group.base_sha || github.event.before)
         with:
-          ref: ${{ github.event.pull_request.base.sha || github.event.before }}
+          ref: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha || github.event.before }}
           path: .ifrl-comparator-reference
           persist-credentials: false
       - uses: ./.ifrl-ci/.github/actions/fleet-cache-read
@@ -84,13 +120,11 @@ jobs:
         env:
           COMPARATOR_BWRAP: /usr/bin/bwrap
           NIX_SHELL: ${{ inputs.nix-shell }}
-          TRUSTED_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          TRUSTED_SHA: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha || github.event.before }}
         run: |
           mkdir -p ci-reports/lean
           bash .ifrl-ci/ci/lean-comparator.sh 2>&1 | tee ci-reports/lean/comparator.log
-      - name: Build, test, and audit the pinned Lean project
-        env:
-          NIX_SHELL: ${{ inputs.nix-shell }}
+      - name: Evaluate the caller's flake and record both revisions
         run: |
           mkdir -p ci-reports/lean
           git rev-parse HEAD > ci-reports/lean/revision.txt
@@ -98,8 +132,25 @@ jobs:
           git config --global --add url.https://github.com/.insteadOf ssh://git@github.com/
           git config --global --add url.https://github.com/.insteadOf git@github.com:
           nix flake check --no-write-lock-file 2>&1 | tee ci-reports/lean/flake.log
-          nix develop "$NIX_SHELL" --no-write-lock-file \
-            --command bash -euo pipefail .ci/lean.sh 2>&1 | tee ci-reports/lean/build-and-audit.log
+      - name: Build, test, and audit the pinned Lean project
+        env:
+          NIX_SHELL: ${{ inputs.nix-shell }}
+          USE_BAZEL: ${{ inputs.bazel }}
+          TRUSTED_BUILD: ${{ inputs.require-buildbuddy }}
+          IFRL_BUILDBUDDY_MODE: ${{ inputs.local-only && 'local' || vars.IFRL_BUILDBUDDY_MODE }}
+          IFRL_BUILDBUDDY_CHUNKING: ${{ vars.IFRL_BUILDBUDDY_CHUNKING }}
+          BUILDBUDDY_API_KEY: >-
+            ${{ inputs.bazel && !inputs.local-only && vars.IFRL_BUILDBUDDY_MODE != 'local' &&
+            github.repository_owner == 'heartpunk' && github.actor != 'dependabot[bot]' &&
+            ((github.event_name == 'push' && github.ref == 'refs/heads/main') ||
+             (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository &&
+              github.event.pull_request.user.login != 'dependabot[bot]')) && secrets.BUILDBUDDY_API_KEY || '' }}
+        run: |
+          if [[ "$USE_BAZEL" == true ]]; then
+            bash .ifrl-ci/ci/bazel.sh --nix-shell "$NIX_SHELL" hook .ci/lean.sh
+          else
+            nix develop "$NIX_SHELL" --no-write-lock-file --command bash -euo pipefail .ci/lean.sh
+          fi 2>&1 | tee ci-reports/lean/build-and-audit.log
           if grep -w sorryAx ci-reports/lean/build-and-audit.log; then
             echo 'Proof audit found sorryAx' >&2
             exit 1
@@ -134,3 +185,6 @@ jobs:
           path: ci-reports/lean
           retention-days: 90
           if-no-files-found: error
+      - name: Record the completed Lean checks
+        id: verdict
+        run: echo "verified=true" >> "$GITHUB_OUTPUT"

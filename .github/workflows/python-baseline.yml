@@ -1,7 +1,21 @@
 name: Python baseline
 on:
   workflow_call:
+    outputs:
+      verified:
+        value: ${{ jobs.python.outputs.verified }}
+    secrets:
+      BUILDBUDDY_API_KEY:
+        required: false
     inputs:
+      local-only:
+        description: Use local platform tools and withhold BuildBuddy credentials
+        default: false
+        type: boolean
+      bazel:
+        description: Require the caller's coverage hook to run Bazel with the pinned launcher
+        default: false
+        type: boolean
       baseline-ref:
         required: true
         type: string
@@ -21,11 +35,10 @@ defaults:
   run:
     shell: bash
 jobs:
-  python:
+  lint:
+    if: ${{ !inputs.mutation }}
     runs-on: ubuntu-24.04
-    timeout-minutes: ${{ inputs.mutation && 360 || 90 }}
-    env:
-      IFRL_LINT_BASE_SHA: ${{ inputs.lint-base-sha }}
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -33,9 +46,48 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: heartpunk/ifrl
-          ref: ${{ inputs.baseline-ref }}
+          ref: ${{ inputs.bazel && job.workflow_sha || inputs.baseline-ref }}
           path: .ifrl-ci
           persist-credentials: false
+      - uses: cachix/install-nix-action@3dc140bfc76c49fbd4dd958429132e3746bcb086 # v31
+        with:
+          github_access_token: ${{ github.token }}
+      - name: Lint Python independently of native dependencies and test execution
+        env:
+          IFRL_LINT_BASE_SHA: ${{ inputs.lint-base-sha || github.event.pull_request.base.sha || github.event.merge_group.base_sha || github.event.before }}
+        run: nix shell --inputs-from ./.ifrl-ci nixpkgs#ruff --command python3 .ifrl-ci/ci/python.py lint
+      - name: Preserve lint results
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: python-lint-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ci-reports/lint
+          retention-days: 90
+          if-no-files-found: error
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: ${{ inputs.mutation && 360 || 90 }}
+    env:
+      NIX_SHELL: ${{ inputs.nix-shell || '.' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: heartpunk/ifrl
+          ref: ${{ inputs.bazel && job.workflow_sha || inputs.baseline-ref }}
+          path: .ifrl-ci
+          persist-credentials: false
+      - name: Verify the event checkout and shared Bazel pin
+        if: inputs.bazel
+        env:
+          BASELINE: ${{ inputs.baseline-ref }}
+          WORKFLOW: ${{ job.workflow_sha }}
+        run: |
+          [[ $(git rev-parse HEAD) == "$GITHUB_SHA" ]]
+          [[ "$BASELINE" == "$WORKFLOW" && $(git -C .ifrl-ci rev-parse HEAD) == "$WORKFLOW" ]]
+          python3 -I .ifrl-ci/ci/suite_refs.py --ifrl-pin "$WORKFLOW"
       - uses: cachix/install-nix-action@3dc140bfc76c49fbd4dd958429132e3746bcb086 # v31
         with:
           github_access_token: ${{ github.token }}
@@ -70,25 +122,33 @@ jobs:
           restore-keys: |
             mutation-${{ github.sha }}-${{ hashFiles('.ifrl-ci/ci/**') }}-
       - name: Prepare native test inputs
-        id: prepare
         run: |
           if test -f .ci/python-prepare.sh; then
-            nix develop '${{ inputs.nix-shell }}' --no-write-lock-file --command bash .ci/python-prepare.sh
+            nix develop "$NIX_SHELL" --no-write-lock-file --command bash .ci/python-prepare.sh
           fi
-      - name: Lint Python
-        if: ${{ !inputs.mutation }}
-        run: nix develop '${{ inputs.nix-shell }}' --no-write-lock-file --command python3 .ifrl-ci/ci/python.py lint
       - name: Run existing tests with branch and subprocess coverage
-        if: ${{ !cancelled() && !inputs.mutation && steps.prepare.outcome == 'success' }}
+        if: ${{ !inputs.mutation }}
+        env:
+          USE_BAZEL: ${{ inputs.bazel }}
+          IFRL_BUILDBUDDY_MODE: ${{ inputs.local-only && 'local' || vars.IFRL_BUILDBUDDY_MODE }}
+          IFRL_BUILDBUDDY_CHUNKING: ${{ vars.IFRL_BUILDBUDDY_CHUNKING }}
+          BUILDBUDDY_API_KEY: >-
+            ${{ inputs.bazel && !inputs.local-only && vars.IFRL_BUILDBUDDY_MODE != 'local' &&
+            github.repository_owner == 'heartpunk' && github.actor != 'dependabot[bot]' &&
+            ((github.event_name == 'push' && github.ref == 'refs/heads/main') ||
+             (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository &&
+              github.event.pull_request.user.login != 'dependabot[bot]')) && secrets.BUILDBUDDY_API_KEY || '' }}
         run: |
-          if test -f .ci/python-coverage.sh; then
-            nix develop '${{ inputs.nix-shell }}' --no-write-lock-file --command bash .ci/python-coverage.sh
+          if [[ "$USE_BAZEL" == true ]]; then
+            bash .ifrl-ci/ci/bazel.sh --nix-shell "$NIX_SHELL" hook .ci/python-coverage.sh
+          elif test -f .ci/python-coverage.sh; then
+            nix develop "$NIX_SHELL" --no-write-lock-file --command bash .ci/python-coverage.sh
           else
-            nix develop '${{ inputs.nix-shell }}' --no-write-lock-file --command python3 .ifrl-ci/ci/python.py coverage
+            nix develop "$NIX_SHELL" --no-write-lock-file --command python3 .ifrl-ci/ci/python.py coverage
           fi
       - name: Attempt exhaustive mutation testing within the daily budget
         if: inputs.mutation
-        run: nix develop '${{ inputs.nix-shell }}' --no-write-lock-file --command python3 .ifrl-ci/ci/python.py mutation
+        run: nix develop "$NIX_SHELL" --no-write-lock-file --command python3 .ifrl-ci/ci/python.py mutation
       - name: Save mutation progress
         if: ${{ !cancelled() && inputs.mutation }}
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -103,3 +163,26 @@ jobs:
           path: ci-reports
           retention-days: 90
           if-no-files-found: error
+
+  # Preserve the required check's name. A missing, cancelled or skipped job
+  # cannot produce a successful baseline. Only mutation intentionally omits lint.
+  python:
+    needs: [lint, checks]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      verified: ${{ steps.verdict.outputs.verified }}
+    steps:
+      - name: Require complete results
+        id: verdict
+        env:
+          CHECKS: ${{ needs.checks.result }}
+          LINT: ${{ needs.lint.result }}
+          EXPECTED_LINT: ${{ inputs.mutation && 'skipped' || 'success' }}
+        run: |
+          if [[ "$CHECKS" != success || "$LINT" != "$EXPECTED_LINT" ]]; then
+            echo "Required checks returned $CHECKS and lint returned $LINT" >&2
+            exit 1
+          fi
+          echo "verified=true" >> "$GITHUB_OUTPUT"

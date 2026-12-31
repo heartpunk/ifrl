@@ -25,8 +25,11 @@ def _check_lean(ctx, lean):
 def _tools(ctx):
     lean = _nix_tool(ctx, "lean")
     _check_lean(ctx, lean)
+    prebuilt = ctx.getenv("IFRL_FLOATLIB_PREBUILT_MATHLIB", "0")
+    if prebuilt not in ("0", "1"):
+        fail("IFRL_FLOATLIB_PREBUILT_MATHLIB must be 0 or 1")
     ctx.file("BUILD.bazel", "")
-    ctx.file("tools.bzl", "LEAN = {}\n".format(repr(lean)))
+    ctx.file("tools.bzl", "LEAN = {}\nFLOATLIB_PREBUILT_MATHLIB = {}\n".format(repr(lean), prebuilt == "1"))
 
 _tools_repository = repository_rule(implementation = _tools, configure = True, local = True)
 

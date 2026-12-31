@@ -1,0 +1,137 @@
+#!/usr/bin/env bash
+# Single entry for ordinary CI and developer builds. The caller owns the graph.
+set +x
+set -euo pipefail
+umask 077
+
+die() { echo "ifrl-bazel: $1" >&2; exit 2; }
+key=${BUILDBUDDY_API_KEY:-}
+auth=${BUILDBUDDY_AUTH_RC:-}
+unset BUILDBUDDY_API_KEY BUILDBUDDY_AUTH_RC
+mode=${IFRL_BUILDBUDDY_MODE:-auto}
+case "$mode" in
+  auto) if [[ ${TRUSTED_BUILD:-false} == true ]]; then mode=remote; fi ;;
+  remote|local) ;;
+  *) die 'expected IFRL_BUILDBUDDY_MODE=auto, local or remote' ;;
+esac
+
+# Workflow expressions withhold credentials before this program starts.
+# Enforce the same boundary on direct calls, even with remote mode requested.
+trusted_event() {
+  [[ ${GITHUB_REPOSITORY:-} == heartpunk/* && ${GITHUB_ACTOR:-} != 'dependabot[bot]' ]] || return 1
+  case ${GITHUB_EVENT_NAME:-} in
+    push) [[ ${GITHUB_REF:-} == refs/heads/main ]] || return 1 ;;
+    pull_request) ;;
+    *) return 1 ;;
+  esac
+  jq -e '.repository.owner.id == 114833 and .repository.id != null and
+    .repository.full_name == env.GITHUB_REPOSITORY and
+    (env.GITHUB_EVENT_NAME == "push" or
+     (.pull_request.head.repo.id == .repository.id and
+      .pull_request.user.login != null and .pull_request.user.login != "dependabot[bot]"))' \
+    "${GITHUB_EVENT_PATH:?}" >/dev/null || {
+      [[ $? == 1 ]] || die 'could not verify the GitHub event'
+      return 1
+    }
+}
+if [[ ${GITHUB_ACTIONS:-} == true ]] && ! trusted_event; then mode=local; fi
+if [[ $mode == local ]]; then
+  key='' auth=''
+elif [[ -z $key && -z $auth && $mode == remote ]]; then
+  die 'trusted remote build requires BUILDBUDDY_API_KEY or BUILDBUDDY_AUTH_RC'
+fi
+
+root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
+scratch=$(mktemp -d "${RUNNER_TEMP:-${TMPDIR:-/tmp}}/ifrl-bazel.XXXXXXXX")
+trap 'rm -rf -- "$scratch"' EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
+
+if [[ -n $key ]]; then
+  [[ $key =~ ^[a-zA-Z0-9_./+=-]+$ ]] || die 'invalid BuildBuddy key format'
+  auth=$scratch/auth.bazelrc
+  printf 'build:buildbuddy --remote_header=x-buildbuddy-api-key=%s\nbuild:buildbuddy --bes_header=x-buildbuddy-api-key=%s\n' \
+    "$key" "$key" > "$auth"
+  unset key
+fi
+if [[ -n $auth ]]; then
+  [[ -f $auth && -r $auth ]] || die 'unreadable BuildBuddy auth rc'
+fi
+
+# Activate the caller's Nix shell only after removing the key from the environment.
+prefix=()
+if [[ ${1:-} == --nix-shell ]]; then
+  prefix=(nix develop "${2:-.}" --no-write-lock-file --command)
+  shift 2
+fi
+
+# A successful no-op project hook must not satisfy an opted-in baseline.
+if [[ ${1:-} == hook ]]; then
+  case ${2:-} in
+    .ci/lean.sh|.ci/native.sh) expected='^(build|test)$' ;;
+    .ci/python-coverage.sh) expected='^coverage$' ;;
+    *) die 'unknown project hook' ;;
+  esac
+  export IFRL_CI_ROOT=$root IFRL_BAZEL_RECEIPT=$scratch/completed
+  if [[ -n $auth ]]; then export BUILDBUDDY_AUTH_RC=$auth; fi
+  ${prefix[@]+"${prefix[@]}"} bash -euo pipefail "$2"
+  grep -Eq "$expected" "$IFRL_BAZEL_RECEIPT" || die 'hook did not complete its Bazel invocation'
+  exit 0
+fi
+
+startup=()
+while [[ ${1:-} == --* ]]; do
+  case $1 in
+    --batch|--host_jvm_args=*|--output_base=*|--output_user_root=*|--max_idle_secs=*) startup+=("$1") ;;
+    *) die 'unexpected startup flag' ;;
+  esac
+  shift
+done
+command=${1:-}
+case "$command" in
+  build|test|coverage) shift ;;
+  *) die 'usage: ifrl-bazel [startup flags] build|test|coverage [options] targets...' ;;
+esac
+targets=false
+for arg in "$@"; do
+  case "$arg" in
+    --nobuild|--build=false|--build=0|--config=buildbuddy*|--remote_header*|--bes_header*|--remote_cache=*|--remote_executor=*|--bes_backend=*|--remote_grpc_log=*|--execution_log_*=*|--profile=*|--announce_rc*)
+      die 'caller attempted to override a managed Bazel option' ;;
+    --target_pattern_file=*|--target_query=*) targets=true ;;
+    -*) ;;
+    *) targets=true ;;
+  esac
+done
+[[ $targets == true ]] || die 'expected at least one Bazel target'
+
+flags=()
+if [[ -n $auth ]]; then
+  image=${IFRL_BUILDBUDDY_IMAGE:-ghcr.io/heartpunk/ifrl-buildbuddy-worker@sha256:5e8c35447874a7736ac3d60631fd9ec8a207df471e734f90d7035112f7c76176}
+  [[ $image =~ ^[a-z0-9._:/-]+@sha256:[0-9a-f]{64}$ ]] || die 'worker image requires an immutable digest'
+  profile=$root/bazel/buildbuddy.bazelrc
+  # IFRL's own workspace already imports this exact file.
+  if [[ ! .bazelrc -ef "$root/.bazelrc" ]]; then startup+=("--bazelrc=$profile"); fi
+  if [[ $auth == "${HOME:-}/.bazelrc" ]]; then startup+=(--nohome_rc); fi
+  startup+=("--bazelrc=$auth")
+  flags+=(--config=buildbuddy "--remote_default_exec_properties=container-image=docker://$image"
+    "--remote_grpc_log=$scratch/bazel-remote-grpc.log"
+    "--execution_log_compact_file=$scratch/execution_log.binpb.zst"
+    "--profile=$scratch/ifrl-profile.json.gz")
+  case ${IFRL_BUILDBUDDY_CHUNKING:-false} in
+    true) flags+=(--config=buildbuddy-chunking) ;;
+    false) ;;
+    *) die 'expected IFRL_BUILDBUDDY_CHUNKING=true or false' ;;
+  esac
+  echo 'ifrl-bazel: BuildBuddy remote execution'
+else
+  # Keep the ordinary caller rc (toolchains, architecture, repo_env) intact.
+  flags+=(--remote_executor= --remote_cache= --bes_backend=)
+  echo 'ifrl-bazel: local execution'
+fi
+if [[ $command == test || $command == coverage ]]; then
+  flags+=(--strategy=RunfilesTree=local --test_output=errors)
+fi
+${prefix[@]+"${prefix[@]}"} bazel ${startup[@]+"${startup[@]}"} "$command" "${flags[@]}" "$@"
+if [[ -n ${IFRL_BAZEL_RECEIPT:-} ]]; then
+  printf '%s\n' "$command" >> "$IFRL_BAZEL_RECEIPT"
+fi

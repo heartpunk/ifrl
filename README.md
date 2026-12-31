@@ -29,18 +29,56 @@ so the suite can perform a later, focused unification and validation pass.
 
 IFRL publishes a shared Nix worker image with the pinned Lean and Angr
 toolchains. The [image workflow](.github/workflows/buildbuddy-worker.yml)
-reports the immutable GHCR digest. Put BuildBuddy credentials in your local
-`~/.bazelrc`. IFRL loads the shared profile automatically. Other repositories
-can import `bazel/buildbuddy.bazelrc` and use the same image digest.
+reports the immutable GHCR digest. Use the same launcher in developer shells
+and CI. Keep the existing `build:buildbuddy` remote and BES headers in a
+private local Bazel RC. Point `BUILDBUDDY_AUTH_RC` at that file. A caller
+without a credential runs locally by default.
 
 ```sh
-bazel build --config=buildbuddy \
-  --remote_default_exec_properties="container-image=docker://$IFRL_BUILDBUDDY_IMAGE" \
-  //bazel/lean/aesop:aesop
+export BUILDBUDDY_AUTH_RC="$HOME/.bazelrc"
+bash ci/bazel.sh --nix-shell .#default test //bazel/native_smoke:link_test
+nix develop --command python3 tests/buildbuddy_probe.py --remote
 ```
 
-Set `IFRL_BUILDBUDDY_IMAGE` to the `ghcr.io/heartpunk/ifrl-buildbuddy-worker@sha256:…`
-value reported by the workflow.
+Use `IFRL_BUILDBUDDY_IMAGE` to select a different worker by digest. The
+launcher supplies cache compression and per-invocation gRPC, execution and
+JSON profile paths. These files may contain sensitive data. They are kept in
+a private temporary directory and removed on exit. The probe verifies the
+effective flags and endpoints. Its remote mode requires one real uncached
+action and a remote cache hit in a fresh output base. Chunking stays off
+unless `IFRL_BUILDBUDDY_CHUNKING=true`. Confirm both the pinned Bazel client's
+support and the server's capabilities before opting in.
+
+## Reusable checks
+
+Pin the called workflow and `baseline-ref` to the same full IFRL commit.
+Run on `pull_request`, `merge_group` and pushes to main without path filters.
+Use `suite-baselines.yml` for mixed projects or call `lean-baseline.yml` and
+`python-baseline.yml` directly. Keep `actions-audit.yml` for direct callers.
+Pass only the named `BUILDBUDDY_API_KEY` secret for remote execution.
+
+- Enable bazel on the Lean workflow or suite. The project hook `.ci/lean.sh`
+  calls `bash "$IFRL_CI_ROOT/ci/bazel.sh" test` with its own targets and
+  platform options. Install `nix/bazel-ci.nix` alongside the caller's pinned
+  Bazel for the equivalent `ifrl-bazel` command.
+- Enable `python-bazel` on the suite or bazel on the Python workflow. Declare
+  `ci_coverage_runtime` as in `MODULE.bazel` and provide `IFRL_NIX_PYTHON_ROOT`
+  pointing at a Linux x86-64 Nix Python 3.12 environment with coverage.py.
+  The `.ci/python-coverage.sh` hook calls `ci/bazel-coverage.sh` from the
+  pinned IFRL checkout. Select source targets with `--instrumentation_filter`.
+  The Python gate requires independent lint and coverage to finish. Scheduled
+  mutation testing retains its own budget and reports.
+- Set `IFRL_BUILDBUDDY_MODE` to remote to require a credential on trusted
+  events or local to disable remote execution. The default auto uses a
+  credential when available. `require-buildbuddy` makes remote execution
+  mandatory in auto for trusted Lean builds. `local-only` (`python-local-only`
+  in the suite for Python) withholds credentials on incompatible platforms.
+  Forks, Dependabot and merge groups always follow the local path.
+
+When retaining a legacy check name, make its final job run with `always()`
+and explicitly require both success and `verified=true` from each called
+baseline. Confirm exact GitHub check identities and results on a hosted
+run before changing branch policy.
 
 ## Shared Angr runtime
 

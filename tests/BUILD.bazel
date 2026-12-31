@@ -1,0 +1,14 @@
+load("@rules_python//python:defs.bzl", "py_test")
+
+# Exercise the Nix Angr environment selected by the coverage toolchain.
+[
+    py_test(
+        name = src[:-3],
+        srcs = [src],
+        main = src,
+    )
+    for src in glob(
+        ["angr_*.py"],
+        allow_empty = False,
+    )
+]

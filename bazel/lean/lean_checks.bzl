@@ -39,6 +39,8 @@ def _runfile_path(ctx, file):
     return ctx.workspace_name + "/" + file.short_path
 
 def _runtime_files(ctx):
+    if ctx.attr.artifacts and [target.label for target in ctx.attr.artifacts] != [Label("@ifrl_lean_artifacts//:artifacts")]:
+        fail("Only the pinned IFRL artifacts or an empty list for Std-only targets are supported")
     files = {}
     priorities = {}
     for dep in ctx.attr.deps:
@@ -49,7 +51,7 @@ def _runtime_files(ctx):
             if priority > current:
                 files[path] = file
                 priorities[path] = priority
-    for file in ctx.files._cache:
+    for file in ctx.files.artifacts:
         relative = file.path.split("/lib/", 1)[1].split("/", 1)[1]
         path = "imports/" + relative
         if path not in files:
@@ -87,7 +89,8 @@ _attrs = {
     "data": attr.label_list(allow_files = True),
     "check_args": attr.string_list(),
     "forbid_sorry_axiom": attr.bool(),
-    "_cache": attr.label(default = Label("@ifrl_lean_artifacts//:artifacts")),
+    # Std-only tests can pass artifacts = [] without fetching Mathlib.
+    "artifacts": attr.label_list(default = [Label("@ifrl_lean_artifacts//:artifacts")]),
     "_template": attr.label(default = Label("//bazel/lean:lean_check.sh"), allow_single_file = True),
 }
 
@@ -124,7 +127,7 @@ _lean_export_runner = rule(
     attrs = {
         "roots": attr.label_list(allow_files = [".lean"]),
         "deps": _attrs["deps"],
-        "_cache": _attrs["_cache"],
+        "artifacts": _attrs["artifacts"],
     },
 )
 
