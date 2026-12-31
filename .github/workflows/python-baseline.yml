@@ -5,6 +5,9 @@ on:
       baseline-ref:
         required: true
         type: string
+      prepared-shell:
+        description: Verified shell store path from the suite preparation job
+        type: string
       nix-shell:
         description: Flake shell in the caller repository providing the test and mutation Python environment
         required: true
@@ -17,6 +20,7 @@ on:
         type: string
 permissions:
   contents: read
+  id-token: write
 defaults:
   run:
     shell: bash
@@ -25,6 +29,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: ${{ inputs.mutation && 360 || 90 }}
     env:
+      NIX_SHELL: ${{ inputs.prepared-shell || inputs.nix-shell }}
       IFRL_LINT_BASE_SHA: ${{ inputs.lint-base-sha }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -36,13 +41,28 @@ jobs:
           ref: ${{ inputs.baseline-ref }}
           path: .ifrl-ci
           persist-credentials: false
+      - uses: tailscale/github-action@064b10558093f38325e838ddea35486bdc6b1d5c # v4
+        id: cache-network
+        if: inputs.prepared-shell != '' || (vars.ATTIC_URL != '' && github.event.pull_request && github.event.pull_request.head.repo.full_name != github.repository)
+        continue-on-error: ${{ github.event.pull_request && github.event.pull_request.head.repo.full_name != github.repository || false }}
+        with:
+          oauth-client-id: ${{ vars.ATTIC_TS_CLIENT_ID }}
+          audience: ${{ vars.ATTIC_TS_AUDIENCE }}
+          tags: tag:github-attic-ci
       - uses: cachix/install-nix-action@3dc140bfc76c49fbd4dd958429132e3746bcb086 # v31
         with:
           github_access_token: ${{ github.token }}
           extra_nix_config: |
+            extra-substituters = ${{ steps.cache-network.outcome == 'success' && vars.ATTIC_URL || '' }}
+            extra-trusted-public-keys = ${{ vars.ATTIC_PUBLIC_KEY }}
             accept-flake-config = true
             max-jobs = 2
             cores = 2
+      - name: Fetch the verified shell
+        if: inputs.prepared-shell != ''
+        env:
+          SHELL_PATH: ${{ inputs.prepared-shell }}
+        run: nix-store --option require-sigs true --realise "$SHELL_PATH" >/dev/null
       - uses: cachix/cachix-action@38b082610b782e7e93e209c35fd730d399dee866 # v17
         with:
           name: ifrl
@@ -56,9 +76,9 @@ jobs:
           git rev-parse HEAD > ci-reports/revision.txt
           git -C .ifrl-ci rev-parse HEAD > ci-reports/baseline-revision.txt
       - uses: ./.ifrl-ci/.github/actions/fleet-cache-read
-        if: vars.ATTIC_CI_ENABLED == 'true' && startsWith(vars.ATTIC_READ_URL, 'https://')
+        if: vars.ATTIC_CI_ENABLED == 'true' && startsWith(vars.ATTIC_URL, 'https://')
         with:
-          read-url: ${{ vars.ATTIC_READ_URL }}
+          read-url: ${{ vars.ATTIC_URL }}
           public-key: ${{ vars.ATTIC_PUBLIC_KEY }}
           required-installable: ${{ github.repository == 'heartpunk/ifrl' && '.#angr-python' || '' }}
       - name: Restore mutation progress for this source and baseline
@@ -73,22 +93,22 @@ jobs:
         id: prepare
         run: |
           if test -f .ci/python-prepare.sh; then
-            nix develop '${{ inputs.nix-shell }}' --no-write-lock-file --command bash .ci/python-prepare.sh
+            nix develop "$NIX_SHELL" --no-write-lock-file --command bash .ci/python-prepare.sh
           fi
       - name: Lint Python
         if: ${{ !inputs.mutation }}
-        run: nix develop '${{ inputs.nix-shell }}' --no-write-lock-file --command python3 .ifrl-ci/ci/python.py lint
+        run: nix develop "$NIX_SHELL" --no-write-lock-file --command python3 .ifrl-ci/ci/python.py lint
       - name: Run existing tests with branch and subprocess coverage
         if: ${{ !cancelled() && !inputs.mutation && steps.prepare.outcome == 'success' }}
         run: |
           if test -f .ci/python-coverage.sh; then
-            nix develop '${{ inputs.nix-shell }}' --no-write-lock-file --command bash .ci/python-coverage.sh
+            nix develop "$NIX_SHELL" --no-write-lock-file --command bash .ci/python-coverage.sh
           else
-            nix develop '${{ inputs.nix-shell }}' --no-write-lock-file --command python3 .ifrl-ci/ci/python.py coverage
+            nix develop "$NIX_SHELL" --no-write-lock-file --command python3 .ifrl-ci/ci/python.py coverage
           fi
       - name: Attempt exhaustive mutation testing within the daily budget
         if: inputs.mutation
-        run: nix develop '${{ inputs.nix-shell }}' --no-write-lock-file --command python3 .ifrl-ci/ci/python.py mutation
+        run: nix develop "$NIX_SHELL" --no-write-lock-file --command python3 .ifrl-ci/ci/python.py mutation
       - name: Save mutation progress
         if: ${{ !cancelled() && inputs.mutation }}
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0

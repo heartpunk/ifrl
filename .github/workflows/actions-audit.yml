@@ -28,9 +28,9 @@ jobs:
         with:
           github_access_token: ${{ github.token }}
       - uses: ./.ifrl-audit/.github/actions/fleet-cache-read
-        if: vars.ATTIC_CI_ENABLED == 'true' && startsWith(vars.ATTIC_READ_URL, 'https://')
+        if: vars.ATTIC_CI_ENABLED == 'true' && startsWith(vars.ATTIC_URL, 'https://')
         with:
-          read-url: ${{ vars.ATTIC_READ_URL }}
+          read-url: ${{ vars.ATTIC_URL }}
           public-key: ${{ vars.ATTIC_PUBLIC_KEY }}
       - name: Audit workflow syntax and shell commands
         run: |
