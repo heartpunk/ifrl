@@ -31,6 +31,8 @@ jobs:
       - uses: cachix/cachix-action@38b082610b782e7e93e209c35fd730d399dee866 # v17
         with:
           name: ifrl
+          # Reuse the signed Angr environment already read by the Python baseline.
+          extraPullNames: wruh
           skipPush: true
       - name: Use HTTPS for public GitHub flake inputs
         run: |
@@ -41,9 +43,8 @@ jobs:
         with:
           client-id: ${{ (github.event_name == 'push' && github.ref == 'refs/heads/main') && vars.ATTIC_TS_CLIENT_ID || '' }}
           audience: ${{ (github.event_name == 'push' && github.ref == 'refs/heads/main') && vars.ATTIC_TS_AUDIENCE || '' }}
-          cache-url: ${{ vars.ATTIC_FLEET_URL }}
+          cache-url: ${{ vars.ATTIC_URL }}
           read-url: ${{ vars.ATTIC_READ_URL }}
-          fleet-public-key: ${{ vars.ATTIC_FLEET_PUBLIC_KEY }}
           public-key: ${{ vars.ATTIC_PUBLIC_KEY }}
           required-installable: .#angr-python
           required-installables: |
@@ -102,7 +103,5 @@ jobs:
         if: github.repository == 'heartpunk/ifrl' && github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.ATTIC_CI_ENABLED == 'true'
         with:
           roots-directory: ${{ runner.temp }}/fleet-roots
-          cache-url: ${{ vars.ATTIC_FLEET_URL }}
-          attic-token: ${{ secrets.ATTIC_FLEET_PUSH_TOKEN }}
-          cachix-name: ifrl
-          cachix-token: ${{ secrets.CACHIX_AUTH_TOKEN }}
+          cache-url: ${{ vars.ATTIC_URL }}
+          attic-token: ${{ secrets.ATTIC_PUSH_TOKEN }}

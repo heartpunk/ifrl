@@ -58,12 +58,12 @@ runs:
         ATTIC_PUSH_TOKEN: ${{ inputs.attic-token }}
       run: |
         if [[ -z "$ATTIC_PUSH_TOKEN" ]]; then
-          echo '::error::Configure the repository ATTIC_FLEET_PUSH_TOKEN before enabling fleet publication.'
+          echo '::error::Configure the repository ATTIC_PUSH_TOKEN before enabling fleet publication.'
           exit 1
         fi
         FLEET_URL=${FLEET_URL%/}
-        if [[ ! "$FLEET_URL" =~ ^(http://[A-Za-z0-9.-]+[.]ts[.]net|https://[A-Za-z0-9.-]+)(:[0-9]+)?/fleet$ ]]; then
-          echo '::error::Configure ATTIC_FLEET_URL with a credential-free Tailnet HTTP or HTTPS URL ending in /fleet.'
+        if [[ ! "$FLEET_URL" =~ ^(http://[A-Za-z0-9.-]+[.]ts[.]net|https://[A-Za-z0-9.-]+)(:[0-9]+)?/cache$ ]]; then
+          echo '::error::Configure ATTIC_URL with a credential-free Tailnet HTTP or HTTPS URL ending in /cache.'
           exit 1
         fi
         umask 077
@@ -72,12 +72,12 @@ runs:
         export XDG_CONFIG_HOME="$config_dir"
         mkdir "$config_dir/attic"
         printf '%s\n' "$ATTIC_PUSH_TOKEN" > "$config_dir/attic/token"
-        printf '[servers.fleet]\nendpoint = "%s/"\ntoken-file = "token"\n' "${FLEET_URL%/fleet}" \
+        printf '[servers.fleet]\nendpoint = "%s/"\ntoken-file = "token"\n' "${FLEET_URL%/cache}" \
           > "$config_dir/attic/config.toml"
         (
           cd "$config_dir/attic"
           unset ATTIC_PUSH_TOKEN
-          "$RUNNER_TEMP/fleet-attic-client/bin/attic" push fleet:fleet --stdin < "$RUNNER_TEMP/fleet-publish-roots.txt"
+          "$RUNNER_TEMP/fleet-attic-client/bin/attic" push fleet:cache --stdin < "$RUNNER_TEMP/fleet-publish-roots.txt"
         )
     - name: Mirror to Cachix
       if: inputs.cachix-name != ''
