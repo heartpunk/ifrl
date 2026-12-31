@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import shlex
 import shutil
 import signal
@@ -47,6 +48,31 @@ def files_for(paths):
         and any(path == prefix or path.startswith(prefix.rstrip("/") + "/") for prefix in paths)
         and not Path(path).name.startswith("test_") and not path.endswith("_test.py")
     )
+
+
+def lint_files(paths, base_sha):
+    """Select tracked Python paths without splitting Git's quoted filenames."""
+    event = os.getenv("GITHUB_EVENT_NAME")
+    if (event == "workflow_dispatch" and not base_sha) or (
+        event == "push" and base_sha == "0" * 40
+    ):
+        command = ["git", "ls-files", "-z", "--", *paths]
+    else:
+        if not re.fullmatch(r"[0-9a-f]{40}", base_sha) or base_sha == "0" * 40:
+            raise ValueError("lint requires a valid event base SHA")
+        head_sha = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+        if base_sha == head_sha:
+            raise ValueError("IFRL_LINT_BASE_SHA must differ from HEAD")
+        subprocess.run(
+            ["git", "fetch", "--no-tags", "--depth=1", "origin", base_sha],
+            check=True,
+        )
+        command = [
+            "git", "diff", "--name-only", "-z", "--diff-filter=ACMR",
+            base_sha, "HEAD", "--", *paths,
+        ]
+    entries = subprocess.check_output(command).split(b"\0")
+    return sorted(os.fsdecode(path) for path in entries if path.endswith(b".py"))
 
 
 def configure_mutation_engine():
@@ -278,23 +304,7 @@ def main():
         return 0
     if args.mode == "lint":
         base_sha = os.getenv("IFRL_LINT_BASE_SHA", "").strip()
-        if not base_sha:
-            raise ValueError("IFRL_LINT_BASE_SHA is required for lint mode")
-        head_sha = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
-        if base_sha == head_sha:
-            raise ValueError("IFRL_LINT_BASE_SHA must differ from HEAD")
-        subprocess.run(
-            ["git", "fetch", "--no-tags", "--depth=1", "origin", base_sha],
-            check=True,
-        )
-        changed = subprocess.check_output(
-            [
-                "git", "diff", "--name-only", "--diff-filter=ACMR",
-                base_sha, "HEAD", "--", *config["sources"],
-            ],
-            text=True,
-        ).splitlines()
-        changed = sorted(path for path in changed if path.endswith(".py"))
+        changed = lint_files(config.get("lint_sources", config["sources"]), base_sha)
         if not changed:
             (report / "ruff.txt").write_text("No changed Python source files.\n")
             write_json(report / "status.json", {
@@ -302,7 +312,7 @@ def main():
             })
             print("No changed Python source files.")
             return 0
-        command = ["ruff", "check", "--isolated", *changed]
+        command = ["ruff", "check", "--isolated", "--", *changed]
         code = run(command, report / "ruff.txt")
         write_json(report / "status.json", {
             "base_sha": base_sha, "changed_python_files": changed,

@@ -1,4 +1,15 @@
-load("@rules_python//python:defs.bzl", "py_test")
+load("@rules_python//python:defs.bzl", "py_library", "py_test")
+
+py_library(
+    name = "coverage_child",
+    srcs = ["coverage_child.py"],
+)
+
+py_test(
+    name = "coverage_child_test",
+    srcs = ["coverage_child_test.py"],
+    deps = [":coverage_child"],
+)
 
 # Exercise the Nix Angr environment selected by the coverage toolchain.
 [

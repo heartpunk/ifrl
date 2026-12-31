@@ -47,7 +47,9 @@ a private temporary directory and removed on exit. The probe verifies the
 effective flags and endpoints. Its remote mode requires one real uncached
 action and a remote cache hit in a fresh output base. Chunking stays off
 unless `IFRL_BUILDBUDDY_CHUNKING=true`. Confirm both the pinned Bazel client's
-support and the server's capabilities before opting in.
+support and the server's capabilities before opting in. Run the remote
+probe with `IFRL_BUILDBUDDY_CHUNKING=true` to upload a fresh 5 MiB input
+and require successful SpliceBlob and SplitBlob RPCs. Only counts are printed.
 
 ## Reusable checks
 
@@ -71,9 +73,15 @@ Pass only the named `BUILDBUDDY_API_KEY` secret for remote execution.
 - Set `IFRL_BUILDBUDDY_MODE` to remote to require a credential on trusted
   events or local to disable remote execution. The default auto uses a
   credential when available. `require-buildbuddy` makes remote execution
-  mandatory in auto for trusted Lean builds. `local-only` (`python-local-only`
+  mandatory for trusted Lean builds. `local-only` (`python-local-only`
   in the suite for Python) withholds credentials on incompatible platforms.
   Forks, Dependabot and merge groups always follow the local path.
+
+Every opted-in hook must complete a nonempty Bazel build or test set. The
+launcher checks the private event stream from every invocation, including
+cached test summaries, then removes the streams. A Python hook must include
+coverage even when it also tests uninstrumented targets. Python lint uses
+`lint_sources` from `.ci/python.json` when provided, otherwise `sources`.
 
 When retaining a legacy check name, make its final job run with `always()`
 and explicitly require both success and `verified=true` from each called

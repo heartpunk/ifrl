@@ -40,6 +40,20 @@ if "coverage" in args and "LCOV" in os.environ:
     report = Path("output/_coverage/_coverage_report.dat")
     report.parent.mkdir(parents=True, exist_ok=True)
     report.write_text(os.environ["LCOV"])
+for arg in args:
+    if arg.startswith("--build_event_json_file="):
+        path = Path(arg.split("=", 1)[1])
+        events = []
+        if "EMPTY_GRAPH" not in os.environ:
+            if "build" in args:
+                events.append({"id": {"targetCompleted": {"label": "//:fixture"}},
+                               "completed": {"success": True}})
+            else:
+                events.append({"id": {"testSummary": {"label": "//:fixture"}},
+                               "testSummary": {"overallStatus": os.getenv("TEST_RESULT", "PASSED")}})
+        if "UNFINISHED" not in os.environ:
+            events.append({"finished": {"exitCode": {"name": "SUCCESS"}}})
+        path.write_text("".join(json.dumps(event) + "\n" for event in events))
 with open("calls", "a") as out:
     print(json.dumps(args), file=out)
 sys.exit(int(os.environ.get("STATUS", 0)))
@@ -103,6 +117,7 @@ class Launcher(unittest.TestCase):
     def test_key_required_for_trusted_remote(self):
         self.event("pull_request")
         self.invoke("//:target", script="bazel-lean.sh", TRUSTED_BUILD="true", status=2)
+        self.invoke("test", "//:target", TRUSTED_BUILD="true", IFRL_BUILDBUDDY_MODE="local", status=2)
         self.event("push")
         self.invoke("build", "//:target", IFRL_BUILDBUDDY_MODE="remote", status=2)
         self.assertFalse((self.work / "calls").exists())
@@ -179,6 +194,34 @@ class Launcher(unittest.TestCase):
         self.invoke("hook", ".ci/native.sh", BUILDBUDDY_API_KEY=KEY)
         self.assertIn("--config=buildbuddy", self.last())
 
+    def test_hook_requires_nonempty_completed_events(self):
+        for command in ("build", "test", "coverage"):
+            hook = ".ci/python-coverage.sh" if command == "coverage" else ".ci/lean.sh"
+            run = f'bash "$IFRL_CI_ROOT/ci/bazel.sh" {command} //:target\n'
+            path = self.work / hook
+            path.write_text(run)
+            self.invoke("hook", hook)
+            self.invoke("hook", hook, EMPTY_GRAPH="1", status=2)
+            self.invoke("hook", hook, UNFINISHED="1", status=2)
+            if command != "build":
+                self.invoke("hook", hook, TEST_RESULT="NO_STATUS", status=2)
+            path.write_text("STATUS=1 " + run.rstrip() + " || true\n" + run)
+            self.invoke("hook", hook, status=2)
+            path.write_text(run.rstrip() + " &\n" + run + "wait\n")
+            self.invoke("hook", hook)
+
+    def test_mixed_python_checks_still_require_coverage(self):
+        hook = ".ci/python-coverage.sh"
+        path = self.work / hook
+        tests = 'bash "$IFRL_CI_ROOT/ci/bazel.sh" test //:cli\n'
+        coverage = 'bash "$IFRL_CI_ROOT/ci/bazel.sh" coverage //:unit\n'
+        path.write_text(tests)
+        self.invoke("hook", hook, status=2)
+        path.write_text(tests + coverage)
+        self.invoke("hook", hook)
+        path.write_text("TEST_RESULT=FAILED " + tests + coverage)
+        self.invoke("hook", hook, status=2)
+
     def test_direct_pin_mismatch(self):
         sha, other = "a" * 40, "b" * 40
         for module, nix, valid in [(sha, sha, True), (sha, other, False), (other, sha, False)]:
@@ -196,6 +239,47 @@ class Launcher(unittest.TestCase):
                 cwd=self.work, env=self.env, capture_output=True, check=False,
             )
             self.assertEqual(result.returncode == 0, valid, result.stderr)
+
+    def test_lint_tracks_unusual_paths_and_validates_bases(self):
+        (self.work / ".ci/python.json").write_text(json.dumps({
+            "sources": ["src"], "lint_sources": ["src", "tests"],
+        }))
+        git = self.work / "git"
+        git.write_text(r"""#!/usr/bin/env bash
+set -euo pipefail
+case $1 in
+  rev-parse) printf '%040d\n' 1 ;;
+  fetch) [[ $5 == "$IFRL_LINT_BASE_SHA" ]] ;;
+  ls-files|diff)
+    echo "$1" > selection
+    [[ " $* " == *' -z '* && " $*" == *' -- src tests' ]]
+    printf 'src/two\nlines.py\0tests/test_λ.py\0src/data.txt\0' ;;
+  *) exit 1 ;;
+esac
+""")
+        git.chmod(0o700)
+        ruff = self.work / "ruff"
+        ruff.write_text(r"""#!/usr/bin/env bash
+set -euo pipefail
+[[ $1 == check && $2 == --isolated && $3 == -- && $# == 5 ]]
+[[ $4 == $'src/two\nlines.py' && $5 == 'tests/test_λ.py' ]]
+""")
+        ruff.chmod(0o700)
+        for event, base, selection in (
+            ("workflow_dispatch", "", "ls-files"),
+            ("push", "0" * 40, "ls-files"),
+            ("merge_group", "a" * 40, "diff"),
+            ("pull_request", "", None),
+            ("merge_group", "0" * 40, None),
+        ):
+            result = subprocess.run(
+                ["python3", str(ROOT / "ci/python.py"), "lint"], cwd=self.work,
+                env={**self.env, "GITHUB_EVENT_NAME": event, "IFRL_LINT_BASE_SHA": base},
+                check=False, capture_output=True,
+            )
+            self.assertEqual(result.returncode == 0, selection is not None, result.stderr)
+            if selection is not None:
+                self.assertEqual((self.work / "selection").read_text().strip(), selection)
 
     def test_coverage_requires_fresh_data(self):
         hook = self.work / ".ci/python-coverage.sh"

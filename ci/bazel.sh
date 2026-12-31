@@ -10,8 +10,7 @@ auth=${BUILDBUDDY_AUTH_RC:-}
 unset BUILDBUDDY_API_KEY BUILDBUDDY_AUTH_RC
 mode=${IFRL_BUILDBUDDY_MODE:-auto}
 case "$mode" in
-  auto) if [[ ${TRUSTED_BUILD:-false} == true ]]; then mode=remote; fi ;;
-  remote|local) ;;
+  auto|remote|local) ;;
   *) die 'expected IFRL_BUILDBUDDY_MODE=auto, local or remote' ;;
 esac
 
@@ -34,7 +33,12 @@ trusted_event() {
       return 1
     }
 }
-if [[ ${GITHUB_ACTIONS:-} == true ]] && ! trusted_event; then mode=local; fi
+if [[ ${GITHUB_ACTIONS:-} == true ]] && ! trusted_event; then
+  mode=local
+elif [[ ${TRUSTED_BUILD:-false} == true ]]; then
+  [[ $mode != local ]] || die 'required remote execution conflicts with local mode'
+  mode=remote
+fi
 if [[ $mode == local ]]; then
   key='' auth=''
 elif [[ -z $key && -z $auth && $mode == remote ]]; then
@@ -68,14 +72,14 @@ fi
 # A successful no-op project hook must not satisfy an opted-in baseline.
 if [[ ${1:-} == hook ]]; then
   case ${2:-} in
-    .ci/lean.sh|.ci/native.sh) expected='^(build|test)$' ;;
-    .ci/python-coverage.sh) expected='^coverage$' ;;
+    .ci/lean.sh|.ci/native.sh|.ci/python-coverage.sh) ;;
     *) die 'unknown project hook' ;;
   esac
   export IFRL_CI_ROOT=$root IFRL_BAZEL_RECEIPT=$scratch/completed
+  mkdir "$IFRL_BAZEL_RECEIPT"
   if [[ -n $auth ]]; then export BUILDBUDDY_AUTH_RC=$auth; fi
   ${prefix[@]+"${prefix[@]}"} bash -euo pipefail "$2"
-  grep -Eq "$expected" "$IFRL_BAZEL_RECEIPT" || die 'hook did not complete its Bazel invocation'
+  python3 -I "$root/ci/bazel_receipt.py" "$IFRL_BAZEL_RECEIPT" "$2" || die 'incomplete project hook'
   exit 0
 fi
 
@@ -97,6 +101,8 @@ for arg in "$@"; do
   case "$arg" in
     --nobuild|--build=false|--build=0|--config=buildbuddy*|--remote_header*|--bes_header*|--remote_cache=*|--remote_executor=*|--bes_backend=*|--remote_grpc_log=*|--execution_log_*=*|--profile=*|--announce_rc*)
       die 'caller attempted to override a managed Bazel option' ;;
+    --build_event_json_file*)
+      [[ -z ${IFRL_BAZEL_RECEIPT:-} ]] || die 'the baseline owns its private Bazel event stream' ;;
     --target_pattern_file=*|--target_query=*) targets=true ;;
     -*) ;;
     *) targets=true ;;
@@ -131,7 +137,13 @@ fi
 if [[ $command == test || $command == coverage ]]; then
   flags+=(--strategy=RunfilesTree=local --test_output=errors)
 fi
+if [[ -n ${IFRL_BAZEL_RECEIPT:-} ]]; then
+  # One stream per call. A failure swallowed by a hook leaves an unfinished
+  # stream and still fails the gate, even if another invocation succeeded.
+  events=$(mktemp "$IFRL_BAZEL_RECEIPT/$command.XXXXXXXX")
+  flags+=("--build_event_json_file=$events")
+fi
 ${prefix[@]+"${prefix[@]}"} bazel ${startup[@]+"${startup[@]}"} "$command" "${flags[@]}" "$@"
 if [[ -n ${IFRL_BAZEL_RECEIPT:-} ]]; then
-  printf '%s\n' "$command" >> "$IFRL_BAZEL_RECEIPT"
+  mv "$events" "$events.done"
 fi

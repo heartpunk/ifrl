@@ -6,10 +6,36 @@ import os
 import secrets
 import shutil
 import subprocess
+import sys
 import tempfile
 from pathlib import Path
 
 LAUNCHER = Path(__file__).resolve().parents[1] / "ci" / "bazel.sh"
+
+
+def rpc_counts(path):
+    """Count only successful CAS methods. Never print RPC metadata or bodies."""
+    from google.protobuf import descriptor_pb2, descriptor_pool, message_factory, proto
+
+    # Bazel's remote_execution_log.proto and google/rpc/status.proto. Decode
+    # just the required fields of the length-delimited LogEntry messages.
+    schema = descriptor_pb2.FileDescriptorProto(name="probe.proto", syntax="proto3")
+    field = descriptor_pb2.FieldDescriptorProto
+    status = schema.message_type.add(name="Status")
+    status.field.add(name="code", number=1, type=field.TYPE_INT32)
+    entry = schema.message_type.add(name="LogEntry")
+    entry.field.add(name="status", number=2, type=field.TYPE_MESSAGE, type_name=".Status")
+    entry.field.add(name="method_name", number=3, type=field.TYPE_STRING)
+    descriptor = descriptor_pool.DescriptorPool().Add(schema)
+    log_entry = message_factory.GetMessageClass(descriptor.message_types_by_name["LogEntry"])
+    counts = {"SplitBlob": 0, "SpliceBlob": 0}
+    service = "build.bazel.remote.execution.v2.ContentAddressableStorage/"
+    with path.open("rb") as records:
+        while message := proto.parse_length_prefixed(log_entry, records):
+            method = message.method_name.removeprefix(service)
+            if method in counts and message.HasField("status") and message.status.code == 0:
+                counts[method] += 1
+    return counts
 
 
 def evidence(path, remote, chunking):
@@ -61,7 +87,21 @@ def probe(work, remote):
     environment["RUNNER_TEMP"] = str(work)
     chunking = environment.get("IFRL_BUILDBUDDY_CHUNKING") == "true"
     shell = "/bin/bash" if remote else (shutil.which("bash") or "/bin/bash")
-    if not remote:
+    payload = b""
+    if remote and chunking:
+        # Exceed Bazel 9.2's largest possible FastCDC threshold. A unique
+        # input forces an upload and a distinct output requires a download.
+        payload = os.urandom(5 * 1024 * 1024)
+        environment["PROBE_SCRIPT"] = str(Path(__file__).resolve())
+        environment["PROBE_PYTHON"] = sys.executable
+        environment["PROBE_SUMMARY"] = str(work / "counts.json")
+        shim = (
+            '#!/bin/sh\nset -eu\n"$PROBE_BAZEL" "$@"\n'
+            'for arg; do case "$arg" in --remote_grpc_log=*)\n'
+            '  exec "$PROBE_PYTHON" -I "$PROBE_SCRIPT" --rpc-summary "${arg#*=}" > "$PROBE_SUMMARY";;\n'
+            'esac; done\nexit 1\n'
+        )
+    elif not remote:
         # Exercise the real profile and command-line parser. Disable networking
         # to BuildBuddy at the last boundary, and never use real credentials.
         environment.pop("BUILDBUDDY_API_KEY", None)
@@ -69,18 +109,24 @@ def probe(work, remote):
         rc = work / "empty.bazelrc"
         rc.touch(mode=0o600)
         environment["BUILDBUDDY_AUTH_RC"] = str(rc)
-        environment["PROBE_BAZEL"] = shutil.which("bazel") or "/missing-bazel"
-        wrapper = work / "bazel"
-        wrapper.write_text(
+        shim = (
             '#!/bin/sh\nexec "$PROBE_BAZEL" --nohome_rc "$@" '
             '--remote_executor= --remote_cache= --bes_backend= --spawn_strategy=local\n'
         )
+    if not remote or chunking:
+        environment["PROBE_BAZEL"] = shutil.which("bazel") or "/missing-bazel"
+        wrapper = work / "bazel"
+        wrapper.write_text(shim)
         wrapper.chmod(0o700)
         environment["PATH"] = str(work) + os.pathsep + environment["PATH"]
     nonce = secrets.token_hex(16)
     (work / "MODULE.bazel").write_text('module(name = "ifrl_probe")\n')
+    (work / "input").write_bytes(payload)
+    command = f"printf {nonce} >$@"
+    if payload:
+        command += " && cat $< >>$@"
     (work / "BUILD.bazel").write_text(
-        f'genrule(name = "probe", outs = ["verdict"], cmd = "printf {nonce} >$@")\n'
+        f'genrule(name = "probe", srcs = ["input"], outs = ["verdict"], cmd = "{command}")\n'
     )
     for step in (["cold", "warm"] if remote else ["profile"]):
         events = work / f"{step}.json"
@@ -90,10 +136,13 @@ def probe(work, remote):
             "--remote_accept_cached=" + ("true" if step == "warm" else "false"),
             f"--build_event_json_file={events}", "//:probe",
         ], env=environment, cwd=work, check=True)
-        if (work / "bazel-bin/verdict").read_text() != nonce:
+        if (work / "bazel-bin/verdict").read_bytes() != nonce.encode() + payload:
             raise SystemExit("wrong output from smoke action")
         runners = evidence(events, remote, chunking)
-        print(json.dumps({"step": step, "chunking": chunking, "runners": runners}), flush=True)
+        counts = json.loads((work / "counts.json").read_text()) if payload else {}
+        print(json.dumps({"step": step, "chunking": chunking, "runners": runners, "rpc": counts}), flush=True)
+        if payload and not counts["SpliceBlob" if step == "cold" else "SplitBlob"]:
+            raise SystemExit("chunking unverified on this server. Leave it disabled.")
         if step == "cold" and not runners.get("remote"):
             raise SystemExit("no uncached remote execution")
         if step == "warm" and (not runners.get("remote cache hit") or runners.get("remote")):
@@ -103,6 +152,10 @@ def probe(work, remote):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--remote", action="store_true", help="use an authorized BuildBuddy credential")
+    parser.add_argument("--rpc-summary", type=Path, help=argparse.SUPPRESS)
     args = parser.parse_args()
+    if args.rpc_summary:
+        print(json.dumps(rpc_counts(args.rpc_summary)))
+        raise SystemExit(0)
     with tempfile.TemporaryDirectory(prefix="ifrl-profile-") as directory:
         probe(Path(directory), args.remote)
