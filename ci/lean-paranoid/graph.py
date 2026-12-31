@@ -167,6 +167,7 @@ def prepare(project, repo, declaration, workspace, prefix):
     (workspace / "bazel/lean").mkdir(parents=True)
     for name in [
         "defs.bzl",
+        "native.bzl",
         "lean_checks.bzl",
         "replay.bzl",
         "ParanoidAudit.lean",
@@ -189,7 +190,11 @@ def prepare(project, repo, declaration, workspace, prefix):
             module.write(f'bazel_dep(name="{name}", version="1.0")\n')
             module.write(f'local_path_override(module_name="{name}", path="{name}")\n')
     tools = workspace / "ifrl_lean_tools"
-    (tools / "tools.bzl").write_text(f'LEAN = "{tools}/lean"\n')
+    # Replay compiles the recorded sources with the sandbox wrapper. It never
+    # opts into a caller's prebuilt FloatLib graph or native executable rules.
+    (tools / "tools.bzl").write_text(
+        f'LEAN = "{tools}/lean"\nFLOATLIB_PREBUILT_MATHLIB = False\n'
+    )
     # This workspace and its Bazel output base are unique to a single job. Only
     # third-party Mathlib cache directories are mounted into compiler actions.
     libraries = []

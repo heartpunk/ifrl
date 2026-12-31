@@ -74,6 +74,9 @@ jobs:
       - name: Test Lean import checking
         run: nix develop .#default --no-write-lock-file --command bash ci/lean-imports-smoke.sh
 
+      - name: Analyze the generated isolated replay graph
+        run: nix develop .#default --no-write-lock-file --command bash tests/replay_graph.sh
+
       - name: Build vendored Lean targets and test native linking
         env:
           BUILDBUDDY_API_KEY: ${{ env.ALLOW_BUILDBUDDY == 'true' && secrets.BUILDBUDDY_API_KEY || '' }}
