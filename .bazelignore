@@ -2,3 +2,4 @@ bazel/lean/batteries/module
 bazel/lean/aesop/module
 bazel/lean/floatlib/module
 bazel/lean/mathlib/module
+.ifrl-ci

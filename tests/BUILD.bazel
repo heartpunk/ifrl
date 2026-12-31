@@ -1,0 +1,35 @@
+load("@rules_python//python:defs.bzl", "py_library", "py_test")
+
+py_library(
+    name = "coverage_child",
+    srcs = ["coverage_child.py"],
+)
+
+py_library(
+    name = "ci_tools",
+    srcs = [
+        "buildbuddy_probe.py",
+        "test_bazel.py",
+    ],
+    precompile = "enabled",
+    precompile_source_retention = "keep_source",
+)
+
+py_test(
+    name = "coverage_child_test",
+    srcs = ["coverage_child_test.py"],
+    deps = [":coverage_child"],
+)
+
+# Exercise the Nix Angr environment selected by the coverage toolchain.
+[
+    py_test(
+        name = src[:-3],
+        srcs = [src],
+        main = src,
+    )
+    for src in glob(
+        ["angr_*.py"],
+        allow_empty = False,
+    )
+]

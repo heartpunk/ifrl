@@ -1,8 +1,13 @@
 # Shared lists of recorded compiler inputs from RewindVM run e7319c83128ddf33.
 # Each group contains labels used by the same set of FloatLib module actions.
 
+load("@ifrl//bazel/lean:defs.bzl", "FLOATLIB_PREBUILT_MATHLIB", "lean_prebuilt_modules")
+
 def mathlib_module_aliases(modules):
-    """Expose source-built Mathlib modules under FloatLib's recorded import labels."""
+    """Use the recorded source graph unless the caller requests the pinned cache."""
+    if FLOATLIB_PREBUILT_MATHLIB:
+        lean_prebuilt_modules(package_name = "mathlib", modules = modules)
+        return
     for module in modules:
         components = module.split(".")
         native.alias(

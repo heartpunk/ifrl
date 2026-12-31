@@ -1,6 +1,9 @@
 """Bazel actions for ordinary Lean module artifacts."""
 
-load("@ifrl_lean_tools//:tools.bzl", "LEAN")
+load("@ifrl_lean_tools//:tools.bzl", "LEAN", _prebuilt_mathlib = "FLOATLIB_PREBUILT_MATHLIB")
+load(":native.bzl", "lean_native_object")
+
+FLOATLIB_PREBUILT_MATHLIB = _prebuilt_mathlib
 
 LeanModuleInfo = provider(fields = ["name", "olean", "server", "ir_sig", "ir"])
 
@@ -97,12 +100,21 @@ def _module(ctx):
     args.add("--root", root)
     args.add("--setup", setup)
     args.add("-o", olean)
+    native_outputs = []
+    native_providers = []
+    if ctx.attr.emit_c:
+        if not ctx.attr.legacy:
+            fail("Native compilation currently requires legacy Lean modules")
+        c = ctx.actions.declare_file(ctx.label.name + ".c")
+        args.add("-c", c)
+        native_outputs.append(c)
+        native_providers.append(lean_native_object(ctx, c))
     args.add(source)
     ctx.actions.run(
         executable = LEAN,
         arguments = [args],
         inputs = depset([source, setup] + partitions + external),
-        outputs = outputs,
+        outputs = outputs + native_outputs,
         env = {"LEAN_PATH": ":".join(sorted(roots))},
         mnemonic = "LeanModule",
         progress_message = "Compiling " + name,
@@ -111,7 +123,7 @@ def _module(ctx):
     return [
         DefaultInfo(files = depset(outputs)),
         LeanModuleInfo(name = name, olean = olean, server = server, ir_sig = ir_sig, ir = ir),
-    ]
+    ] + native_providers
 
 _module_rule = rule(
     implementation = _module,
@@ -123,6 +135,7 @@ _module_rule = rule(
         "deps": attr.label_list(providers = [LeanModuleInfo]),
         "transitive_deps": attr.label_list(aspects = [_transitive_imports], providers = [LeanModuleInfo]),
         "legacy": attr.bool(),
+        "emit_c": attr.bool(),
         "private_imports": attr.string_list(),
         "flags": attr.string_list(),
         "artifacts": attr.label(),

@@ -1,6 +1,7 @@
 name: Suite CI baselines
 on:
   pull_request:
+  merge_group:
   push:
     branches: [main]
   schedule:
@@ -10,7 +11,17 @@ permissions:
 jobs:
   baselines:
     uses: ./.github/workflows/suite-baselines.yml
+    secrets:
+      BUILDBUDDY_API_KEY: >-
+        ${{ github.repository == 'heartpunk/ifrl' && github.event.repository.id == 1419319464 &&
+            github.event.repository.owner.id == 114833 && github.actor && github.actor != 'dependabot[bot]' &&
+            ((github.event_name == 'push' && github.ref == 'refs/heads/main') ||
+             (github.event_name == 'pull_request' && github.event.pull_request.head.repo.id == github.event.repository.id &&
+              github.event.pull_request.head.repo.full_name == github.repository &&
+              github.event.pull_request.user.login && github.event.pull_request.user.login != 'dependabot[bot]')) &&
+            vars.IFRL_BUILDBUDDY_MODE != 'local' && secrets.BUILDBUDDY_API_KEY || '' }}
     with:
-      baseline-ref: ${{ github.sha }}
+      python-bazel: true
+      baseline-ref: main
       python-nix-shell: '.#devShells.x86_64-linux.default'
       lean-nix-shell: ''

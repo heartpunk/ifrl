@@ -25,7 +25,9 @@ for file in comparator.json comparator-challenge.ndjson; do
 done
 
 cd "$reference"
-nix develop "$NIX_SHELL" --no-write-lock-file --command bash -euo pipefail -c '
+# Arguments are expanded by the inner shell after entering the base's Nix shell.
+# shellcheck disable=SC2016
+nix develop "$NIX_SHELL" "${NIX_LOCK:---no-write-lock-file}" --command bash -euo pipefail -c '
   cd "$1"
   exec lake comparator --config "$2/comparator.json" \
     --challenge-from-export "$2/comparator-challenge.ndjson"

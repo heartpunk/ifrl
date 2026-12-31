@@ -8,6 +8,7 @@ import sys
 from pathlib import Path
 
 RULES = Path(__file__).resolve().parents[2] / "bazel/lean"
+# These are checksums of reviewed Lake configuration files.
 # Fail closed if a package changes its targets, source layout or options.
 PROFILES = {
     "ifrl": (
@@ -19,11 +20,11 @@ PROFILES = {
         "Ayxg",
     ),
     "wruh": (
-        "9bf02323492d3d07df06b6fcfdd4427b82a6c0148676b2e9992ada1ca3ea2549",
+        "b24a4cc554a8efd1c9fb436627c7274c07ceab780dc11bddbb39a544f363521c",
         "Wruh",
     ),
     "utem": (
-        "5a6aa7e67f59ea2c72ce6e3b6027a629f798c1959635d31a89dff66b18730477",
+        "a058b9410aec5283bad540dd99ddc888d6903a6ca5b6663744cb1d25178a743a",
         "UtemReborn FutamuraCore FirstFutamura Reference",
     ),
     "equanimity": (
@@ -34,6 +35,13 @@ PROFILES = {
         "7e7afa532073c1a61cf7075963e68c9a032a235c12ddffc7fff1fb0abda4e0e7",
         "Ixyk",
     ),
+}
+# IFRL reaches main before its callers. The files currently on the two
+# default branches have identical targets, layout and options. Only their
+# dependency declarations change when each caller switches to main.
+PRE_MIGRATION_DIGESTS = {
+    "wruh": "9bf02323492d3d07df06b6fcfdd4427b82a6c0148676b2e9992ada1ca3ea2549",
+    "utem": "5a6aa7e67f59ea2c72ce6e3b6027a629f798c1959635d31a89dff66b18730477",
 }
 IXYK = {
     "lean_lib Ixyk": "Ixyk",
@@ -67,7 +75,9 @@ def graph(project, repo, declaration, workspace):
         if config.count(marker) != 1:
             raise ValueError("wrong default")
         config = config.replace(marker, declaration)
-    if hashlib.sha256(config.encode()).hexdigest() != digest:
+    if hashlib.sha256(config.encode()).hexdigest() not in (
+        digest, PRE_MIGRATION_DIGESTS.get(repo)
+    ):
         raise ValueError("review the changed default module profile")
     base = project / "design" if repo == "equanimity" else project
     packages = project / ".lake/packages"
@@ -167,6 +177,7 @@ def prepare(project, repo, declaration, workspace, prefix):
     (workspace / "bazel/lean").mkdir(parents=True)
     for name in [
         "defs.bzl",
+        "native.bzl",
         "lean_checks.bzl",
         "replay.bzl",
         "ParanoidAudit.lean",
@@ -189,7 +200,11 @@ def prepare(project, repo, declaration, workspace, prefix):
             module.write(f'bazel_dep(name="{name}", version="1.0")\n')
             module.write(f'local_path_override(module_name="{name}", path="{name}")\n')
     tools = workspace / "ifrl_lean_tools"
-    (tools / "tools.bzl").write_text(f'LEAN = "{tools}/lean"\n')
+    # Replay compiles the recorded sources with the sandbox wrapper. It never
+    # opts into a caller's prebuilt FloatLib graph or native executable rules.
+    (tools / "tools.bzl").write_text(
+        f'LEAN = "{tools}/lean"\nFLOATLIB_PREBUILT_MATHLIB = False\n'
+    )
     # This workspace and its Bazel output base are unique to a single job. Only
     # third-party Mathlib cache directories are mounted into compiler actions.
     libraries = []

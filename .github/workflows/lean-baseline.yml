@@ -1,9 +1,32 @@
 name: Lean baseline
 on:
   workflow_call:
+    outputs:
+      verified:
+        value: ${{ jobs.lean.outputs.verified }}
+    secrets:
+      BUILDBUDDY_API_KEY:
+        required: false
     inputs:
+      local-only:
+        description: Use local platform tools and withhold BuildBuddy credentials
+        default: false
+        type: boolean
+      bazel:
+        description: Require the caller's Lean hook to build or test with the shared IFRL launcher
+        default: false
+        type: boolean
+      require-buildbuddy:
+        description: Require a credential for trusted builds in automatic mode
+        default: false
+        type: boolean
+      cachix-name:
+        description: Existing public project cache to read alongside the suite caches
+        default: ''
+        type: string
       baseline-ref:
-        required: true
+        description: Shared IFRL runner branch (main only)
+        default: main
         type: string
       nix-shell:
         default: '.'
@@ -17,8 +40,8 @@ on:
         default: ''
         type: string
       check-lint:
-        description: Run Lake's built-in environment and text linters on the default targets
-        default: false
+        description: Deprecated compatibility input. Lean lint always runs.
+        default: true
         type: boolean
       check-comparator:
         description: Check candidate proofs against the event base's committed Comparator config and challenge export
@@ -30,7 +53,28 @@ defaults:
   run:
     shell: bash
 jobs:
+  # Lint and Lake replay run independently of the ordinary Bazel build.
+  # IXYK has three Lake declarations and no default target.
+  audit:
+    strategy:
+      fail-fast: false
+      matrix:
+        declaration: >-
+          ${{ github.repository == 'heartpunk/ixyk'
+              && fromJSON('["lean_lib Ixyk","lean_exe «ixyk-golden-check» where","lean_exe «ixyk-differential-eval» where"]')
+              || fromJSON('[""]') }}
+    uses: ./.github/workflows/lean-paranoid.yml
+    with:
+      default-declaration: ${{ matrix.declaration }}
+
   lean:
+    env:
+      NIX_LOCK: ${{ inputs.bazel && '--no-update-lock-file' || '--no-write-lock-file' }}
+      PROJECT_CACHE: >-
+        ${{ (github.repository == 'heartpunk/izom' || github.repository == 'heartpunk/tmvm') &&
+            inputs.cachix-name == github.event.repository.name && inputs.cachix-name || '' }}
+    outputs:
+      verified: ${{ steps.verdict.outputs.verified }}
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     steps:
@@ -39,10 +83,19 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          repository: heartpunk/ifrl
-          ref: ${{ inputs.baseline-ref }}
+          repository: ${{ job.workflow_repository }}
+          ref: ${{ job.workflow_sha }}
           path: .ifrl-ci
           persist-credentials: false
+      - name: Verify the event checkout and declared branch
+        env:
+          BASELINE: ${{ inputs.baseline-ref }}
+        run: |
+          [[ "$BASELINE" == main ]]
+          [[ $(git rev-parse HEAD) == "$GITHUB_SHA" ]]
+      - name: Check direct IFRL sources
+        if: inputs.bazel
+        run: python3 -I .ifrl-ci/ci/suite_refs.py --ifrl-main
       - uses: cachix/install-nix-action@3dc140bfc76c49fbd4dd958429132e3746bcb086 # v31
         with:
           github_access_token: ${{ github.token }}
@@ -52,13 +105,13 @@ jobs:
             cores = 2
       - uses: cachix/cachix-action@38b082610b782e7e93e209c35fd730d399dee866 # v17
         with:
-          name: ifrl
-          extraPullNames: ayxg,wruh,utem
+          name: ${{ env.PROJECT_CACHE || 'ifrl' }}
+          extraPullNames: ${{ env.PROJECT_CACHE && 'ifrl,ayxg,wruh,utem' || 'ayxg,wruh,utem' }}
           skipPush: true
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        if: inputs.check-comparator && (github.event.pull_request.base.sha || github.event.before)
+        if: inputs.check-comparator && (github.event.pull_request.base.sha || github.event.merge_group.base_sha || github.event.before)
         with:
-          ref: ${{ github.event.pull_request.base.sha || github.event.before }}
+          ref: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha || github.event.before }}
           path: .ifrl-comparator-reference
           persist-credentials: false
       - uses: ./.ifrl-ci/.github/actions/fleet-cache-read
@@ -84,22 +137,39 @@ jobs:
         env:
           COMPARATOR_BWRAP: /usr/bin/bwrap
           NIX_SHELL: ${{ inputs.nix-shell }}
-          TRUSTED_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          TRUSTED_SHA: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha || github.event.before }}
         run: |
           mkdir -p ci-reports/lean
           bash .ifrl-ci/ci/lean-comparator.sh 2>&1 | tee ci-reports/lean/comparator.log
-      - name: Build, test, and audit the pinned Lean project
-        env:
-          NIX_SHELL: ${{ inputs.nix-shell }}
+      - name: Evaluate the caller's flake and record both revisions
         run: |
           mkdir -p ci-reports/lean
           git rev-parse HEAD > ci-reports/lean/revision.txt
           git -C .ifrl-ci rev-parse HEAD > ci-reports/lean/baseline-revision.txt
           git config --global --add url.https://github.com/.insteadOf ssh://git@github.com/
           git config --global --add url.https://github.com/.insteadOf git@github.com:
-          nix flake check --no-write-lock-file 2>&1 | tee ci-reports/lean/flake.log
-          nix develop "$NIX_SHELL" --no-write-lock-file \
-            --command bash -euo pipefail .ci/lean.sh 2>&1 | tee ci-reports/lean/build-and-audit.log
+          nix flake check "$NIX_LOCK" 2>&1 | tee ci-reports/lean/flake.log
+      - name: Build, test, and audit the pinned Lean project
+        env:
+          NIX_SHELL: ${{ inputs.nix-shell }}
+          USE_BAZEL: ${{ inputs.bazel }}
+          TRUSTED_BUILD: ${{ inputs.require-buildbuddy }}
+          IFRL_BUILDBUDDY_MODE: ${{ inputs.local-only && 'local' || vars.IFRL_BUILDBUDDY_MODE }}
+          IFRL_BUILDBUDDY_CHUNKING: ${{ vars.IFRL_BUILDBUDDY_CHUNKING }}
+          BUILDBUDDY_API_KEY: >-
+            ${{ inputs.bazel && !inputs.local-only && vars.IFRL_BUILDBUDDY_MODE != 'local' &&
+            github.repository_owner == 'heartpunk' && github.event.repository.id &&
+            github.event.repository.owner.id == 114833 && github.actor && github.actor != 'dependabot[bot]' &&
+            ((github.event_name == 'push' && github.ref == 'refs/heads/main') ||
+             (github.event_name == 'pull_request' && github.event.pull_request.head.repo.id == github.event.repository.id &&
+              github.event.pull_request.head.repo.full_name == github.repository &&
+              github.event.pull_request.user.login && github.event.pull_request.user.login != 'dependabot[bot]')) && secrets.BUILDBUDDY_API_KEY || '' }}
+        run: |
+          if [[ "$USE_BAZEL" == true ]]; then
+            bash .ifrl-ci/ci/bazel.sh --nix-shell "$NIX_SHELL" hook .ci/lean.sh
+          else
+            nix develop "$NIX_SHELL" "$NIX_LOCK" --command bash -euo pipefail .ci/lean.sh
+          fi 2>&1 | tee ci-reports/lean/build-and-audit.log
           if grep -w sorryAx ci-reports/lean/build-and-audit.log; then
             echo 'Proof audit found sorryAx' >&2
             exit 1
@@ -117,15 +187,8 @@ jobs:
               exit 2
             fi
           done
-          nix develop "$NIX_SHELL" --no-write-lock-file \
+          nix develop "$NIX_SHELL" "$NIX_LOCK" \
             --command lake shake --keep-public --gh-style "${modules[@]}" 2>&1 | tee ci-reports/lean/imports.log
-      - name: Run built-in Lean linters
-        if: inputs.check-lint
-        env:
-          NIX_SHELL: ${{ inputs.nix-shell }}
-        run: |
-          nix develop "$NIX_SHELL" --no-write-lock-file \
-            --command lake lint --builtin-only 2>&1 | tee ci-reports/lean/lint.log
       - name: Preserve Lean build and proof-audit reports
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -134,3 +197,6 @@ jobs:
           path: ci-reports/lean
           retention-days: 90
           if-no-files-found: error
+      - name: Record the completed Lean checks
+        id: verdict
+        run: echo "verified=true" >> "$GITHUB_OUTPUT"

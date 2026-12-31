@@ -1,10 +1,33 @@
 name: Suite CI baselines
 on:
   workflow_call:
+    secrets:
+      BUILDBUDDY_API_KEY:
+        required: false
     inputs:
+      local-only:
+        description: Run the Lean hook on the caller's local platform without a BuildBuddy key
+        default: false
+        type: boolean
+      python-local-only:
+        description: Run coverage on the caller's local platform without a BuildBuddy key
+        default: false
+        type: boolean
+      bazel:
+        description: Require the Lean hook to complete a Bazel build or test
+        default: false
+        type: boolean
+      require-buildbuddy:
+        description: Require a credential for trusted Lean builds in automatic mode
+        default: false
+        type: boolean
+      python-bazel:
+        description: Require the Python hook to complete Bazel coverage
+        default: false
+        type: boolean
       baseline-ref:
-        description: Ref in heartpunk/ifrl containing the shared CI implementation
-        default: ci-baselines
+        description: Shared IFRL runner branch (main only)
+        default: main
         type: string
       python-nix-shell:
         description: Caller flake shell with test and mutation dependencies in one Python environment
@@ -22,8 +45,8 @@ on:
         default: ''
         type: string
       lean-check-lint:
-        description: Run Lake's built-in environment and text linters on the default targets
-        default: false
+        description: Deprecated compatibility input. Lean lint always runs.
+        default: true
         type: boolean
       lean-check-comparator:
         description: Check candidate proofs against the event base's committed Comparator config and challenge export
@@ -35,14 +58,19 @@ jobs:
   python:
     if: github.event_name != 'schedule'
     uses: ./.github/workflows/python-baseline.yml # zizmor: ignore[self-repository] -- pinned actionlint does not yet support $/
+    secrets:
+      BUILDBUDDY_API_KEY: ${{ inputs.python-bazel && !inputs.python-local-only && secrets.BUILDBUDDY_API_KEY || '' }}
     with:
+      bazel: ${{ inputs.python-bazel }}
+      local-only: ${{ inputs.python-local-only }}
       baseline-ref: ${{ inputs.baseline-ref }}
-      lint-base-sha: ${{ github.event.pull_request.base.sha || github.event.before }}
+      lint-base-sha: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha || github.event.before }}
       nix-shell: ${{ inputs.python-nix-shell }}
   mutation:
     if: github.event_name == 'schedule'
     uses: ./.github/workflows/python-baseline.yml # zizmor: ignore[self-repository] -- pinned actionlint does not yet support $/
     with:
+      bazel: ${{ inputs.python-bazel }}
       baseline-ref: ${{ inputs.baseline-ref }}
       nix-shell: ${{ inputs.python-nix-shell }}
       mutation: true
@@ -50,12 +78,16 @@ jobs:
     if: github.event_name != 'schedule'
     uses: ./.github/workflows/actions-audit.yml # zizmor: ignore[self-repository] -- same-commit reusable workflow
   lean:
-    if: ${{ github.event_name != 'schedule' && inputs.lean-nix-shell != '' }}
+    if: ${{ inputs.lean-nix-shell != '' || inputs.bazel }}
     uses: ./.github/workflows/lean-baseline.yml # zizmor: ignore[self-repository] -- same-commit reusable workflow
+    secrets:
+      BUILDBUDDY_API_KEY: ${{ inputs.bazel && !inputs.local-only && secrets.BUILDBUDDY_API_KEY || '' }}
     with:
+      bazel: ${{ inputs.bazel }}
+      local-only: ${{ inputs.local-only }}
+      require-buildbuddy: ${{ inputs.require-buildbuddy }}
       baseline-ref: ${{ inputs.baseline-ref }}
-      nix-shell: ${{ inputs.lean-nix-shell }}
+      nix-shell: ${{ inputs.lean-nix-shell || '.' }}
       check-imports: ${{ inputs.lean-check-imports }}
       import-modules: ${{ inputs.lean-import-modules }}
-      check-lint: ${{ inputs.lean-check-lint }}
       check-comparator: ${{ inputs.lean-check-comparator }}

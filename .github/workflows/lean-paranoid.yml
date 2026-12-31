@@ -1,4 +1,4 @@
-name: Lean paranoid replay
+name: Lean lint and paranoid replay
 
 on:
   workflow_call:
@@ -29,7 +29,10 @@ env:
   TARGET: ${{ inputs.default-declaration || inputs.package-directory }}
 
 jobs:
+  # Only the independent Bazel comparison requires a reviewed source profile.
+  # Lake replay and lint run on every call, including new projects.
   bazel:
+    if: contains(fromJSON('["heartpunk/ifrl","heartpunk/ayxg","heartpunk/utem","heartpunk/wruh","heartpunk/ixyk","heartpunk/equanimity"]'), github.repository)
     env:
       MODE: bazel
     outputs:
@@ -39,19 +42,19 @@ jobs:
     defaults:
       run:
         shell: bash
-    steps: &replay-steps
+    steps: &lake-steps
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
           path: project
-      - name: Check out the pinned reusable workflow implementation
+      - name: Check out the reusable workflow implementation
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: ${{ job.workflow_repository }}
           ref: ${{ job.workflow_sha }}
           path: infra
           persist-credentials: false
-      - name: Install isolated Lean 4.36.0
+      - name: Install isolated Lean for this job
         working-directory: project
         run: |
           test "$(cat lean-toolchain)" = "$ELAN_TOOLCHAIN"
@@ -67,6 +70,7 @@ jobs:
           "$ELAN_HOME/bin/elan" toolchain install "$ELAN_TOOLCHAIN"
 
       - name: Cold-build Lean's nanoda with ammkrn/nanoda_lib PR 45
+        if: env.MODE != 'lint'
         run: |
           cd "$RUNNER_TEMP"
           # Apache-2.0. Apply only the developer commit, never its branch ancestry.
@@ -133,10 +137,8 @@ jobs:
 
       - name: Prepare Lake dependencies inside Bubblewrap
         working-directory: project/${{ inputs.package-directory }}
-        if: inputs.mathlib-cache || inputs.default-declaration != ''
         env:
           FETCH_CACHE: ${{ inputs.mathlib-cache }}
-          SELECT_DEFAULT: ${{ inputs.default-declaration != '' }}
         run: |
           # Lake configuration and cache executables are project code. Expose
           # only system files, the pinned prefix and explicit per-command mounts.
@@ -159,18 +161,24 @@ jobs:
           echo "::stop-commands::$token"
           trap 'echo "::$token::"' EXIT
           test ! -L lake-manifest.json
-          if [[ "$SELECT_DEFAULT" == true && ! -e lake-manifest.json ]]; then
+          if [[ ! -e lake-manifest.json ]]; then
             # The dependency-free caller needs a manifest. Only a temporary
             # copy is writable, and only the resulting manifest comes back.
             mkdir "$scratch/project"
-            cp lakefile.lean "$scratch/project/"
+            config=lakefile.lean
+            if [[ -f lakefile.toml ]]; then config=lakefile.toml; fi
+            [[ -f "$config" && ! -L "$config" ]]
+            cp "$config" "$scratch/project/"
             "${sandbox[@]}" --bind "$scratch/project" /project --chdir /project \
               "$prefix/bin/lake" update
             manifest="$scratch/project/lake-manifest.json"
             [[ -f "$manifest" && ! -L "$manifest" ]]
             cp "$manifest" lake-manifest.json
           fi
-          if [[ "$FETCH_CACHE" == true ]]; then
+          if [[ "$FETCH_CACHE" == true ]] || {
+            [[ "$GITHUB_REPOSITORY" != heartpunk/ifrl ]] &&
+              jq -e 'any(.packages[]; .name == "mathlib")' lake-manifest.json >/dev/null
+          }; then
             test -f lake-manifest.json
             mkdir .lake
             "${sandbox[@]}" --share-net --ro-bind "$PWD" "$PWD" \
@@ -179,12 +187,31 @@ jobs:
             git diff --exit-code -- lake-manifest.json
           fi
 
+      - name: Lint default Lean modules independently
+        if: env.MODE == 'lint'
+        working-directory: project/${{ inputs.package-directory }}
+        run: |
+          lake check-build
+          lake lint --builtin-only
+
       - name: Replay default modules and audit axioms
+        if: env.MODE != 'lint'
         id: result
         working-directory: project/${{ inputs.package-directory }}
         env:
           DECLARATION: ${{ inputs.default-declaration }}
         run: bash "$GITHUB_WORKSPACE/infra/ci/lean-paranoid/run.sh" "$MODE"
+
+  lint:
+    env:
+      MODE: lint
+      ELAN_TOOLCHAIN: ${{ github.repository == 'heartpunk/izom' && 'leanprover/lean4:v4.34.0' || 'leanprover/lean4:v4.36.0' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: bash
+    steps: *lake-steps
 
   replay:
     env:
@@ -196,17 +223,17 @@ jobs:
     defaults:
       run:
         shell: bash
-    steps: *replay-steps
+    steps: *lake-steps
 
   compare:
     needs: [bazel, replay]
-    if: always()
+    if: always() && needs.bazel.result != 'skipped'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     outputs:
       verified: ${{ steps.check.outputs.verified }}
     steps:
-      - name: Check out the pinned reusable workflow implementation
+      - name: Check out the reusable workflow implementation
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: ${{ job.workflow_repository }}
