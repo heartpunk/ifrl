@@ -44,13 +44,17 @@ jobs:
         with:
           persist-credentials: false
           path: project
-      - name: Check out the pinned reusable workflow implementation
+      - name: Check out the reusable workflow implementation
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: ${{ job.workflow_repository }}
-          ref: ${{ job.workflow_sha }}
+          ref: ${{ github.repository == job.workflow_repository && github.sha || 'refs/heads/main' }}
           path: infra
           persist-credentials: false
+      - name: Verify the shared runner
+        env:
+          WORKFLOW: ${{ job.workflow_sha }}
+        run: test "$(git -C infra rev-parse HEAD)" = "$WORKFLOW"
       - name: Install isolated Lean 4.36.0
         working-directory: project
         run: |
@@ -206,13 +210,17 @@ jobs:
     outputs:
       verified: ${{ steps.check.outputs.verified }}
     steps:
-      - name: Check out the pinned reusable workflow implementation
+      - name: Check out the reusable workflow implementation
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: ${{ job.workflow_repository }}
-          ref: ${{ job.workflow_sha }}
+          ref: ${{ github.repository == job.workflow_repository && github.sha || 'refs/heads/main' }}
           path: infra
           persist-credentials: false
+      - name: Verify the shared runner
+        env:
+          WORKFLOW: ${{ job.workflow_sha }}
+        run: test "$(git -C infra rev-parse HEAD)" = "$WORKFLOW"
       - name: Require matching kernel verdicts and axiom footprints
         id: check
         env:

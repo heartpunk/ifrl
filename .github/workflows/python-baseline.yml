@@ -13,11 +13,12 @@ on:
         default: false
         type: boolean
       bazel:
-        description: Require the caller's coverage hook to run Bazel with the pinned launcher
+        description: Require the caller's coverage hook to run Bazel with the shared launcher
         default: false
         type: boolean
       baseline-ref:
-        required: true
+        description: Shared IFRL runner branch (main only)
+        default: main
         type: string
       nix-shell:
         description: Flake shell in the caller repository providing the test and mutation Python environment
@@ -46,9 +47,17 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: heartpunk/ifrl
-          ref: ${{ inputs.bazel && job.workflow_sha || inputs.baseline-ref }}
+          ref: ${{ github.repository == 'heartpunk/ifrl' && github.sha || 'refs/heads/main' }}
           path: .ifrl-ci
           persist-credentials: false
+      - name: Verify the event checkout and shared runner
+        env:
+          BASELINE: ${{ inputs.baseline-ref }}
+          WORKFLOW: ${{ job.workflow_sha }}
+        run: |
+          [[ "$BASELINE" == main ]]
+          [[ $(git rev-parse HEAD) == "$GITHUB_SHA" ]]
+          [[ $(git -C .ifrl-ci rev-parse HEAD) == "$WORKFLOW" ]]
       - uses: cachix/install-nix-action@3dc140bfc76c49fbd4dd958429132e3746bcb086 # v31
         with:
           github_access_token: ${{ github.token }}
@@ -77,18 +86,20 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: heartpunk/ifrl
-          ref: ${{ inputs.bazel && job.workflow_sha || inputs.baseline-ref }}
+          ref: ${{ github.repository == 'heartpunk/ifrl' && github.sha || 'refs/heads/main' }}
           path: .ifrl-ci
           persist-credentials: false
-      - name: Verify the event checkout and shared Bazel pin
-        if: inputs.bazel
+      - name: Verify the event checkout and shared runner
         env:
           BASELINE: ${{ inputs.baseline-ref }}
           WORKFLOW: ${{ job.workflow_sha }}
         run: |
+          [[ "$BASELINE" == main ]]
           [[ $(git rev-parse HEAD) == "$GITHUB_SHA" ]]
-          [[ "$BASELINE" == "$WORKFLOW" && $(git -C .ifrl-ci rev-parse HEAD) == "$WORKFLOW" ]]
-          python3 -I .ifrl-ci/ci/suite_refs.py --ifrl-pin "$WORKFLOW"
+          [[ $(git -C .ifrl-ci rev-parse HEAD) == "$WORKFLOW" ]]
+      - name: Check direct IFRL sources
+        if: inputs.bazel
+        run: python3 -I .ifrl-ci/ci/suite_refs.py --ifrl-main
       - uses: cachix/install-nix-action@3dc140bfc76c49fbd4dd958429132e3746bcb086 # v31
         with:
           github_access_token: ${{ github.token }}

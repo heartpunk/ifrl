@@ -1,5 +1,14 @@
 # IFRL
 
+**Suite rule — follow `main`. Only native lockfiles pin revisions.**
+
+Merge IFRL first. Once the change is on `main`, update consumers using
+`heartpunk/ifrl/.github/workflows/suite-baselines.yml@main`,
+`baseline-ref: main` and `github:heartpunk/ifrl/main`. Use `main` for all
+other suite references too. Refresh the locks regularly with the package
+manager, for example `nix flake update ifrl`. Review the resulting lockfile
+diff and verify the consumers. See [AGENTS.md](AGENTS.md).
+
 IFRL is the shared home for the suite's Nix dependency definitions and Bazel
 worker/REAPI execution machinery.
 
@@ -8,7 +17,7 @@ worker/REAPI execution machinery.
 - `flake.nix` is the common Nix dependency flake. The current suite-wide
   nixpkgs pin is shared here.
 - `MODULE.bazel` publishes the shared worker extensions and rules to Bazel
-  clients as an explicit, pinned dependency.
+  clients as a shared dependency.
 - `nix/clients/<client>/` preserves each client's current Nix layer and lock
   data. These profiles intentionally remain divergent during this extraction.
 - `bazel/ixyk/` preserves IXYK's local and clustered NativeLink REAPI worker
@@ -54,7 +63,7 @@ SplitBlob downloads. Only counts are printed.
 
 ## Reusable checks
 
-Pin the called workflow and `baseline-ref` to the same full IFRL commit.
+Use `@main` for shared actions and workflows and `baseline-ref: main`.
 Run on `pull_request`, `merge_group` and pushes to main without path filters.
 Use `suite-baselines.yml` for mixed projects or call `lean-baseline.yml` and
 `python-baseline.yml` directly. Keep `actions-audit.yml` for direct callers.
@@ -68,7 +77,7 @@ Pass only the named `BUILDBUDDY_API_KEY` secret for remote execution.
   `ci_coverage_runtime` as in `MODULE.bazel` and provide `IFRL_NIX_PYTHON_ROOT`
   pointing at a Linux x86-64 Nix Python 3.12 environment with coverage.py.
   The `.ci/python-coverage.sh` hook calls `ci/bazel-coverage.sh` from the
-  pinned IFRL checkout. Select source targets with `--instrumentation_filter`.
+  IFRL checkout. Select source targets with `--instrumentation_filter`.
   The Python gate requires independent lint and coverage to finish. Scheduled
   mutation testing retains its own budget and reports.
 - On IFRL's two pinned Nix images, Bazel's downloaded JDK lacks its standard

@@ -318,23 +318,44 @@ class Launcher(unittest.TestCase):
         self.invoke("test", "//other:all", SUBSTITUTE="1", status=2)
         self.invoke("test", "//other/...", SUBSTITUTE="1", status=2)
 
-    def test_direct_pin_mismatch(self):
-        sha, other = "a" * 40, "b" * 40
-        for module, nix, valid in [(sha, sha, True), (sha, other, False), (other, sha, False)]:
+    def test_direct_main_sources_and_independent_lock_refresh(self):
+        for selector, original, locked, valid in [
+            ('branch="main"', {"ref": "main"}, "a" * 40, True),
+            ('branch="main"', {"ref": "main"}, "b" * 40, True),
+            ('branch="review"', {"ref": "main"}, "a" * 40, False),
+            ('tag="main"', {"ref": "main"}, "a" * 40, False),
+            ('commit="' + "a" * 40 + '"', {"ref": "main"}, "a" * 40, False),
+            ('branch="main"', {"ref": "review"}, "a" * 40, False),
+            ('branch="main"', {"rev": "a" * 40}, "a" * 40, False),
+            ('branch="main"', {"ref": "main"}, "bad", False),
+        ]:
             (self.work / "MODULE.bazel").write_text(
                 'git_override(module_name="ifrl", remote="https://github.com/heartpunk/ifrl.git", '
-                f'commit="{module}")\n'
+                f'{selector})\n'
             )
+            origin = {"owner": "heartpunk", "repo": "ifrl"}
             (self.work / "flake.lock").write_text(json.dumps({"root": "root", "nodes": {
                 "root": {"inputs": {"ifrl": "ifrl_2"}},
-                "ifrl": {"locked": {"owner": "heartpunk", "repo": "ifrl", "rev": other}},
-                "ifrl_2": {"locked": {"owner": "heartpunk", "repo": "ifrl", "rev": nix}},
+                "ifrl": {"locked": {**origin, "rev": "c" * 40}},
+                "ifrl_2": {"original": {**origin, **original}, "locked": {**origin, "rev": locked}},
             }}))
             result = subprocess.run(
-                ["python3", "-I", str(ROOT / "ci/suite_refs.py"), "--ifrl-pin", sha],
+                ["python3", "-I", str(ROOT / "ci/suite_refs.py"), "--ifrl-main"],
                 cwd=self.work, env=self.env, capture_output=True, check=False,
             )
             self.assertEqual(result.returncode == 0, valid, result.stderr)
+
+    def test_runner_follows_main_and_self_tests_the_event(self):
+        workflows = ROOT / ".github/workflows"
+        self.assertIn("baseline-ref: main", (workflows / "baselines.yml").read_text())
+        for name in ("suite-baselines", "lean-baseline", "python-baseline"):
+            source = (workflows / (name + ".yml")).read_text()
+            self.assertIn("default: main", source.split("baseline-ref:\n", 1)[1].split("type: string", 1)[0])
+            if name != "suite-baselines":
+                self.assertIn('[[ "$BASELINE" == main ]]', source)
+                self.assertIn('[[ $(git rev-parse HEAD) == "$GITHUB_SHA" ]]', source)
+                self.assertIn("github.sha || 'refs/heads/main'", source)
+                self.assertIn('[[ $(git -C .ifrl-ci rev-parse HEAD) == "$WORKFLOW" ]]', source)
 
     def test_lint_tracks_unusual_paths_and_validates_bases(self):
         (self.work / ".ci/python.json").write_text(json.dumps({

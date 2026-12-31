@@ -23,7 +23,10 @@ from pathlib import Path
 from urllib.parse import parse_qs, unquote, urlsplit
 from uuid import uuid4
 
-SUITE_COMPONENTS = frozenset({"ifrl", "ayxg", "ixyk", "wruh", "utem", "ufda"})
+SUITE_COMPONENTS = frozenset({
+    "akvi", "ayxg", "equanimity", "fsoa", "ifrl", "ixyk", "izom", "mupu",
+    "myvu", "oqqo", "tmvm", "ufda", "utem", "vtdo", "wruh",
+})
 IGNORED_DIRECTORIES = frozenset(
     {
         ".git",
@@ -488,37 +491,32 @@ def extract_lean_toolchain(document: SourceDocument, root: Path) -> list[SourceR
     ]
 
 
-def git_override_fields(call: ast.Call) -> tuple[str | None, str | None, str | None]:
+def git_override_fields(call: ast.Call) -> tuple[str | None, str | None, str | None, str | None]:
     """Read ordinary MODULE.bazel overrides without evaluating the project."""
     fields = {keyword.arg: keyword.value for keyword in call.keywords if keyword.arg}
     return (
         ast.literal_eval(fields["module_name"]) if "module_name" in fields else None,
         ast.literal_eval(fields["remote"]) if "remote" in fields else None,
         ast.literal_eval(fields["commit"]) if "commit" in fields else None,
+        ast.literal_eval(fields["branch"]) if "branch" in fields and "tag" not in fields else None,
     )
 
 
-def verify_ifrl_pin(root: Path, revision: str) -> None:
-    """Check direct IFRL inputs before invoking Nix or passing credentials.
-
-    The reusable workflow has already checked the event and IFRL checkouts.
-    Ignore transitive pins and local module overrides supplied by the launcher.
-    """
-    if not re.fullmatch(r"[0-9a-f]{40}", revision):
-        raise ValueError("expected a full immutable IFRL commit")
+def verify_ifrl_main(root: Path) -> None:
+    """Require direct IFRL declarations to follow main, independently of lock age."""
     module = root / "MODULE.bazel"
     for node in ast.walk(ast.parse(module.read_text(), filename=str(module))):
         if not isinstance(node, ast.Call) or not isinstance(node.func, ast.Name):
             continue
         if node.func.id != "git_override":
             continue
-        name, remote, commit = git_override_fields(node)
+        name, remote, commit, branch = git_override_fields(node)
         if name == "ifrl" and (
-            commit != revision or remote not in {
+            branch != "main" or commit is not None or remote not in {
                 "https://github.com/heartpunk/ifrl.git", "https://github.com/heartpunk/ifrl",
             }
         ):
-            raise ValueError("direct IFRL git_override does not match the workflow pin")
+            raise ValueError("direct IFRL source must follow heartpunk/ifrl main without a commit or tag")
 
     lock = root / "flake.lock"
     if lock.exists():
@@ -527,11 +525,15 @@ def verify_ifrl_pin(root: Path, revision: str) -> None:
         inputs = nodes[data.get("root", "root")].get("inputs", {})
         if "ifrl" in inputs:
             key = inputs["ifrl"]
-            locked = nodes.get(key, {}).get("locked", {}) if isinstance(key, str) else {}
-            if (locked.get("owner"), locked.get("repo"), locked.get("rev")) != (
-                "heartpunk", "ifrl", revision,
+            node = nodes.get(key, {}) if isinstance(key, str) else {}
+            original, locked = node.get("original", {}), node.get("locked", {})
+            if (
+                any((entry.get("owner"), entry.get("repo")) != ("heartpunk", "ifrl")
+                    for entry in (original, locked))
+                or original.get("ref") != "main" or "rev" in original
+                or not re.fullmatch(r"[0-9a-f]{40}", locked.get("rev", ""))
             ):
-                raise ValueError("direct locked IFRL input does not match the workflow pin")
+                raise ValueError("direct IFRL flake input must resolve heartpunk/ifrl/main in flake.lock")
 
 
 def extract_bazel_overrides(
@@ -556,10 +558,11 @@ def extract_bazel_overrides(
         if not isinstance(call, ast.Call):
             continue
         try:
-            name, url, revision = git_override_fields(call)
+            name, url, revision, branch = git_override_fields(call)
         except (ValueError, TypeError):
-            name, url, revision = None, None, None
+            name, url, revision, branch = None, None, None, None
         target, selector = parse_source_url(url if isinstance(url, str) else None)
+        selector = revision or branch or selector
         if target is None and isinstance(name, str) and name in SUITE_COMPONENTS:
             target = f"heartpunk/{name}"
         result.append(
@@ -704,7 +707,7 @@ def evaluate_matches(
     """Compare resolved refs and declarations without executing project flakes."""
     by_document_component: dict[tuple[str, str, str], list[SourceReference]] = {}
     by_component: dict[str, list[SourceReference]] = {}
-    repo_names = {repository.name for repository in repositories}
+    suite_sources = {f"heartpunk/{name.lower()}" for name in SUITE_COMPONENTS | {r.name for r in repositories}}
     for item in references:
         if not item.target_repository:
             continue
@@ -725,7 +728,7 @@ def evaluate_matches(
     shared_components.update(
         component
         for component in by_component
-        if component.rsplit("/", 1)[-1] in repo_names
+        if component.lower() in suite_sources
     )
 
     # A single flake graph must not contain two revisions of the same source.
@@ -746,8 +749,8 @@ def evaluate_matches(
                 )
             )
 
-    # IFRL's lockfile is the baseline for the dependencies it owns. Suite
-    # repositories also need one common locked revision for each other suite repo.
+    # Keep external dependency comparisons. Each suite consumer refreshes
+    # its own native locks from main on its own schedule.
     canonical_revisions: dict[str, str] = {}
     for component, items in by_component.items():
         canonical = {
@@ -762,6 +765,8 @@ def evaluate_matches(
             canonical_revisions[component] = next(iter(canonical))
 
     for component in sorted(shared_components):
+        if component.lower() in suite_sources:
+            continue
         lock_items = [
             item
             for item in by_component.get(component, [])
@@ -858,8 +863,14 @@ def evaluate_matches(
                 and candidate.input_name == item.input_name
                 and candidate.revision
             }
-        if item.kind in {"flake-input-declaration", "workflow-action-or-reusable-workflow"}:
-            is_suite_source = item.target_repository.rsplit("/", 1)[-1] in repo_names
+        if item.kind in {
+            "flake-input-declaration", "workflow-action-or-reusable-workflow",
+            "workflow-checkout-source", "bazel-git-override",
+        }:
+            if (item.kind == "workflow-checkout-source"
+                    and item.target_repository.lower() == f"heartpunk/{item.was_derived_from.repository.lower()}"):
+                continue
+            is_suite_source = item.target_repository.lower() in suite_sources
             if item.selector and "${" not in item.selector and is_suite_source:
                 status = "match" if item.selector == "main" else "mismatch"
                 findings.append(
@@ -881,7 +892,7 @@ def evaluate_matches(
                         (item,),
                     )
                 )
-            elif not item.selector and item.target_repository.rsplit("/", 1)[-1] in repo_names:
+            elif not item.selector and item.target_repository.lower() in suite_sources:
                 findings.append(
                     Finding(
                         "unresolved",
@@ -891,7 +902,7 @@ def evaluate_matches(
                         (item,),
                     )
                 )
-        if item.kind == "lake-requirement" and item.target_repository.rsplit("/", 1)[-1] in repo_names:
+        if item.kind == "lake-requirement" and item.target_repository.lower() in suite_sources:
             if item.selector and "${" not in item.selector:
                 status = "match" if item.selector == "main" else "mismatch"
                 findings.append(
@@ -983,7 +994,7 @@ def print_activity(
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     selection = parser.add_mutually_exclusive_group(required=True)
-    selection.add_argument("--ifrl-pin", help="check direct IFRL pins in the current checkout")
+    selection.add_argument("--ifrl-main", action="store_true", help="check direct IFRL sources follow main")
     selection.add_argument(
         "--repo",
         action="append",
@@ -992,8 +1003,8 @@ def main() -> int:
         help="explicit checkout root; repeat for every repo to compare",
     )
     args = parser.parse_args()
-    if args.ifrl_pin is not None:
-        verify_ifrl_pin(Path.cwd(), args.ifrl_pin)
+    if args.ifrl_main:
+        verify_ifrl_main(Path.cwd())
         return 0
     repositories = tuple(args.repo)
     names = [repository.name for repository in repositories]

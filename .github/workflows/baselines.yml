@@ -22,6 +22,6 @@ jobs:
             vars.IFRL_BUILDBUDDY_MODE != 'local' && secrets.BUILDBUDDY_API_KEY || '' }}
     with:
       python-bazel: true
-      baseline-ref: ${{ github.sha }}
+      baseline-ref: main
       python-nix-shell: '.#devShells.x86_64-linux.default'
       lean-nix-shell: ''

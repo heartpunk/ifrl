@@ -26,8 +26,8 @@ on:
         default: false
         type: boolean
       baseline-ref:
-        description: Ref in heartpunk/ifrl containing the shared CI implementation
-        default: ci-baselines
+        description: Shared IFRL runner branch (main only)
+        default: main
         type: string
       python-nix-shell:
         description: Caller flake shell with test and mutation dependencies in one Python environment
