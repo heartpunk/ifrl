@@ -8,6 +8,8 @@ import sys
 from pathlib import Path
 
 RULES = Path(__file__).resolve().parents[2] / "bazel/lean"
+# These are checksums of reviewed Lake configuration files. UTEM and WRUH
+# declare suite sources at main. Resolved commits live in lake-manifest.json.
 # Fail closed if a package changes its targets, source layout or options.
 PROFILES = {
     "ifrl": (
@@ -19,11 +21,11 @@ PROFILES = {
         "Ayxg",
     ),
     "wruh": (
-        "9bf02323492d3d07df06b6fcfdd4427b82a6c0148676b2e9992ada1ca3ea2549",
+        "b24a4cc554a8efd1c9fb436627c7274c07ceab780dc11bddbb39a544f363521c",
         "Wruh",
     ),
     "utem": (
-        "5a6aa7e67f59ea2c72ce6e3b6027a629f798c1959635d31a89dff66b18730477",
+        "a058b9410aec5283bad540dd99ddc888d6903a6ca5b6663744cb1d25178a743a",
         "UtemReborn FutamuraCore FirstFutamura Reference",
     ),
     "equanimity": (
